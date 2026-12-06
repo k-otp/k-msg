@@ -1,4 +1,5 @@
 import {
+  type DeliveryFallbackResult,
   type DeliveryStatus,
   type DeliveryStatusQuery,
   type DeliveryStatusResult,
@@ -8,6 +9,7 @@ import {
   ok,
   type ProviderRequestContext,
   type Result,
+  resolveFailedPrimaryDeliveryStatus,
 } from "@k-msg/core";
 import { safeParseJson, toRecordOrFallback } from "../shared/http-json";
 import {
@@ -35,6 +37,23 @@ import {
   formatSmsHistoryDate,
   parseIwinvDateTime,
 } from "./iwinv.time";
+
+const parseIwinvResend = (
+  item: Record<string, unknown>,
+): DeliveryFallbackResult | undefined => {
+  const code =
+    typeof item.resendStatus === "string" ? item.resendStatus.trim() : "";
+  if (!code) return undefined;
+  const statusMessage =
+    typeof item.resendStatusName === "string" && item.resendStatusName.trim()
+      ? item.resendStatusName.trim()
+      : undefined;
+  return {
+    status: code === "OK" ? "DELIVERED" : "FAILED",
+    statusCode: code,
+    ...(statusMessage ? { statusMessage } : {}),
+  };
+};
 
 export async function getAlimTalkDeliveryStatus(params: {
   providerId: string;
@@ -146,12 +165,21 @@ export async function getAlimTalkDeliveryStatus(params: {
     const isDelivered =
       statusCode === "OK" ||
       (typeof statusMessage === "string" && statusMessage.includes("성공"));
+    // IWINV's SMS resend of a failed AlimTalk (`reSend: "Y"`): `resendStatus`
+    // is `OK` once the SMS was delivered, another code once it failed, and
+    // null while it runs or when no resend was requested.
+    const fallback = isDelivered ? undefined : parseIwinvResend(item);
 
     const status: DeliveryStatus = isDelivered
       ? "DELIVERED"
       : sendDate
-        ? "FAILED"
+        ? resolveFailedPrimaryDeliveryStatus({
+            fallback,
+            failedAt: sendDate,
+            graceMs: query.fallbackGraceMs,
+          })
         : "PENDING";
+    const delivered = status === "DELIVERED";
 
     return ok({
       providerId,
@@ -160,8 +188,9 @@ export async function getAlimTalkDeliveryStatus(params: {
       statusCode,
       statusMessage,
       sentAt: sendDate,
-      deliveredAt: isDelivered ? receiveDate || sendDate : undefined,
-      failedAt: !isDelivered && sendDate ? sendDate : undefined,
+      deliveredAt: delivered ? receiveDate || sendDate : undefined,
+      failedAt: status === "FAILED" ? sendDate : undefined,
+      ...(fallback ? { fallback } : {}),
       raw: item,
     });
   } catch (error) {

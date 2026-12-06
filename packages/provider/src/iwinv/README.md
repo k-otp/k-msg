@@ -81,6 +81,13 @@ Fallback SMS/LMS (`reSend`):
   the AlimTalk text.
 - IWINV sends the fallback as SMS (up to 90 bytes) or LMS by its length, so
   `failover.fallbackChannel` has no IWINV field.
+- `getDeliveryStatus({ type: "ALIMTALK", ... })` reports the fallback's result as
+  `fallback` (`resendStatus`: `OK` is `DELIVERED`, any other code `FAILED`) and settles the
+  status by it: a failed AlimTalk whose fallback was delivered is `DELIVERED`, with
+  `statusCode` still the AlimTalk code (for example `3019`, not a KakaoTalk user). While no
+  fallback result is reported a failed AlimTalk is `FAILED`, or `PENDING` for
+  `query.fallbackGraceMs` after the AlimTalk send when you pass it
+  (`resolveFailedPrimaryDeliveryStatus` in `@k-msg/core`).
 
 AlimTalk `code` quick reference:
 - `200`: sent
