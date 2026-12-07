@@ -124,7 +124,7 @@ The server keeps one resident graph and refreshes changed shards after edits, so
 - `ttsc format` fixes indentation, statement and block layout, semicolons, quotes, quoted keys, arrow parentheses, bracket spacing, and trailing commas, but leaves the spacing between tokens as written (`{ x:1,y :  [1,2,3] }` and `if(a===1)` survive) and does not wrap an over-long expression. Checking its rules during `bun run typecheck` also panics on mapped types in `format/trailing-comma`.
 - About a dozen of Biome's error-level rules, such as `noUnsafeOptionalChaining`, `noAssignInExpressions`, and `useIterableCallbackReturn`, have no working `@ttsc/lint` equivalent, and nothing replaces Biome's unused-import and unused-variable warnings. The ports of `no-unsafe-optional-chaining`, `typescript/no-empty-object-type`, and `typescript/no-explicit-any` make the lint sidecar resolve project references to unbuilt `dist` output (TS6305).
 
-Two formatters would fight over the layouts they disagree on, so Biome keeps both jobs until `ttsc format` normalizes whitespace. Biome does not format Markdown, so Markdown has no formatter.
+Two formatters would fight over the layouts they disagree on, so Biome keeps both jobs until `ttsc format` normalizes whitespace. Biome formats Markdown since 2.6, but `biome.json` turns its Markdown formatter off: most Markdown in the repository is generated (TypeDoc API pages, the docs guides that `scripts/docs/run-generate.ts` writes from the READMEs, Sampo changelogs), and the formatter would rewrite what each generator writes. Markdown therefore has no formatter.
 
 ## Other ttsc Plugins
 

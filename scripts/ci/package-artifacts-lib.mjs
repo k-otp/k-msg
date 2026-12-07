@@ -313,8 +313,8 @@ function compareConditionExports(manifest, exportNames, errors) {
   }
 }
 
-// Bun 1.4.2 writes the sources of every sourcemap relative to the build's
-// outdir, also for an entry it writes to a subdirectory of the outdir, while
+// Bun 1.4.2 through 1.4.5 write the sources of every sourcemap relative to the
+// build's outdir, also for an entry it writes to a subdirectory of the outdir, while
 // the Source Map spec resolves them relative to the map. For example,
 // webhook's dist/toolkit/index.mjs.map listed ../../core/src/errors.ts, which
 // the spec places at packages/webhook/core/src/errors.ts. Try the map's

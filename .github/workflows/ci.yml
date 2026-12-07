@@ -5,12 +5,11 @@ on:
     branches: [main, develop]
   workflow_dispatch:
 
-
 permissions:
   contents: read
 
 env:
-  BUN_VERSION: "1.4.2"
+  BUN_VERSION: "1.4.5"
 
 jobs:
   bundle-size:

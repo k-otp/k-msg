@@ -90,7 +90,7 @@ The gate reads which packages a runtime target inlines from its linked
 sourcemap, so a package with runtime dependencies must build with
 `--sourcemap`. A source under `node_modules/<name>/` belongs to that package,
 and any other source to the package of its nearest `package.json`. Bun 1.4.2
-writes the sources of an entry built into a subdirectory of the outdir
+through 1.4.5 write the sources of an entry built into a subdirectory of the outdir
 relative to the outdir instead of to the map, so the gate resolves each
 source against the map's directory and then each parent up to the package
 directory, and reports a source it cannot find rather than guess its owner.
@@ -114,7 +114,7 @@ CommonJS output is broken the same way but only throws a `ReferenceError` when
 an export is read, which this gate catches because it reads every export. No
 `--minify*` or `--splitting` flag avoids it. Bun
 `1.4.1` fixed it ([oven-sh/bun#40580](https://github.com/oven-sh/bun/pull/40580)),
-and Bun `1.4.2` is the verified builder pinned in package manifests and
+and Bun `1.4.5` is the verified builder pinned in package manifests and
 workflows.
 
 Do not advance the Bun baseline until the candidate version passes all of:

@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BUN_VERSION: "1.4.2"
+  BUN_VERSION: "1.4.5"
   NODE_VERSION: "24"
   # The branch Sampo keeps the release PR on.
   RELEASE_BRANCH: sampo/release

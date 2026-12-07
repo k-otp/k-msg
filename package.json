@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "private": true,
   "description": "K-Message: Korean Multi-Channel Messaging Platform",
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "type": "module",
   "scripts": {
     "build": "bun run build:all",
@@ -104,13 +104,13 @@
       "apps/*"
     ],
     "catalog": {
-      "@biomejs/biome": "2.5.14",
+      "@biomejs/biome": "2.6.10",
       "typescript": "^7.0.2",
-      "ttsc": "^0.30.4",
-      "@ttsc/evidence": "^0.30.4",
-      "@ttsc/graph": "^0.30.4",
-      "@ttsc/lint": "^0.30.4",
-      "@types/bun": "^1.3.14",
+      "ttsc": "^0.39.3",
+      "@ttsc/evidence": "^0.39.3",
+      "@ttsc/graph": "^0.39.3",
+      "@ttsc/lint": "^0.39.3",
+      "@types/bun": "^1.4.5",
       "@types/node": "^26.6.11",
       "zod": "^4.6.7",
       "hono": "^4.13.23",
