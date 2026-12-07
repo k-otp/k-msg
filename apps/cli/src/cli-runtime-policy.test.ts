@@ -15,8 +15,8 @@ describe("CLI runtime policy", () => {
       ...(packageManifest.optionalDependencies ?? {}),
     } as Record<string, string | undefined>;
 
-    expect(dependencies.gunshi).toBe("0.35.1");
-    expect(dependencies["@gunshi/plugin-completion"]).toBe("0.35.1");
+    expect(dependencies.gunshi).toBe("0.37.3");
+    expect(dependencies["@gunshi/plugin-completion"]).toBe("0.37.3");
     expect(dependencies["@bunli/core"]).toBeUndefined();
     expect(dependencies["@bunli/runtime"]).toBeUndefined();
     expect(dependencies["@bunli/tui"]).toBeUndefined();

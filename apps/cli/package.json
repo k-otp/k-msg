@@ -34,7 +34,7 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@gunshi/plugin-completion": "0.35.1",
+    "@gunshi/plugin-completion": "0.37.3",
     "@k-msg/channel": "workspace:*",
     "@k-msg/core": "workspace:*",
     "@k-msg/messaging": "workspace:*",
@@ -42,7 +42,7 @@
     "@k-msg/template": "workspace:*",
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
-    "gunshi": "0.35.1",
+    "gunshi": "0.37.3",
     "k-msg": "workspace:*",
     "solapi": "^6.1.0",
     "ttsc": "catalog:",
