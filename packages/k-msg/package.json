@@ -1,7 +1,7 @@
 {
   "name": "k-msg",
   "version": "0.36.0",
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "description": "K-Message: Korean Multi-Channel Messaging Platform - Unified Package",
   "type": "module",
   "main": "dist/index.cjs",

@@ -426,7 +426,8 @@ test("resolves nested artifacts' sources as Bun writes them and as the spec does
     );
     linkSourcemap(root, "dist/index.mjs", ["../src/index.ts"]);
     linkSourcemap(root, "dist/index.cjs", ["../src/index.ts"]);
-    // Bun 1.4.2 writes these relative to dist/, not to dist/toolkit/.
+    // Bun 1.4.2 through 1.4.5 write these relative to dist/, not to
+    // dist/toolkit/.
     linkSourcemap(root, "dist/toolkit/index.mjs", [
       "../src/index.ts",
       "../workspace/dep/src/index.ts",
