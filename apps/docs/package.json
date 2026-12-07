@@ -11,16 +11,16 @@
     "snippets:typecheck": "tsc -p ./snippets/tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/starlight": "^0.41.3",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/starlight": "^0.41.11",
     "@microsoft/clarity": "^1.0.2",
-    "astro": "^7.0.7",
-    "starlight-typedoc": "^0.23.0"
+    "astro": "^7.4.14",
+    "starlight-typedoc": "^0.23.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
+    "@astrojs/check": "^0.9.12",
     "typedoc": "^0.28.20",
-    "typedoc-plugin-markdown": "^4.12.0",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^6.0.3"
   }
 }
