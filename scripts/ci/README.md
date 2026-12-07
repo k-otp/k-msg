@@ -126,3 +126,20 @@ Do not advance the Bun baseline until the candidate version passes all of:
 
 Run every command with the same candidate Bun binary that the release workflow
 will use.
+
+## `check-engines-floor.mjs`
+
+Loads every `import` export of each publishable package that declares
+`engines.node` (currently `@k-msg/webhook`, `>=20.19.0`) on that floor
+version, since `check:package-artifacts` runs on the current Node only.
+
+- Script path: `scripts/ci/check-engines-floor.mjs`
+- CI steps: `Setup Node at the engines floor` and `Load ESM exports on the
+  engines floor`, last in the `ci` job, after `check:ci` builds the packages
+- Local run: `mise exec node@20.19.0 -- node scripts/ci/check-engines-floor.mjs`
+  after `bun run build:all`
+- Each artifact loads in a fresh process through `load-package-artifact.mjs`;
+  `BUN_ONLY_EXPORTS` are skipped.
+- Fails when an import throws, an export reads as `undefined`, an artifact is
+  missing, or the running Node is not the declared floor. When a floor
+  changes, update `node-version` in that setup-node step to match.
