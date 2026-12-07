@@ -204,6 +204,17 @@ jobs:
       - name: Vanilla TypeScript parity check
         run: bun run typecheck:tsc
 
+      # Last, so the floor Node stays off PATH for the steps above. Keep the
+      # version equal to the lowest engines.node floor in packages/*; the
+      # script fails when they differ.
+      - name: Setup Node at the engines floor
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "20.19.0"
+
+      - name: Load ESM exports on the engines floor
+        run: node ./scripts/ci/check-engines-floor.mjs
+
   crypto-regression:
     runs-on: ubuntu-latest
     timeout-minutes: 6
