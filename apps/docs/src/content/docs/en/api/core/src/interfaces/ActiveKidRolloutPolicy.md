@@ -42,7 +42,7 @@ Deterministic hash seed.
 
 ### stickyFields?
 
-> `optional` **stickyFields?**: readonly keyof [`FieldCryptoKeyContext`](/en/api/core/src/interfaces/fieldcryptokeycontext/)[]
+> `optional` **stickyFields?**: readonly (keyof [`FieldCryptoKeyContext`](/en/api/core/src/interfaces/fieldcryptokeycontext/))[]
 
 Defined in: [packages/core/src/crypto/rollout-policy.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/rollout-policy.ts#L21)
 

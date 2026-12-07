@@ -5,7 +5,7 @@ prev: false
 title: "KMsgErrorMetadata"
 ---
 
-Defined in: [packages/core/src/errors.ts:109](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L109)
+Defined in: [packages/core/src/errors.ts:120](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L120)
 
 ## Extended by
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/errors.ts:109](https://github.com/k-otp/k-msg/blo
 
 > `optional` **attempt?**: `number`
 
-Defined in: [packages/core/src/errors.ts:115](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L115)
+Defined in: [packages/core/src/errors.ts:126](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L126)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [packages/core/src/errors.ts:115](https://github.com/k-otp/k-msg/blo
 
 > `optional` **causeChain?**: `unknown`[]
 
-Defined in: [packages/core/src/errors.ts:116](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L116)
+Defined in: [packages/core/src/errors.ts:127](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L127)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/core/src/errors.ts:116](https://github.com/k-otp/k-msg/blo
 
 > `optional` **httpStatus?**: `number`
 
-Defined in: [packages/core/src/errors.ts:112](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L112)
+Defined in: [packages/core/src/errors.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L123)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [packages/core/src/errors.ts:112](https://github.com/k-otp/k-msg/blo
 
 > `optional` **providerErrorCode?**: `string`
 
-Defined in: [packages/core/src/errors.ts:110](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L110)
+Defined in: [packages/core/src/errors.ts:121](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L121)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [packages/core/src/errors.ts:110](https://github.com/k-otp/k-msg/blo
 
 > `optional` **providerErrorText?**: `string`
 
-Defined in: [packages/core/src/errors.ts:111](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L111)
+Defined in: [packages/core/src/errors.ts:122](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L122)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: [packages/core/src/errors.ts:111](https://github.com/k-otp/k-msg/blo
 
 > `optional` **requestId?**: `string`
 
-Defined in: [packages/core/src/errors.ts:113](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L113)
+Defined in: [packages/core/src/errors.ts:124](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L124)
 
 ***
 
@@ -65,4 +65,4 @@ Defined in: [packages/core/src/errors.ts:113](https://github.com/k-otp/k-msg/blo
 
 > `optional` **retryAfterMs?**: `number`
 
-Defined in: [packages/core/src/errors.ts:114](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L114)
+Defined in: [packages/core/src/errors.ts:125](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L125)

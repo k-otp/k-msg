@@ -5,7 +5,7 @@ prev: false
 title: "ErrorRetryPolicy"
 ---
 
-Defined in: [packages/core/src/errors.ts:119](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L119)
+Defined in: [packages/core/src/errors.ts:130](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L130)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/errors.ts:119](https://github.com/k-otp/k-msg/blo
 
 > `optional` **classifyByMessage?**: (`message`) => [`ProviderRetryHint`](/en/api/core/src/type-aliases/providerretryhint/) \| `undefined`
 
-Defined in: [packages/core/src/errors.ts:127](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L127)
+Defined in: [packages/core/src/errors.ts:138](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L138)
 
 #### Parameters
 
@@ -31,7 +31,7 @@ Defined in: [packages/core/src/errors.ts:127](https://github.com/k-otp/k-msg/blo
 
 > `optional` **classifyByStatusCode?**: (`status`) => [`ProviderRetryHint`](/en/api/core/src/type-aliases/providerretryhint/)
 
-Defined in: [packages/core/src/errors.ts:126](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L126)
+Defined in: [packages/core/src/errors.ts:137](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L137)
 
 #### Parameters
 
@@ -49,7 +49,7 @@ Defined in: [packages/core/src/errors.ts:126](https://github.com/k-otp/k-msg/blo
 
 > `optional` **fallback?**: [`ProviderRetryHint`](/en/api/core/src/type-aliases/providerretryhint/)
 
-Defined in: [packages/core/src/errors.ts:131](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L131)
+Defined in: [packages/core/src/errors.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L142)
 
 Optional override for retry hint inference.
 
@@ -59,7 +59,7 @@ Optional override for retry hint inference.
 
 > `optional` **nonRetryableCodes?**: readonly [`KMsgErrorCode`](/en/api/core/src/enumerations/kmsgerrorcode/)[]
 
-Defined in: [packages/core/src/errors.ts:121](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L121)
+Defined in: [packages/core/src/errors.ts:132](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L132)
 
 ***
 
@@ -67,7 +67,7 @@ Defined in: [packages/core/src/errors.ts:121](https://github.com/k-otp/k-msg/blo
 
 > `optional` **nonRetryableStatuses?**: readonly `string`[]
 
-Defined in: [packages/core/src/errors.ts:125](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L125)
+Defined in: [packages/core/src/errors.ts:136](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L136)
 
 Explicit non-retryable HTTP statuses; wins on conflicts.
 
@@ -77,7 +77,7 @@ Explicit non-retryable HTTP statuses; wins on conflicts.
 
 > `optional` **retryableCodes?**: readonly [`KMsgErrorCode`](/en/api/core/src/enumerations/kmsgerrorcode/)[]
 
-Defined in: [packages/core/src/errors.ts:120](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L120)
+Defined in: [packages/core/src/errors.ts:131](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L131)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [packages/core/src/errors.ts:120](https://github.com/k-otp/k-msg/blo
 
 > `optional` **retryableStatuses?**: readonly `string`[]
 
-Defined in: [packages/core/src/errors.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L123)
+Defined in: [packages/core/src/errors.ts:134](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L134)
 
 Explicit retryable HTTP statuses, normalized case-insensitively.
 
@@ -95,6 +95,6 @@ Explicit retryable HTTP statuses, normalized case-insensitively.
 
 > `optional` **retryAfterMs?**: [`RetryAfterPolicy`](/en/api/core/src/interfaces/retryafterpolicy/) \| ((`error`) => `number` \| `undefined`)
 
-Defined in: [packages/core/src/errors.ts:135](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L135)
+Defined in: [packages/core/src/errors.ts:146](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L146)
 
 Optional custom retry delay resolver or declarative mapping.

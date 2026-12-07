@@ -5,7 +5,7 @@ prev: false
 title: "RcsSendOptions"
 ---
 
-Defined in: [packages/core/src/types/message.ts:229](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L229)
+Defined in: [packages/core/src/types/message.ts:239](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L239)
 
 ## Indexable
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/types/message.ts:229](https://github.com/k-otp/k-
 
 > `optional` **additionalBody?**: `object`
 
-Defined in: [packages/core/src/types/message.ts:241](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L241)
+Defined in: [packages/core/src/types/message.ts:251](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L251)
 
 #### Index Signature
 
@@ -45,7 +45,7 @@ Defined in: [packages/core/src/types/message.ts:241](https://github.com/k-otp/k-
 
 > `optional` **brandId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:230](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L230)
+Defined in: [packages/core/src/types/message.ts:240](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L240)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/core/src/types/message.ts:230](https://github.com/k-otp/k-
 
 > `optional` **buttons?**: `unknown`[]
 
-Defined in: [packages/core/src/types/message.ts:240](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L240)
+Defined in: [packages/core/src/types/message.ts:250](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L250)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: [packages/core/src/types/message.ts:240](https://github.com/k-otp/k-
 
 > `optional` **commercialType?**: `boolean`
 
-Defined in: [packages/core/src/types/message.ts:238](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L238)
+Defined in: [packages/core/src/types/message.ts:248](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L248)
 
 ***
 
@@ -69,7 +69,7 @@ Defined in: [packages/core/src/types/message.ts:238](https://github.com/k-otp/k-
 
 > `optional` **copyAllowed?**: `boolean`
 
-Defined in: [packages/core/src/types/message.ts:235](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L235)
+Defined in: [packages/core/src/types/message.ts:245](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L245)
 
 ***
 
@@ -77,7 +77,7 @@ Defined in: [packages/core/src/types/message.ts:235](https://github.com/k-otp/k-
 
 > `optional` **disableSms?**: `boolean`
 
-Defined in: [packages/core/src/types/message.ts:239](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L239)
+Defined in: [packages/core/src/types/message.ts:249](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L249)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [packages/core/src/types/message.ts:239](https://github.com/k-otp/k-
 
 > `optional` **mmsType?**: `"M3"` \| `"S3"` \| `"M4"` \| `"S4"` \| `"M5"` \| `"S5"` \| `"M6"` \| `"S6"`
 
-Defined in: [packages/core/src/types/message.ts:237](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L237)
+Defined in: [packages/core/src/types/message.ts:247](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L247)
 
 ***
 
@@ -93,7 +93,7 @@ Defined in: [packages/core/src/types/message.ts:237](https://github.com/k-otp/k-
 
 > `optional` **templateId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:234](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L234)
+Defined in: [packages/core/src/types/message.ts:244](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L244)
 
 Override template identifier for RCS_*TPL types.
 
@@ -103,4 +103,4 @@ Override template identifier for RCS_*TPL types.
 
 > `optional` **variables?**: [`MessageVariables`](/en/api/core/src/type-aliases/messagevariables/)
 
-Defined in: [packages/core/src/types/message.ts:236](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L236)
+Defined in: [packages/core/src/types/message.ts:246](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L246)

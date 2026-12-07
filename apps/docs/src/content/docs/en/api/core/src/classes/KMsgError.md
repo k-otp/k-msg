@@ -5,7 +5,7 @@ prev: false
 title: "KMsgError"
 ---
 
-Defined in: [packages/core/src/errors.ts:361](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L361)
+Defined in: [packages/core/src/errors.ts:373](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L373)
 
 ## Extends
 
@@ -21,7 +21,7 @@ Defined in: [packages/core/src/errors.ts:361](https://github.com/k-otp/k-msg/blo
 
 > **new KMsgError**(`code`, `message`, `details?`, `metadata?`): `KMsgError`
 
-Defined in: [packages/core/src/errors.ts:376](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L376)
+Defined in: [packages/core/src/errors.ts:388](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L388)
 
 #### Parameters
 
@@ -55,7 +55,7 @@ Defined in: [packages/core/src/errors.ts:376](https://github.com/k-otp/k-msg/blo
 
 > `readonly` `optional` **attempt?**: `number`
 
-Defined in: [packages/core/src/errors.ts:373](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L373)
+Defined in: [packages/core/src/errors.ts:385](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L385)
 
 ***
 
@@ -77,7 +77,7 @@ The cause of the error.
 
 > `readonly` `optional` **causeChain?**: `unknown`[]
 
-Defined in: [packages/core/src/errors.ts:374](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L374)
+Defined in: [packages/core/src/errors.ts:386](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L386)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [packages/core/src/errors.ts:374](https://github.com/k-otp/k-msg/blo
 
 > `readonly` **code**: [`KMsgErrorCode`](/en/api/core/src/enumerations/kmsgerrorcode/)
 
-Defined in: [packages/core/src/errors.ts:362](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L362)
+Defined in: [packages/core/src/errors.ts:374](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L374)
 
 ***
 
@@ -93,7 +93,7 @@ Defined in: [packages/core/src/errors.ts:362](https://github.com/k-otp/k-msg/blo
 
 > `readonly` `optional` **details?**: `Record`\<`string`, `unknown`\>
 
-Defined in: [packages/core/src/errors.ts:363](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L363)
+Defined in: [packages/core/src/errors.ts:375](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L375)
 
 ***
 
@@ -101,7 +101,7 @@ Defined in: [packages/core/src/errors.ts:363](https://github.com/k-otp/k-msg/blo
 
 > `readonly` `optional` **httpStatus?**: `number`
 
-Defined in: [packages/core/src/errors.ts:370](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L370)
+Defined in: [packages/core/src/errors.ts:382](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L382)
 
 ***
 
@@ -133,7 +133,7 @@ Defined in: node\_modules/.bun/typescript@6.0.3/node\_modules/typescript/lib/lib
 
 > `readonly` `optional` **providerErrorCode?**: `string`
 
-Defined in: [packages/core/src/errors.ts:364](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L364)
+Defined in: [packages/core/src/errors.ts:376](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L376)
 
 ***
 
@@ -141,7 +141,7 @@ Defined in: [packages/core/src/errors.ts:364](https://github.com/k-otp/k-msg/blo
 
 > `readonly` `optional` **providerErrorText?**: `string`
 
-Defined in: [packages/core/src/errors.ts:369](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L369)
+Defined in: [packages/core/src/errors.ts:381](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L381)
 
 The provider's own error text. The provider writes it, so it can echo
 what was sent (a blocked word, a recipient); treat it as sensitive.
@@ -152,7 +152,7 @@ what was sent (a blocked word, a recipient); treat it as sensitive.
 
 > `readonly` `optional` **requestId?**: `string`
 
-Defined in: [packages/core/src/errors.ts:371](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L371)
+Defined in: [packages/core/src/errors.ts:383](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L383)
 
 ***
 
@@ -160,7 +160,7 @@ Defined in: [packages/core/src/errors.ts:371](https://github.com/k-otp/k-msg/blo
 
 > `readonly` `optional` **retryAfterMs?**: `number`
 
-Defined in: [packages/core/src/errors.ts:372](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L372)
+Defined in: [packages/core/src/errors.ts:384](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L384)
 
 ***
 
@@ -180,7 +180,7 @@ Defined in: node\_modules/.bun/typescript@6.0.3/node\_modules/typescript/lib/lib
 
 > `static` **stackTraceLimit**: `number`
 
-Defined in: node\_modules/.bun/@types+node@26.0.1/node\_modules/@types/node/globals.d.ts:67
+Defined in: node\_modules/.bun/@types+node@26.6.11/node\_modules/@types/node/globals.d.ts:67
 
 The `Error.stackTraceLimit` property specifies the number of stack frames
 collected by a stack trace (whether generated by `new Error().stack` or
@@ -202,7 +202,7 @@ not capture any frames.
 
 > **getLocalizedMessage**(`locale?`): `string`
 
-Defined in: [packages/core/src/errors.ts:420](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L420)
+Defined in: [packages/core/src/errors.ts:432](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L432)
 
 Returns a localized error message based on the provided locale.
 Falls back to Korean (default) if locale is not provided.
@@ -224,7 +224,7 @@ Falls back to the original message if no localized message exists.
 
 > **toJSON**(): `object`
 
-Defined in: [packages/core/src/errors.ts:428](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L428)
+Defined in: [packages/core/src/errors.ts:440](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L440)
 
 #### Returns
 
@@ -282,7 +282,7 @@ Defined in: [packages/core/src/errors.ts:428](https://github.com/k-otp/k-msg/blo
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
-Defined in: node\_modules/.bun/@types+node@26.0.1/node\_modules/@types/node/globals.d.ts:51
+Defined in: node\_modules/.bun/@types+node@26.6.11/node\_modules/@types/node/globals.d.ts:51
 
 Creates a `.stack` property on `targetObject`, which when accessed returns
 a string representing the location in the code at which
@@ -350,7 +350,7 @@ a();
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
-Defined in: node\_modules/.bun/bun-types@1.3.14/node\_modules/bun-types/globals.d.ts:1042
+Defined in: node\_modules/.bun/bun-types@1.4.5/node\_modules/bun-types/globals.d.ts:1095
 
 Create .stack property on a target object
 
@@ -402,7 +402,7 @@ Indicates whether the argument provided is a built-in Error instance or not.
 
 > `static` **isError**(`value`): `value is Error`
 
-Defined in: node\_modules/.bun/bun-types@1.3.14/node\_modules/bun-types/globals.d.ts:1037
+Defined in: node\_modules/.bun/bun-types@1.4.5/node\_modules/bun-types/globals.d.ts:1090
 
 Check if a value is an instance of Error
 
@@ -430,7 +430,7 @@ True if the value is an instance of Error, false otherwise
 
 > `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
 
-Defined in: node\_modules/.bun/@types+node@26.0.1/node\_modules/@types/node/globals.d.ts:55
+Defined in: node\_modules/.bun/@types+node@26.6.11/node\_modules/@types/node/globals.d.ts:55
 
 #### Parameters
 

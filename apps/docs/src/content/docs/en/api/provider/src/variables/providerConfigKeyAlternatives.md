@@ -5,7 +5,7 @@ prev: false
 title: "providerConfigKeyAlternatives"
 ---
 
-> `const` **providerConfigKeyAlternatives**: `Partial`\<`Record`\<[`ProviderTypeWithConfig`](/en/api/provider/src/type-aliases/providertypewithconfig/), readonly readonly `string`[][]\>\>
+> `const` **providerConfigKeyAlternatives**: `Partial`\<`Record`\<[`ProviderTypeWithConfig`](/en/api/provider/src/type-aliases/providertypewithconfig/), readonly (readonly `string`[])[]\>\>
 
 Defined in: [packages/provider/src/config-fields.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/config-fields.ts#L192)
 

@@ -5,7 +5,7 @@ prev: false
 title: "KakaoSendOptions"
 ---
 
-Defined in: [packages/core/src/types/message.ts:165](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L165)
+Defined in: [packages/core/src/types/message.ts:174](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L174)
 
 ## Indexable
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/types/message.ts:165](https://github.com/k-otp/k-
 
 > `optional` **adFlag?**: `boolean`
 
-Defined in: [packages/core/src/types/message.ts:169](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L169)
+Defined in: [packages/core/src/types/message.ts:178](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L178)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [packages/core/src/types/message.ts:169](https://github.com/k-otp/k-
 
 > `optional` **buttons?**: `unknown`[]
 
-Defined in: [packages/core/src/types/message.ts:170](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L170)
+Defined in: [packages/core/src/types/message.ts:179](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L179)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/core/src/types/message.ts:170](https://github.com/k-otp/k-
 
 > `optional` **disableSms?**: `boolean`
 
-Defined in: [packages/core/src/types/message.ts:168](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L168)
+Defined in: [packages/core/src/types/message.ts:177](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L177)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [packages/core/src/types/message.ts:168](https://github.com/k-otp/k-
 
 > `optional` **imageId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:171](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L171)
+Defined in: [packages/core/src/types/message.ts:180](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L180)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [packages/core/src/types/message.ts:171](https://github.com/k-otp/k-
 
 > `optional` **imageLink?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:175](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L175)
+Defined in: [packages/core/src/types/message.ts:184](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L184)
 
 FriendTalk image upload link hint (SOLAPI).
 
@@ -59,7 +59,7 @@ FriendTalk image upload link hint (SOLAPI).
 
 > `optional` **plusId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:167](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L167)
+Defined in: [packages/core/src/types/message.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L176)
 
 ***
 
@@ -67,4 +67,4 @@ Defined in: [packages/core/src/types/message.ts:167](https://github.com/k-otp/k-
 
 > `optional` **profileId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:166](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L166)
+Defined in: [packages/core/src/types/message.ts:175](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L175)

@@ -24,9 +24,24 @@ Defined in: [packages/core/src/types/message.ts:128](https://github.com/k-otp/k-
 
 > `optional` **from?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:146](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L146)
+Defined in: [packages/core/src/types/message.ts:155](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L155)
 
 Sender number / sender id. Optional at KMsg layer; providers may require it.
+
+***
+
+### idempotencyKey?
+
+> `optional` **idempotencyKey?**: `string`
+
+Defined in: [packages/core/src/types/message.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L142)
+
+Caller-chosen key that makes the send idempotent. When `KMsg` has an
+idempotency store (`KMsgConfig.idempotency`), a second send with the same
+key within its TTL returns the first send's result instead of sending
+again, and fails with `IDEMPOTENCY_CONFLICT` while that send is in flight,
+after it ended with an unknown outcome, or when the request differs.
+Without a store the key is ignored.
 
 ***
 
@@ -45,7 +60,7 @@ Providers must echo this value back in SendResult.messageId.
 
 > `optional` **options?**: `object`
 
-Defined in: [packages/core/src/types/message.ts:150](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L150)
+Defined in: [packages/core/src/types/message.ts:159](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L159)
 
 Common delivery options understood by multiple providers.
 
@@ -70,7 +85,7 @@ Examples: "82", "+82".
 
 > `optional` **providerId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:137](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L137)
+Defined in: [packages/core/src/types/message.ts:146](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L146)
 
 Optional routing hint to force a specific provider by id.
 
@@ -80,7 +95,7 @@ Optional routing hint to force a specific provider by id.
 
 > `optional` **providerOptions?**: `Record`\<`string`, `unknown`\>
 
-Defined in: [packages/core/src/types/message.ts:162](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L162)
+Defined in: [packages/core/src/types/message.ts:171](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L171)
 
 Provider-specific escape hatch (use sparingly).
 
@@ -90,7 +105,7 @@ Provider-specific escape hatch (use sparingly).
 
 > **to**: `string`
 
-Defined in: [packages/core/src/types/message.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L142)
+Defined in: [packages/core/src/types/message.ts:151](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L151)
 
 Recipient phone number in Korean format without hyphens.
 

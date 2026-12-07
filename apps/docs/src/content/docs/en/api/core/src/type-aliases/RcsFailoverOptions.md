@@ -7,7 +7,7 @@ title: "RcsFailoverOptions"
 
 > **RcsFailoverOptions** = [`AlimTalkFailoverOptions`](/en/api/core/src/interfaces/alimtalkfailoveroptions/)
 
-Defined in: [packages/core/src/types/message.ts:327](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L327)
+Defined in: [packages/core/src/types/message.ts:337](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L337)
 
 SMS/LMS fallback for an RCS template message that the recipient's device or
 carrier does not deliver. Same shape as [AlimTalkFailoverOptions](/en/api/core/src/interfaces/alimtalkfailoveroptions/):

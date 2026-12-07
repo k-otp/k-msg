@@ -5,7 +5,7 @@ prev: false
 title: "SendResult"
 ---
 
-Defined in: [packages/core/src/types/message.ts:378](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L378)
+Defined in: [packages/core/src/types/message.ts:388](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L388)
 
 Result of a message send operation.
 Returned by Provider.send() and KMsg.send().
@@ -16,7 +16,7 @@ Returned by Provider.send() and KMsg.send().
 
 > **messageId**: `string`
 
-Defined in: [packages/core/src/types/message.ts:382](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L382)
+Defined in: [packages/core/src/types/message.ts:392](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L392)
 
 Correlation id (equals the request `messageId`).
 
@@ -26,7 +26,7 @@ Correlation id (equals the request `messageId`).
 
 > **providerId**: `string`
 
-Defined in: [packages/core/src/types/message.ts:386](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L386)
+Defined in: [packages/core/src/types/message.ts:396](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L396)
 
 Identifier of the provider that handled this message.
 
@@ -36,7 +36,7 @@ Identifier of the provider that handled this message.
 
 > `optional` **providerMessageId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:390](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L390)
+Defined in: [packages/core/src/types/message.ts:400](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L400)
 
 Provider-specific message identifier for tracking.
 
@@ -46,7 +46,7 @@ Provider-specific message identifier for tracking.
 
 > `optional` **raw?**: `unknown`
 
-Defined in: [packages/core/src/types/message.ts:410](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L410)
+Defined in: [packages/core/src/types/message.ts:420](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L420)
 
 Raw provider response for debugging (provider-specific shape).
 
@@ -56,7 +56,7 @@ Raw provider response for debugging (provider-specific shape).
 
 > **status**: [`MessageStatus`](/en/api/core/src/type-aliases/messagestatus/)
 
-Defined in: [packages/core/src/types/message.ts:394](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L394)
+Defined in: [packages/core/src/types/message.ts:404](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L404)
 
 Current delivery status of the message.
 
@@ -66,7 +66,7 @@ Current delivery status of the message.
 
 > **to**: `string`
 
-Defined in: [packages/core/src/types/message.ts:402](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L402)
+Defined in: [packages/core/src/types/message.ts:412](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L412)
 
 Recipient phone number.
 
@@ -76,7 +76,7 @@ Recipient phone number.
 
 > **type**: [`MessageType`](/en/api/core/src/type-aliases/messagetype/)
 
-Defined in: [packages/core/src/types/message.ts:398](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L398)
+Defined in: [packages/core/src/types/message.ts:408](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L408)
 
 The message type that was sent.
 
@@ -86,6 +86,6 @@ The message type that was sent.
 
 > `optional` **warnings?**: [`SendWarning`](/en/api/core/src/interfaces/sendwarning/)[]
 
-Defined in: [packages/core/src/types/message.ts:406](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L406)
+Defined in: [packages/core/src/types/message.ts:416](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L416)
 
 Non-fatal warnings (e.g., failover partially applied).

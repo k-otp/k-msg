@@ -44,7 +44,7 @@ Defined in: [packages/messaging/src/adapters/cloudflare/object-storage.ts:13](ht
 
 ### entries()?
 
-> `optional` **entries**(`prefix`): `AsyncIterable`\<\[`string`, `string`\]\>
+> `optional` **entries**(`prefix`): `AsyncIterable`\<\[`key`: `string`, `value`: `string`\]\>
 
 Defined in: [packages/messaging/src/adapters/cloudflare/object-storage.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/adapters/cloudflare/object-storage.ts#L20)
 
@@ -60,7 +60,7 @@ everything under a prefix takes no get() per key.
 
 #### Returns
 
-`AsyncIterable`\<\[`string`, `string`\]\>
+`AsyncIterable`\<\[`key`: `string`, `value`: `string`\]\>
 
 ***
 

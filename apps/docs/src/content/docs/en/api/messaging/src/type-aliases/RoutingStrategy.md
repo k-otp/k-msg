@@ -7,7 +7,7 @@ title: "RoutingStrategy"
 
 > **RoutingStrategy** = `"first"` \| `"round_robin"`
 
-Defined in: [packages/messaging/src/k-msg.ts:46](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L46)
+Defined in: [packages/messaging/src/k-msg.ts:53](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L53)
 
 Routing strategy for selecting providers when multiple candidates are available.
 

@@ -21,7 +21,7 @@ Defined in: [packages/core/src/errors.ts:5](https://github.com/k-otp/k-msg/blob/
 
 > **CRYPTO\_CONFIG\_ERROR**: `"CRYPTO_CONFIG_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:15](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L15)
+Defined in: [packages/core/src/errors.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L22)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/core/src/errors.ts:15](https://github.com/k-otp/k-msg/blob
 
 > **CRYPTO\_DECRYPT\_FAILED**: `"CRYPTO_DECRYPT_FAILED"`
 
-Defined in: [packages/core/src/errors.ts:17](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L17)
+Defined in: [packages/core/src/errors.ts:24](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L24)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/core/src/errors.ts:17](https://github.com/k-otp/k-msg/blob
 
 > **CRYPTO\_ENCRYPT\_FAILED**: `"CRYPTO_ENCRYPT_FAILED"`
 
-Defined in: [packages/core/src/errors.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L16)
+Defined in: [packages/core/src/errors.ts:23](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L23)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [packages/core/src/errors.ts:16](https://github.com/k-otp/k-msg/blob
 
 > **CRYPTO\_HASH\_FAILED**: `"CRYPTO_HASH_FAILED"`
 
-Defined in: [packages/core/src/errors.ts:18](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L18)
+Defined in: [packages/core/src/errors.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L25)
 
 ***
 
@@ -53,7 +53,20 @@ Defined in: [packages/core/src/errors.ts:18](https://github.com/k-otp/k-msg/blob
 
 > **CRYPTO\_POLICY\_VIOLATION**: `"CRYPTO_POLICY_VIOLATION"`
 
-Defined in: [packages/core/src/errors.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L19)
+Defined in: [packages/core/src/errors.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L26)
+
+***
+
+### IDEMPOTENCY\_CONFLICT
+
+> **IDEMPOTENCY\_CONFLICT**: `"IDEMPOTENCY_CONFLICT"`
+
+Defined in: [packages/core/src/errors.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L21)
+
+A send reused an idempotency key whose earlier send is still in flight,
+ended with an unknown outcome, or carried a different request.
+`details.reason` says which: `IN_PROGRESS`, `OUTCOME_UNKNOWN` or
+`KEY_REUSED`.
 
 ***
 
@@ -141,4 +154,4 @@ Defined in: [packages/core/src/errors.ts:7](https://github.com/k-otp/k-msg/blob/
 
 > **UNKNOWN\_ERROR**: `"UNKNOWN_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L20)
+Defined in: [packages/core/src/errors.ts:27](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L27)

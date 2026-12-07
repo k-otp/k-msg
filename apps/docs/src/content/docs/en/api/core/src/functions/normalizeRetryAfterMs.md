@@ -7,7 +7,7 @@ title: "normalizeRetryAfterMs"
 
 > **normalizeRetryAfterMs**(`value`): `number` \| `undefined`
 
-Defined in: [packages/core/src/errors.ts:236](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L236)
+Defined in: [packages/core/src/errors.ts:248](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L248)
 
 ## Parameters
 

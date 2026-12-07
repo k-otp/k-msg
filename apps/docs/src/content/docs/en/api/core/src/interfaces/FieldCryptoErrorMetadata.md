@@ -17,7 +17,7 @@ Defined in: [packages/core/src/crypto/errors.ts:26](https://github.com/k-otp/k-m
 
 > `optional` **attempt?**: `number`
 
-Defined in: [packages/core/src/errors.ts:115](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L115)
+Defined in: [packages/core/src/errors.ts:126](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L126)
 
 #### Inherited from
 
@@ -29,7 +29,7 @@ Defined in: [packages/core/src/errors.ts:115](https://github.com/k-otp/k-msg/blo
 
 > `optional` **causeChain?**: `unknown`[]
 
-Defined in: [packages/core/src/errors.ts:116](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L116)
+Defined in: [packages/core/src/errors.ts:127](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L127)
 
 #### Inherited from
 
@@ -57,7 +57,7 @@ Defined in: [packages/core/src/crypto/errors.ts:27](https://github.com/k-otp/k-m
 
 > `optional` **httpStatus?**: `number`
 
-Defined in: [packages/core/src/errors.ts:112](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L112)
+Defined in: [packages/core/src/errors.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L123)
 
 #### Inherited from
 
@@ -77,7 +77,7 @@ Defined in: [packages/core/src/crypto/errors.ts:29](https://github.com/k-otp/k-m
 
 > `optional` **providerErrorCode?**: `string`
 
-Defined in: [packages/core/src/errors.ts:110](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L110)
+Defined in: [packages/core/src/errors.ts:121](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L121)
 
 #### Inherited from
 
@@ -89,7 +89,7 @@ Defined in: [packages/core/src/errors.ts:110](https://github.com/k-otp/k-msg/blo
 
 > `optional` **providerErrorText?**: `string`
 
-Defined in: [packages/core/src/errors.ts:111](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L111)
+Defined in: [packages/core/src/errors.ts:122](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L122)
 
 #### Inherited from
 
@@ -101,7 +101,7 @@ Defined in: [packages/core/src/errors.ts:111](https://github.com/k-otp/k-msg/blo
 
 > `optional` **requestId?**: `string`
 
-Defined in: [packages/core/src/errors.ts:113](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L113)
+Defined in: [packages/core/src/errors.ts:124](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L124)
 
 #### Inherited from
 
@@ -113,7 +113,7 @@ Defined in: [packages/core/src/errors.ts:113](https://github.com/k-otp/k-msg/blo
 
 > `optional` **retryAfterMs?**: `number`
 
-Defined in: [packages/core/src/errors.ts:114](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L114)
+Defined in: [packages/core/src/errors.ts:125](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L125)
 
 #### Inherited from
 

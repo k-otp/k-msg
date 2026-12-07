@@ -67,7 +67,7 @@ Defined in: [packages/messaging/src/queue/retry.handler.ts:42](https://github.co
 
 ### status
 
-> **status**: `"pending"` \| `"processing"` \| `"succeeded"` \| `"exhausted"` \| `"cancelled"`
+> **status**: `"succeeded"` \| `"pending"` \| `"processing"` \| `"exhausted"` \| `"cancelled"`
 
 Defined in: [packages/messaging/src/queue/retry.handler.ts:46](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/queue/retry.handler.ts#L46)
 
