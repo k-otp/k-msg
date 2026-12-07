@@ -168,6 +168,4 @@ await kmsg.send({ to: "01012345678", text: "hello" });
 
 ## Provider 구현 구조 가이드
 
-provider 코드 구조 표준(파사드 + 도메인 모듈 + shared 유틸 승격 기준)은 아래 문서를 참고하세요.
-
-- `packages/provider/src/PROVIDER_STRUCTURE.md`
+구조 규칙은 `src/provider-registry.test.ts`가 검사합니다. `src/` 아래 모든 벤더 디렉터리에는 `provider.ts`(파사드), `index.ts`, 게이트된 `provider.integration.test.ts`가 있어야 하고, 자체 모듈 이름은 `provider.*` 또는 `<vendor>.*`이며, 서브패스 export, 온보딩 스펙, CLI 메타데이터, config 필드가 등록되어야 합니다. 나머지는 기존 프로바이더(`aligo`, `iwinv`, `solapi`)를 따르세요.

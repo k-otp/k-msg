@@ -168,6 +168,4 @@ When adding a new provider, start from `packages/provider/PROVIDER_README_TEMPLA
 
 ## Provider Implementation Structure
 
-For provider code organization conventions (facade + domain modules + shared utility rules), see:
-
-- `packages/provider/src/PROVIDER_STRUCTURE.md`
+`src/provider-registry.test.ts` enforces the conventions: every vendor directory under `src/` has `provider.ts` (the facade), `index.ts` and a gated `provider.integration.test.ts`, its own modules named `provider.*` or `<vendor>.*`, a subpath export, an onboarding spec, CLI metadata and config fields. Follow an existing provider (`aligo`, `iwinv`, `solapi`) for the rest.
