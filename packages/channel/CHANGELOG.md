@@ -1,5 +1,12 @@
 # @k-msg/channel
 
+## 0.37.0 — 2026-12-07
+
+### Patch changes
+
+- [b8166b8c](https://github.com/k-otp/k-msg/commit/b8166b8cc214993cf96f07511d9fb9fcf19ed233) Raise the `zod` dependency range to `^4.6.7`; the CLI binaries now bundle `zod` 4.6.7 and `solapi` 6.1.0. — Thanks @imjlk!
+- Updated dependencies: core@0.37.0
+
 ## 0.36.0 — 2026-10-12
 
 ### Minor changes

@@ -1,5 +1,11 @@
 # k-msg
 
+## 0.37.0 — 2026-12-07
+
+### Patch changes
+
+- Updated dependencies: core@0.37.0, messaging@0.37.0
+
 ## 0.36.0 — 2026-10-12
 
 ### Patch changes

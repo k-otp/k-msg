@@ -1,5 +1,20 @@
 # @k-msg/webhook
 
+## 0.37.0 — 2026-12-07
+
+### Minor changes
+
+- [b91b0d1e](https://github.com/k-otp/k-msg/commit/b91b0d1e68386aec8bece7ccc1763cb9f3885589) `@k-msg/webhook` is now ESM-only and needs Node.js 20.19 or later.
+  
+  - **Breaking:** the CommonJS build is gone. `require("@k-msg/webhook")` no longer resolves. Use `import` (ESM), or dynamic `import()` from CommonJS code. Bun and worker runtimes are unaffected.
+  - `@noble/hashes` moves from 1.x to 2.5, which is ESM-only and declares Node.js >= 20.19. The package now declares `"engines": { "node": ">=20.19.0" }`.
+  - Webhook signatures are unchanged: HMAC-SHA256 and HMAC-SHA1 produce the same digests. — Thanks @imjlk!
+
+### Patch changes
+
+- [b8166b8c](https://github.com/k-otp/k-msg/commit/b8166b8cc214993cf96f07511d9fb9fcf19ed233) Raise the `zod` dependency range to `^4.6.7`; the CLI binaries now bundle `zod` 4.6.7 and `solapi` 6.1.0. — Thanks @imjlk!
+- Updated dependencies: core@0.37.0
+
 ## 0.36.0 — 2026-10-12
 
 ### Minor changes
