@@ -19,6 +19,12 @@ concurrency:
 
 env:
   BUN_VERSION: "1.4.5"
+  # Sampo refreshes bun.lock with `bun update --lockfile-only --no-save` and
+  # fails the release when the lockfile still records the old workspace
+  # versions. Bun 1.4.5 leaves them unchanged (1.4.2 updates them), so only
+  # the Sampo step runs on this Bun; scripts/ci/check-release-lockfile.ts
+  # checks that it still works.
+  SAMPO_BUN_VERSION: "1.4.2"
   NODE_VERSION: "24"
   # The branch Sampo keeps the release PR on.
   RELEASE_BRANCH: sampo/release
@@ -83,10 +89,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Setup Bun
+      - name: Setup Bun for Sampo
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: ${{ env.BUN_VERSION }}
+          bun-version: ${{ env.SAMPO_BUN_VERSION }}
 
       - name: Run Sampo (release PR only)
         id: sampo
@@ -108,6 +114,13 @@ jobs:
       # ship dependency updates nobody reviewed. Rebuild it from main's
       # lockfile instead, so it records only the new workspace versions.
       # `--lockfile-only` installs nothing, so no dependency code runs here.
+      # The lockfile step below rebuilds bun.lock from main's with CI's Bun,
+      # so the release PR's lockfile matches what CI's frozen install expects.
+      - name: Setup Bun for CI
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
       - name: Keep only the version bumps in the release lockfile
         run: |
           set -euo pipefail

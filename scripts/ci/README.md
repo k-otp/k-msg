@@ -143,3 +143,19 @@ version, since `check:package-artifacts` runs on the current Node only.
 - Fails when an import throws, an export reads as `undefined`, an artifact is
   missing, or the running Node is not the declared floor. When a floor
   changes, update `node-version` in that setup-node step to match.
+
+## `check-release-lockfile.ts`
+
+Checks that the Bun the release workflow runs Sampo with (`SAMPO_BUN_VERSION`
+in `.github/workflows/release.yml`) refreshes workspace versions in
+`bun.lock`. Sampo bumps versions, runs `bun update --lockfile-only --no-save`
+and fails the release when the lockfile still records the old ones; Bun 1.4.5
+leaves them unchanged, which stopped release PR updates after the Bun 1.4.5
+toolchain bump.
+
+- Script path: `scripts/ci/check-release-lockfile.ts`
+- CI step: `Release lockfile refresh (Sampo's Bun)` in the `ci` job
+- Copies the manifests and `bun.lock` to a temp dir, bumps `packages/core`,
+  and runs `bun x bun@$SAMPO_BUN_VERSION update --lockfile-only --no-save`.
+- When changing `SAMPO_BUN_VERSION` (or dropping it for `BUN_VERSION`), run
+  `bun run scripts/ci/check-release-lockfile.ts` first.

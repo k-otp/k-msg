@@ -204,6 +204,9 @@ jobs:
       - name: Vanilla TypeScript parity check
         run: bun run typecheck:tsc
 
+      - name: Release lockfile refresh (Sampo's Bun)
+        run: bun run scripts/ci/check-release-lockfile.ts
+
       # Last, so the floor Node stays off PATH for the steps above. Keep the
       # version equal to the lowest engines.node floor in packages/*; the
       # script fails when they differ.
