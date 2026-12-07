@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/starlight": "^0.41.11",
+    "@astrojs/starlight": "^0.43.2",
     "@microsoft/clarity": "^1.0.2",
     "astro": "^7.4.14",
     "starlight-typedoc": "^0.23.3"
