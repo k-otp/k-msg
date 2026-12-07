@@ -566,21 +566,45 @@ export class KMsg {
     request?: ProviderRequestContext,
   ): Promise<Result<SendResult, KMsgError>> {
     const normalized = this.normalizeInput(input);
-    return this.withIdempotency(normalized, () =>
-      this.sendNormalized(normalized, request),
-    );
+    return this.withIdempotency(normalized, async (context) => {
+      const providerResult = this.selectProvider(normalized);
+      if (providerResult.isFailure) {
+        await this.notifyFailure(context, providerResult.error);
+        return fail(providerResult.error);
+      }
+
+      return this.sendWithProvider(
+        providerResult.value,
+        normalized,
+        context,
+        request,
+      );
+    });
   }
 
   /**
-   * Runs `send` under the send's idempotency key, when `KMsg` has a store and
-   * the send has a key; otherwise just runs it.
+   * Runs onBeforeSend and then `send`, under the send's idempotency key when
+   * `KMsg` has a store and the send has a key. Only onBeforeSend runs before
+   * anything can reach the provider, so only its throw frees the key; a throw
+   * from `send` (a persistence update failing after the provider accepted
+   * the message) settles the key as an unknown outcome.
    */
   private async withIdempotency(
     normalized: SendOptions & { messageId: string },
-    send: () => Promise<Result<SendResult, KMsgError>>,
+    send: (context: HookContext) => Promise<Result<SendResult, KMsgError>>,
   ): Promise<Result<SendResult, KMsgError>> {
+    const context = this.createHookContext(normalized);
+    const beforeSend = async () => {
+      if (this.hooks.onBeforeSend) {
+        await this.hooks.onBeforeSend(context);
+      }
+    };
+
     const key = this.idempotency ? readIdempotencyKey(normalized) : undefined;
-    if (!this.idempotency || !key) return send();
+    if (!this.idempotency || !key) {
+      await beforeSend();
+      return send(context);
+    }
 
     const begun = await beginIdempotentSend(
       this.idempotency,
@@ -594,40 +618,31 @@ export class KMsg {
     );
     if (begun.kind === "answered") return begun.result;
 
+    try {
+      await beforeSend();
+    } catch (error) {
+      await begun.claim.abandon();
+      throw error;
+    }
+
     let result: Result<SendResult, KMsgError>;
     try {
-      result = await send();
+      result = await send(context);
     } catch (error) {
-      // Only onBeforeSend throws here, before anything is sent.
-      await begun.claim.abandon();
+      await begun.claim.finish(
+        fail(
+          new KMsgError(
+            KMsgErrorCode.UNKNOWN_ERROR,
+            "The send threw after it may have reached the provider",
+            undefined,
+            { causeChain: [error] },
+          ),
+        ),
+      );
       throw error;
     }
     await begun.claim.finish(result);
     return result;
-  }
-
-  private async sendNormalized(
-    normalized: SendOptions & { messageId: string },
-    request?: ProviderRequestContext,
-  ): Promise<Result<SendResult, KMsgError>> {
-    const context = this.createHookContext(normalized);
-
-    if (this.hooks.onBeforeSend) {
-      await this.hooks.onBeforeSend(context);
-    }
-
-    const providerResult = this.selectProvider(normalized);
-    if (providerResult.isFailure) {
-      await this.notifyFailure(context, providerResult.error);
-      return fail(providerResult.error);
-    }
-
-    return this.sendWithProvider(
-      providerResult.value,
-      normalized,
-      context,
-      request,
-    );
   }
 
   private async sendWithProvider(
@@ -868,20 +883,9 @@ export class KMsg {
   }> {
     return {
       index: item.index,
-      result: await this.withIdempotency(item.normalized, async () => {
-        const context = this.createHookContext(item.normalized);
-
-        if (this.hooks.onBeforeSend) {
-          await this.hooks.onBeforeSend(context);
-        }
-
-        return this.sendWithProvider(
-          item.provider,
-          item.normalized,
-          context,
-          request,
-        );
-      }),
+      result: await this.withIdempotency(item.normalized, (context) =>
+        this.sendWithProvider(item.provider, item.normalized, context, request),
+      ),
     };
   }
 

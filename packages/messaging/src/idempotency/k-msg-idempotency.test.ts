@@ -3,6 +3,7 @@ import {
   fail,
   KMsgError,
   KMsgErrorCode,
+  type MessageRepository,
   ok,
   type Provider,
   type Result,
@@ -20,7 +21,7 @@ function createProvider(outcomes: Outcome[] = []) {
   const provider: Provider = {
     id: "p",
     name: "P",
-    supportedTypes: ["SMS", "LMS"] as const,
+    supportedTypes: ["SMS", "LMS", "MMS"] as const,
     healthCheck: async () => ({ healthy: true, issues: [] }),
     send: async (options) => {
       sent.push(options);
@@ -242,6 +243,57 @@ describe("KMsg idempotency", () => {
 
     expect(second.isSuccess).toBe(true);
     expect(sent).toHaveLength(1);
+  });
+
+  test("a throw after the provider accepted the send holds the key", async () => {
+    const { provider, sent } = createProvider();
+    const repo: MessageRepository = {
+      save: async () => ok("record-1"),
+      update: async () => {
+        throw new Error("database down");
+      },
+      find: async () => ok(null),
+    };
+    const kmsg = new KMsg({
+      providers: [provider],
+      idempotency: { store: new InMemoryIdempotencyStore() },
+      persistence: { strategy: "full", repo },
+    });
+
+    await expect(kmsg.send(sms())).rejects.toThrow("database down");
+    const second = await kmsg.send(sms());
+
+    expect(sent).toHaveLength(1);
+    if (second.isSuccess) throw new Error("expected a conflict");
+    expect(second.error.details).toMatchObject({
+      reason: "OUTCOME_UNKNOWN",
+      originalCode: "UNKNOWN_ERROR",
+    });
+  });
+
+  test("a different image of the same size under the same key is KEY_REUSED", async () => {
+    const { provider, sent } = createProvider();
+    const kmsg = createKMsg(provider);
+    const mms = (bytes: number[]) => ({
+      type: "MMS" as const,
+      to: "01012345678",
+      text: "photo",
+      idempotencyKey: "mms-1",
+      media: {
+        image: {
+          blob: new Blob([new Uint8Array(bytes)], { type: "image/jpeg" }),
+        },
+      },
+    });
+
+    await kmsg.send(mms([1, 2, 3]));
+    const same = await kmsg.send(mms([1, 2, 3]));
+    const different = await kmsg.send(mms([4, 5, 6]));
+
+    expect(sent).toHaveLength(1);
+    expect(same.isSuccess).toBe(true);
+    if (different.isSuccess) throw new Error("expected a conflict");
+    expect(different.error.details).toMatchObject({ reason: "KEY_REUSED" });
   });
 
   test("a store that cannot claim fails the send without sending", async () => {
