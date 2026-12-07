@@ -18,6 +18,9 @@ npm install @k-msg/webhook
 bun add @k-msg/webhook
 ```
 
+이 패키지는 ESM 전용(`import`만 지원, `require()` 불가)이며 Node.js 20.19 이상,
+Bun 또는 워커 런타임이 필요합니다. 서명에 쓰는 `@noble/hashes` 2가 ESM 전용입니다.
+
 ## Runtime API (루트)
 
 `@k-msg/webhook` 루트는 runtime API만 제공합니다.
