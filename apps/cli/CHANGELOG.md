@@ -1,5 +1,13 @@
 # @k-msg/cli
 
+## 0.11.7 — 2026-12-07
+
+### Patch changes
+
+- [3d5529a8](https://github.com/k-otp/k-msg/commit/3d5529a85ed96643b9a16d2ea4bdee0f3fdfc1ee) Updates the bundled `gunshi` and `@gunshi/plugin-completion` to 0.37.3. Commands, options and help output are unchanged. The scripts printed by `k-msg completions <shell>` pick up upstream fixes: fish passes each word to the completion callback as its own argument instead of joining and `eval`-ing them, and zsh and PowerShell no longer send a second empty word when completing after a space. — Thanks @imjlk!
+- [b8166b8c](https://github.com/k-otp/k-msg/commit/b8166b8cc214993cf96f07511d9fb9fcf19ed233) Raise the `zod` dependency range to `^4.6.7`; the CLI binaries now bundle `zod` 4.6.7 and `solapi` 6.1.0. — Thanks @imjlk!
+- Updated dependencies: channel@0.37.0, core@0.37.0, messaging@0.37.0, provider@0.37.0, template@0.37.0, k-msg@0.37.0
+
 ## 0.11.6 — 2026-10-12
 
 ### Patch changes

@@ -1,5 +1,17 @@
 # @k-msg/provider
 
+## 0.37.0 — 2026-12-07
+
+### Minor changes
+
+- [43000651](https://github.com/k-otp/k-msg/commit/43000651952561a77ea8beb11f65b5297464decb) Delivery status lookups now report a provider's own fallback of the queried message. `DeliveryStatusResult` has an optional `fallback` (`status` `DELIVERED` or `FAILED`, the provider's `statusCode` and `statusMessage`), `DeliveryStatusQuery` takes an optional `fallbackGraceMs`, and `@k-msg/core` exports `resolveFailedPrimaryDeliveryStatus`, the rule every provider uses to settle a failed primary send by its fallback.
+  
+  **Behavior change (pre-1.0 minor):** IWINV `getDeliveryStatus` for `ALIMTALK` reads `resendStatus`. A failed AlimTalk whose fallback SMS/LMS was delivered is now `DELIVERED` (with `deliveredAt`) instead of `FAILED`; `statusCode` keeps the AlimTalk code, such as `3019`. A failed fallback stays `FAILED`. Pass `fallbackGraceMs` to keep a failed AlimTalk `PENDING` while its fallback has not reported. SOLAPI sends its fallback as a separate message and does not fill `fallback`. — Thanks @imjlk!
+
+### Patch changes
+
+- Updated dependencies: core@0.37.0, template@0.37.0
+
 ## 0.36.0 — 2026-10-12
 
 ### Minor changes
