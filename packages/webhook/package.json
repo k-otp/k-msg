@@ -4,33 +4,28 @@
   "packageManager": "bun@1.4.5",
   "description": "Webhook system for real-time message event notifications",
   "type": "module",
-  "main": "dist/index.cjs",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": "./dist/index.mjs"
     },
     "./toolkit": {
       "types": "./dist/toolkit/index.d.ts",
-      "import": "./dist/toolkit/index.mjs",
-      "require": "./dist/toolkit/index.cjs"
+      "import": "./dist/toolkit/index.mjs"
     },
     "./adapters/cloudflare": {
       "types": "./dist/adapters/cloudflare/index.d.ts",
-      "import": "./dist/adapters/cloudflare/index.mjs",
-      "require": "./dist/adapters/cloudflare/index.cjs"
+      "import": "./dist/adapters/cloudflare/index.mjs"
     }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
+    "build": "bun run clean && bun run build:esm && bun run build:types",
     "build:esm": "bun build ./src/index.ts ./src/toolkit/index.ts ./src/adapters/cloudflare/index.ts --outdir ./dist --format esm --minify --sourcemap --entry-naming '[dir]/[name].mjs' --external 'bun:test' --external '@k-msg/*' --external 'zod' --external '@noble/hashes'",
-    "build:cjs": "bun build ./src/index.ts ./src/toolkit/index.ts ./src/adapters/cloudflare/index.ts --outdir ./dist --format cjs --minify --sourcemap --entry-naming '[dir]/[name].cjs' --external 'bun:test' --external '@k-msg/*' --external 'zod' --external '@noble/hashes'",
     "build:types": "tsc",
     "dev": "tsc --watch",
     "test": "bun test",
@@ -40,9 +35,12 @@
     "pack": "bun pm pack",
     "publish": "bun publish --access public"
   },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
     "@k-msg/core": "workspace:*",
-    "@noble/hashes": "^1.8.2",
+    "@noble/hashes": "^2.5.0",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -59,7 +57,6 @@
     "callbacks"
   ],
   "files": [
-    "dist/**/*.cjs",
     "dist/**/*.mjs",
     "dist/**/*.d.ts",
     "README.md",

@@ -18,6 +18,10 @@ npm install @k-msg/webhook
 bun add @k-msg/webhook
 ```
 
+The package is ESM-only (`import`, no `require()`) and needs Node.js 20.19 or
+later, Bun, or a worker runtime. Its signing dependency, `@noble/hashes` 2, is
+ESM-only.
+
 ## Runtime API (root)
 
 `@k-msg/webhook` root exports runtime-only APIs:
