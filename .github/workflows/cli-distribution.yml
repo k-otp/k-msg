@@ -34,7 +34,7 @@ env:
 
 jobs:
   build-and-release:
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     permissions:
       contents: write # create the GitHub release
