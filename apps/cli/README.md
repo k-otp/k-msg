@@ -22,6 +22,7 @@ Other install paths are intentionally undocumented here.
 
 By default, the installer also auto-configures shell completion for detected `zsh`, `bash`, or `fish`.
 It resolves shell init files by context:
+
 - `zsh`: `${ZDOTDIR:-$HOME}/.zshrc`
 - `bash`: `~/.bashrc` plus login profile (`~/.bash_profile` or `~/.profile`)
 - `fish`: `~/.config/fish/completions/k-msg.fish`
@@ -162,26 +163,26 @@ export SOLAPI_KAKAO_PF_ID="..."     # Kakao profileId(pfId)
 
 Required values by provider/channel:
 
-| Provider | Channel | Required config keys | Required send-time values | Notes |
-| --- | --- | --- | --- | --- |
-| `aligo` | `SMS/LMS/MMS` | `apiKey`, `userId` | `to`, `text`, sender (`--from` or `aligo.config.sender`) | MMS also needs image input |
-| `aligo` | `ALIMTALK` | `apiKey`, `userId` | `to`, `template-id`, `vars`, senderKey (`--sender-key`/`--channel` alias/`aligo.config.senderKey`), sender (`--from` or `aligo.config.sender`) | `preflight` validates channel/template access; the message is the template body with `vars` filled in by name |
-| `iwinv` | `SMS/LMS/MMS` | `smsApiKey`, `smsAuthKey` | `to`, `text`, sender (`--from` or `iwinv.config.smsSenderNumber`/`senderNumber`) | MMS requires image binary input; `apiKey` is only needed for AlimTalk (`config provider add` fills it in by default, so remove it and the `ALIMTALK` route for SMS-only use) |
-| `iwinv` | `ALIMTALK` | `apiKey` | `to`, `template-id`, `vars` | `vars` are matched to the template's `#{name}` placeholders by name. If failover/reSend is enabled, sender callback is required (`--from` or sender number in config) |
-| `solapi` | `SMS/LMS/MMS` | `apiKey`, `apiSecret` | `to`, `text`, sender (`--from` or `solapi.config.defaultFrom`) | MMS also needs image input |
-| `solapi` | `ALIMTALK` | `apiKey`, `apiSecret` | `to`, `template-id`, `vars`, profileId/pfId (`--sender-key`/channel alias or `solapi.config.kakaoPfId`) | SOLAPI identifies the channel by pfId; no `plusId` is needed |
-| `mock` | all | none | minimal message fields (`to`, `text` or `template-id`/`vars`) | Local test provider |
+| Provider | Channel       | Required config keys      | Required send-time values                                                                                                                      | Notes                                                                                                                                                                        |
+| -------- | ------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aligo`  | `SMS/LMS/MMS` | `apiKey`, `userId`        | `to`, `text`, sender (`--from` or `aligo.config.sender`)                                                                                       | MMS also needs image input                                                                                                                                                   |
+| `aligo`  | `ALIMTALK`    | `apiKey`, `userId`        | `to`, `template-id`, `vars`, senderKey (`--sender-key`/`--channel` alias/`aligo.config.senderKey`), sender (`--from` or `aligo.config.sender`) | `preflight` validates channel/template access; the message is the template body with `vars` filled in by name                                                                |
+| `iwinv`  | `SMS/LMS/MMS` | `smsApiKey`, `smsAuthKey` | `to`, `text`, sender (`--from` or `iwinv.config.smsSenderNumber`/`senderNumber`)                                                               | MMS requires image binary input; `apiKey` is only needed for AlimTalk (`config provider add` fills it in by default, so remove it and the `ALIMTALK` route for SMS-only use) |
+| `iwinv`  | `ALIMTALK`    | `apiKey`                  | `to`, `template-id`, `vars`                                                                                                                    | `vars` are matched to the template's `#{name}` placeholders by name. If failover/reSend is enabled, sender callback is required (`--from` or sender number in config)        |
+| `solapi` | `SMS/LMS/MMS` | `apiKey`, `apiSecret`     | `to`, `text`, sender (`--from` or `solapi.config.defaultFrom`)                                                                                 | MMS also needs image input                                                                                                                                                   |
+| `solapi` | `ALIMTALK`    | `apiKey`, `apiSecret`     | `to`, `template-id`, `vars`, profileId/pfId (`--sender-key`/channel alias or `solapi.config.kakaoPfId`)                                        | SOLAPI identifies the channel by pfId; no `plusId` is needed                                                                                                                 |
+| `mock`   | all           | none                      | minimal message fields (`to`, `text` or `template-id`/`vars`)                                                                                  | Local test provider                                                                                                                                                          |
 
 ### Provider onboarding expectations
 
 CLI readiness checks describe the vendor prerequisite path. They do **not** create or manage a generic channel approval state.
 
-| Provider | Vendor prerequisite path | What CLI checks | Recommended next command |
-| --- | --- | --- | --- |
-| `iwinv` | Manual console approval | config keys, manual evidence record, template probe, sender fallback config | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
-| `aligo` | API-backed Kakao channel path | config keys, channel/template capabilities, Kakao list probe, plusId inference guidance | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
-| `solapi` | External vendor metadata + explicit binding | config keys, pfId/profileId binding, template probe result when available | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
-| `mock` | Local fixture only | basic capability checks and seed template path | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| Provider | Vendor prerequisite path                    | What CLI checks                                                                         | Recommended next command                               |
+| -------- | ------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `iwinv`  | Manual console approval                     | config keys, manual evidence record, template probe, sender fallback config             | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| `aligo`  | API-backed Kakao channel path               | config keys, channel/template capabilities, Kakao list probe, plusId inference guidance | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| `solapi` | External vendor metadata + explicit binding | config keys, pfId/profileId binding, template probe result when available               | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| `mock`   | Local fixture only                          | basic capability checks and seed template path                                          | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
 
 ## Commands
 

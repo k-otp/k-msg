@@ -1,6 +1,7 @@
 # IWINV Provider (English)
 
 K-Message IWINV provider with unified send API for:
+
 - AlimTalk
 - SMS / LMS / MMS
 - RCS templates (`RCS_TPL`)
@@ -59,6 +60,7 @@ For CLI:
   - `{"code":206,"message":"등록하지 않은 IP에서는 발송되지 않습니다."}` when IP is not whitelisted
 
 Template variables:
+
 - IWINV's `templateParam` is a positional array, and IWINV's spec does not say how positions map
   to placeholders. `IWINVProvider` sends one value per distinct `#{name}`, in the order the names
   first appear in the template content and then in its button links (IWINV's manual reuses one
@@ -74,6 +76,7 @@ Template variables:
   made; IWINV itself refuses a template that needs values (code `508`).
 
 Fallback SMS/LMS (`reSend`):
+
 - `failover.fallbackContent` (or `providerOptions.resendContent`) is sent as `resendContent`
   with `resendType: "N"`, IWINV's direct-input type. `failover.fallbackTitle` becomes
   `resendTitle`, the LMS title.
@@ -90,6 +93,7 @@ Fallback SMS/LMS (`reSend`):
   (`resolveFailedPrimaryDeliveryStatus` in `@k-msg/core`).
 
 AlimTalk `code` quick reference:
+
 - `200`: sent
 - `501`: invalid `templateCode`
 - `505`: sender number is not pre-registered
@@ -109,6 +113,7 @@ AlimTalk `code` quick reference:
   - `{"resultCode":0,"message":"전송 성공","requestNo":"...","msgType":"SMS"}`
 
 Important:
+
 - In our runtime verification, lowercase header key `secret` worked for SMS v2.
 - If your service is IP-restricted, whitelist the real egress IP.
 - MMS image input is `options.media.image.bytes` or `options.media.image.blob` only.
@@ -125,6 +130,7 @@ Important:
   - Body: `{"version":"1.0"}`
 
 Note:
+
 - `IWINVProvider` supports `getBalance(query?)`.
   - default channel: `ALIMTALK` (uses AlimTalk charge API), or `SMS` when `apiKey` is not set
   - `SMS/LMS/MMS`: uses SMS v2 charge API (`secret` auth)

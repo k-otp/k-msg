@@ -481,7 +481,11 @@ export class SendQueue extends DurableObject<Env> {
   );
 
   async alarm(): Promise<void> {
-    for (let job = await this.queue.dequeue(); job; job = await this.queue.dequeue()) {
+    for (
+      let job = await this.queue.dequeue();
+      job;
+      job = await this.queue.dequeue()
+    ) {
       const result = await kmsg.send(job.data, {
         signal: AbortSignal.timeout(10_000),
       });
@@ -531,7 +535,8 @@ export default {
       initializeSchema: false,
       // 발송은 10초 후 타임아웃되므로 1분이면 충분합니다.
       leaseMs: 60_000,
-      onLeaseExpired: (job) => console.warn("lease expired", job.id, job.status),
+      onLeaseExpired: (job) =>
+        console.warn("lease expired", job.id, job.status),
     });
 
     for (let job = await queue.dequeue(); job; job = await queue.dequeue()) {
@@ -593,11 +598,11 @@ const spec = getDeliveryTrackingSchemaSpec(trackingOptions);
 
 `typeStrategy.timestamp`는 시간 컬럼(`requested_at`, `next_check_at` 등 `*_at` 컬럼)의 타입을 정합니다:
 
-| `timestamp` | Postgres | MySQL | SQLite / D1 |
-| --- | --- | --- | --- |
-| `bigint` (기본값) | `BIGINT` | `BIGINT` | `INTEGER` |
-| `integer` | `BIGINT` | `BIGINT` | `INTEGER` |
-| `date` | `TIMESTAMPTZ` | `BIGINT` | `INTEGER` |
+| `timestamp`       | Postgres      | MySQL    | SQLite / D1 |
+| ----------------- | ------------- | -------- | ----------- |
+| `bigint` (기본값) | `BIGINT`      | `BIGINT` | `INTEGER`   |
+| `integer`         | `BIGINT`      | `BIGINT` | `INTEGER`   |
+| `date`            | `TIMESTAMPTZ` | `BIGINT` | `INTEGER`   |
 
 스토어는 숫자 시간 컬럼에 epoch 밀리초를, `TIMESTAMPTZ` 컬럼에 `Date`를 씁니다. epoch 밀리초(현재 약 1.8 × 10¹²)에는 64비트가 필요합니다. SQLite의 `INTEGER`는 64비트이지만 Postgres와 MySQL의 `INTEGER`는 32비트이므로, `integer`는 `bigint`의 별칭입니다.
 
@@ -639,8 +644,8 @@ DELETE FROM kmsg_delivery_tracking WHERE requested_at = 2147483647;
 ### Drizzle 지원 버전
 
 | `@k-msg/messaging` | 지원 `drizzle-orm` |
-| --- | --- |
-| `0.19.x` | `^0.44.0 || ^0.45.0 || >=1.0.0-beta <1.0.0` |
+| ------------------ | ------------------ |
+| `0.19.x`           | `^0.44.0           |     | ^0.45.0 |     | >=1.0.0-beta <1.0.0` |
 
 이 라인의 호환성은 CI `drizzle-compat` 매트릭스로 검증합니다:
 

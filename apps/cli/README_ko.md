@@ -22,6 +22,7 @@ k-msg --help
 
 기본 동작으로 설치 시 감지된 `zsh`, `bash`, `fish`에 대해 shell completion도 자동 설정됩니다.
 셸 컨텍스트 기준 초기화 파일은 아래처럼 결정됩니다.
+
 - `zsh`: `${ZDOTDIR:-$HOME}/.zshrc`
 - `bash`: `~/.bashrc` + 로그인 프로필(`~/.bash_profile` 또는 `~/.profile`)
 - `fish`: `~/.config/fish/completions/k-msg.fish`
@@ -162,26 +163,26 @@ export SOLAPI_KAKAO_PF_ID="..."     # Kakao profileId(pfId)
 
 프로바이더/채널별 필수값:
 
-| Provider | 채널 | 필수 config 키 | 발송 시 필수값 | 참고 |
-| --- | --- | --- | --- | --- |
-| `aligo` | `SMS/LMS/MMS` | `apiKey`, `userId` | `to`, `text`, 발신번호 (`--from` 또는 `aligo.config.sender`) | MMS는 이미지 입력도 필요 |
-| `aligo` | `ALIMTALK` | `apiKey`, `userId` | `to`, `template-id`, `vars`, senderKey (`--sender-key`/`--channel` alias/`aligo.config.senderKey`), 발신번호 (`--from` 또는 `aligo.config.sender`) | `preflight`에서 채널/템플릿 접근성 확인, 메시지는 `vars`를 이름으로 채운 템플릿 본문 |
-| `iwinv` | `SMS/LMS/MMS` | `smsApiKey`, `smsAuthKey` | `to`, `text`, 발신번호 (`--from` 또는 `iwinv.config.smsSenderNumber`/`senderNumber`) | MMS는 바이너리 이미지 입력 필요, `apiKey`는 알림톡에만 필요 (`config provider add`가 기본값으로 넣으므로 SMS만 쓸 때는 `apiKey`와 `ALIMTALK` 라우트를 지우세요) |
-| `iwinv` | `ALIMTALK` | `apiKey` | `to`, `template-id`, `vars` | `vars`는 템플릿의 `#{이름}` 변수에 이름으로 매칭. failover/reSend 활성화 시 callback 발신번호 필요 (`--from` 또는 config sender) |
-| `solapi` | `SMS/LMS/MMS` | `apiKey`, `apiSecret` | `to`, `text`, 발신번호 (`--from` 또는 `solapi.config.defaultFrom`) | MMS는 이미지 입력도 필요 |
-| `solapi` | `ALIMTALK` | `apiKey`, `apiSecret` | `to`, `template-id`, `vars`, profileId/pfId (`--sender-key`/채널 alias 또는 `solapi.config.kakaoPfId`) | SOLAPI는 pfId로 채널을 식별하므로 `plusId`가 필요 없음 |
-| `mock` | 전체 | 없음 | 최소 메시지 필드 (`to`, `text` 또는 `template-id`/`vars`) | 로컬 테스트용 provider |
+| Provider | 채널          | 필수 config 키            | 발송 시 필수값                                                                                                                                     | 참고                                                                                                                                                            |
+| -------- | ------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aligo`  | `SMS/LMS/MMS` | `apiKey`, `userId`        | `to`, `text`, 발신번호 (`--from` 또는 `aligo.config.sender`)                                                                                       | MMS는 이미지 입력도 필요                                                                                                                                        |
+| `aligo`  | `ALIMTALK`    | `apiKey`, `userId`        | `to`, `template-id`, `vars`, senderKey (`--sender-key`/`--channel` alias/`aligo.config.senderKey`), 발신번호 (`--from` 또는 `aligo.config.sender`) | `preflight`에서 채널/템플릿 접근성 확인, 메시지는 `vars`를 이름으로 채운 템플릿 본문                                                                            |
+| `iwinv`  | `SMS/LMS/MMS` | `smsApiKey`, `smsAuthKey` | `to`, `text`, 발신번호 (`--from` 또는 `iwinv.config.smsSenderNumber`/`senderNumber`)                                                               | MMS는 바이너리 이미지 입력 필요, `apiKey`는 알림톡에만 필요 (`config provider add`가 기본값으로 넣으므로 SMS만 쓸 때는 `apiKey`와 `ALIMTALK` 라우트를 지우세요) |
+| `iwinv`  | `ALIMTALK`    | `apiKey`                  | `to`, `template-id`, `vars`                                                                                                                        | `vars`는 템플릿의 `#{이름}` 변수에 이름으로 매칭. failover/reSend 활성화 시 callback 발신번호 필요 (`--from` 또는 config sender)                                |
+| `solapi` | `SMS/LMS/MMS` | `apiKey`, `apiSecret`     | `to`, `text`, 발신번호 (`--from` 또는 `solapi.config.defaultFrom`)                                                                                 | MMS는 이미지 입력도 필요                                                                                                                                        |
+| `solapi` | `ALIMTALK`    | `apiKey`, `apiSecret`     | `to`, `template-id`, `vars`, profileId/pfId (`--sender-key`/채널 alias 또는 `solapi.config.kakaoPfId`)                                             | SOLAPI는 pfId로 채널을 식별하므로 `plusId`가 필요 없음                                                                                                          |
+| `mock`   | 전체          | 없음                      | 최소 메시지 필드 (`to`, `text` 또는 `template-id`/`vars`)                                                                                          | 로컬 테스트용 provider                                                                                                                                          |
 
 ### 프로바이더 온보딩 기대치
 
 CLI readiness check는 벤더 prerequisite path를 설명합니다. generic channel approval 상태를 CLI가 생성하거나 관리하지는 않습니다.
 
-| Provider | 벤더 prerequisite path | CLI가 점검하는 항목 | 권장 다음 명령 |
-| --- | --- | --- | --- |
-| `iwinv` | 벤더 콘솔 수동 승인 | config 키, manual evidence record, 템플릿 probe, sender fallback config | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
-| `aligo` | API 기반 Kakao channel path | config 키, channel/template capability, Kakao list probe, plusId inference guidance | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
-| `solapi` | 외부 벤더 메타데이터 + explicit binding | config 키, pfId/profileId 바인딩, 가능한 범위의 template probe | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
-| `mock` | 로컬 fixture 전용 | 기본 capability check와 seed template 경로 | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| Provider | 벤더 prerequisite path                  | CLI가 점검하는 항목                                                                 | 권장 다음 명령                                         |
+| -------- | --------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `iwinv`  | 벤더 콘솔 수동 승인                     | config 키, manual evidence record, 템플릿 probe, sender fallback config             | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| `aligo`  | API 기반 Kakao channel path             | config 키, channel/template capability, Kakao list probe, plusId inference guidance | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| `solapi` | 외부 벤더 메타데이터 + explicit binding | config 키, pfId/profileId 바인딩, 가능한 범위의 template probe                      | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
+| `mock`   | 로컬 fixture 전용                       | 기본 capability check와 seed template 경로                                          | `k-msg providers doctor` -> `k-msg alimtalk preflight` |
 
 ## 명령어
 

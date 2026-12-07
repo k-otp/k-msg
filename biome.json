@@ -13,7 +13,7 @@
     "indentWidth": 2,
     "lineWidth": 80
   },
-  "markdown": { "formatter": { "enabled": false } },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "includes": [
       "**",
@@ -22,7 +22,11 @@
       "!**/.astro",
       "!**/.sisyphus",
       "!**/coverage",
-      "!**/build"
+      "!**/build",
+      "!**/CHANGELOG.md",
+      "!apps/docs/src/content/**/*.md",
+      "!.sampo/changesets",
+      "!docs/architecture/typescript-graph.md"
     ]
   }
 }

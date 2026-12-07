@@ -139,13 +139,13 @@ export default {
 이벤트로 바꿔 emit하세요. provider가 메시지를 받기 전 상태인 `PENDING`에는
 이벤트가 없습니다.
 
-| 전송 상태 | 이벤트 |
-| --- | --- |
-| `SENT` | `message.sent` |
-| `DELIVERED` | `message.delivered` |
-| `FAILED` | `message.failed` |
-| `CANCELLED` | `message.cancelled` |
-| `UNKNOWN` | `message.unknown`: provider에 상태 조회가 없는 경우처럼 최종 결과 없이 추적이 끝남 |
+| 전송 상태   | 이벤트                                                                             |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `SENT`      | `message.sent`                                                                     |
+| `DELIVERED` | `message.delivered`                                                                |
+| `FAILED`    | `message.failed`                                                                   |
+| `CANCELLED` | `message.cancelled`                                                                |
+| `UNKNOWN`   | `message.unknown`: provider에 상태 조회가 없는 경우처럼 최종 결과 없이 추적이 끝남 |
 
 `message.clicked`, `message.read`도 사용할 수 있습니다.
 
@@ -171,7 +171,10 @@ const config: WebhookConfig = {
   retryDelayMs: 1_000,
   timeoutMs: 5_000,
   enableSecurity: false,
-  enabledEvents: [WebhookEventType.MESSAGE_SENT, WebhookEventType.MESSAGE_FAILED],
+  enabledEvents: [
+    WebhookEventType.MESSAGE_SENT,
+    WebhookEventType.MESSAGE_FAILED,
+  ],
 };
 
 function createRuntime(env: Env): WebhookRuntimeService {
@@ -377,11 +380,11 @@ secret은 field crypto 사용 여부와 관계없이 앞뒤 공백까지 주어�
 
 모든 요청에는 다음 헤더가 붙습니다.
 
-| 헤더 | 값 |
-| --- | --- |
-| `X-Webhook-ID` | 이벤트 id |
-| `X-Webhook-Event` | 이벤트 타입 |
-| `X-Webhook-Timestamp` | 해당 attempt를 보낸 시각의 Unix time(초) |
+| 헤더                  | 값                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| `X-Webhook-ID`        | 이벤트 id                                                                                     |
+| `X-Webhook-Event`     | 이벤트 타입                                                                                   |
+| `X-Webhook-Timestamp` | 해당 attempt를 보낸 시각의 Unix time(초)                                                      |
 | `X-Webhook-Signature` | `sha256=` 뒤에 `<X-Webhook-Timestamp>.<원본 body>`의 HMAC-SHA256 hex. `enableSecurity`일 때만 |
 
 엔드포인트에 지정한 `headers`도 함께 보내지만 위 헤더를 덮어쓰지는
@@ -434,18 +437,18 @@ Node 스타일 헤더 레코드(`req.headers`)와 `express.raw()`의 `Buffer` �
 
 ## 마이그레이션 (브레이킹)
 
-| 기존 | 변경 |
-| --- | --- |
-| 루트 `WebhookService` | 루트 `WebhookRuntimeService` |
-| `registerEndpoint()` 시 자동 테스트 전송 | `addEndpoint()` + 필요 시 `probeEndpoint()` |
-| 고급 클래스 루트 import | `@k-msg/webhook/toolkit`에서 import |
-| Cloudflare persistence 수동 구성 | `@k-msg/webhook/adapters/cloudflare` 사용 |
-| `fields.secret` / `fields.payload` 없이, 또는 `plain`/`mask`로 설정한 `fieldCrypto.endpoint` / `fieldCrypto.delivery` | `fields.secret`(endpoint)과 `fields.payload`(delivery)를 `encrypt` 또는 `encrypt+hash`로 설정. 그 외 값은 이제 시작 시 실패 |
-| `fieldCrypto.tenantId`를 설정한 상태로 저장한 암호문 | 이제 tenant에도 바인딩됨. 이전에 저장된 값은 `fieldCrypto.acceptLegacyAad`를 켜지 않으면 거부됨. 플래그를 켠 채 배포하고, 모든 인스턴스가 새 버전으로 바뀐 뒤 `runtime.migrateFieldCryptoToTenant()`를 한 번 실행해 재암호화한 다음(이전 버전 인스턴스는 tenant 없는 값을 계속 쓰므로, 다시 실행하면 그 값도 옮겨짐) 플래그를 제거. 실행하는 동안 다른 인스턴스의 엔드포인트 변경은 멈출 것. 커스텀 delivery store는 `replace()`와 `list()`의 `before` 커서를 지원해야 함 |
-| 기본 HTTP client가 모든 공인 HTTPS 호스트로 전송 | `delivery.allowedHosts`에 있는 호스트로만 전송하고, 그 밖의 호스트는 `addEndpoint()` / `updateEndpoint()`가 `WebhookHostNotAllowedError`를 던짐. 수신 호스트를 `allowedHosts`에 추가하거나, 임의 URL에는 DNS를 고정하거나 egress를 걸러 주는 `httpClient`를 주입 ([외부 전송 호스트 정책](#외부-전송-호스트-정책) 참고) |
-| `httpClient` 없이 `new WebhookRuntimeService({ security: { allowPrivateHosts: true } })` | 생성 시점에 "Private webhook destinations require an explicitly configured HTTP client" 예외. 로컬 개발에서는 `httpClient`를 넘기거나, `allowPrivateHosts`를 빼고 호스트를 `allowedHosts`에 추가 |
-| 전송 시도에 수신 측 응답 전체 저장 | 저장되는 `responseBody`는 앞 4096바이트(`maxResponseBodyBytes`, `0`이면 저장 안 함)이고, 잘렸으면 `responseBodyTruncated`로 표시 |
-| `@k-msg/webhook/toolkit`의 `BatchDispatcher` / `BatchConfig` | 제거됨. 실제 요청을 보낸 적이 없음. `runtime.emit()` / `flush()`를 쓰거나, 단건 전송은 `WebhookDispatcher.dispatch()` 사용 ([Toolkit subpath](#toolkit-subpath) 참고) |
+| 기존                                                                                                                  | 변경                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 루트 `WebhookService`                                                                                                 | 루트 `WebhookRuntimeService`                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `registerEndpoint()` 시 자동 테스트 전송                                                                              | `addEndpoint()` + 필요 시 `probeEndpoint()`                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 고급 클래스 루트 import                                                                                               | `@k-msg/webhook/toolkit`에서 import                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Cloudflare persistence 수동 구성                                                                                      | `@k-msg/webhook/adapters/cloudflare` 사용                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `fields.secret` / `fields.payload` 없이, 또는 `plain`/`mask`로 설정한 `fieldCrypto.endpoint` / `fieldCrypto.delivery` | `fields.secret`(endpoint)과 `fields.payload`(delivery)를 `encrypt` 또는 `encrypt+hash`로 설정. 그 외 값은 이제 시작 시 실패                                                                                                                                                                                                                                                                                                                                               |
+| `fieldCrypto.tenantId`를 설정한 상태로 저장한 암호문                                                                  | 이제 tenant에도 바인딩됨. 이전에 저장된 값은 `fieldCrypto.acceptLegacyAad`를 켜지 않으면 거부됨. 플래그를 켠 채 배포하고, 모든 인스턴스가 새 버전으로 바뀐 뒤 `runtime.migrateFieldCryptoToTenant()`를 한 번 실행해 재암호화한 다음(이전 버전 인스턴스는 tenant 없는 값을 계속 쓰므로, 다시 실행하면 그 값도 옮겨짐) 플래그를 제거. 실행하는 동안 다른 인스턴스의 엔드포인트 변경은 멈출 것. 커스텀 delivery store는 `replace()`와 `list()`의 `before` 커서를 지원해야 함 |
+| 기본 HTTP client가 모든 공인 HTTPS 호스트로 전송                                                                      | `delivery.allowedHosts`에 있는 호스트로만 전송하고, 그 밖의 호스트는 `addEndpoint()` / `updateEndpoint()`가 `WebhookHostNotAllowedError`를 던짐. 수신 호스트를 `allowedHosts`에 추가하거나, 임의 URL에는 DNS를 고정하거나 egress를 걸러 주는 `httpClient`를 주입 ([외부 전송 호스트 정책](#외부-전송-호스트-정책) 참고)                                                                                                                                                   |
+| `httpClient` 없이 `new WebhookRuntimeService({ security: { allowPrivateHosts: true } })`                              | 생성 시점에 "Private webhook destinations require an explicitly configured HTTP client" 예외. 로컬 개발에서는 `httpClient`를 넘기거나, `allowPrivateHosts`를 빼고 호스트를 `allowedHosts`에 추가                                                                                                                                                                                                                                                                          |
+| 전송 시도에 수신 측 응답 전체 저장                                                                                    | 저장되는 `responseBody`는 앞 4096바이트(`maxResponseBodyBytes`, `0`이면 저장 안 함)이고, 잘렸으면 `responseBodyTruncated`로 표시                                                                                                                                                                                                                                                                                                                                          |
+| `@k-msg/webhook/toolkit`의 `BatchDispatcher` / `BatchConfig`                                                          | 제거됨. 실제 요청을 보낸 적이 없음. `runtime.emit()` / `flush()`를 쓰거나, 단건 전송은 `WebhookDispatcher.dispatch()` 사용 ([Toolkit subpath](#toolkit-subpath) 참고)                                                                                                                                                                                                                                                                                                     |
 
 `hooks.example.com`으로 전송하는 Worker의 변경 전후는 다음과 같습니다.
 

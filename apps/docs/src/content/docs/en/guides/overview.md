@@ -9,7 +9,6 @@ Unified end-user API:
 - `new KMsg({ providers, routing, defaults, hooks })`
 - `kmsg.send({ type, ... })` (default SMS when `type` is omitted)
 
-
 ## What is K-Message?
 
 K-Message is a TypeScript library for Korean multi-channel messaging platforms.

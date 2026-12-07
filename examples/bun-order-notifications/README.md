@@ -85,11 +85,11 @@ Set these in `.env`:
 
 Then the variables of each provider you selected:
 
-| Provider | Sending the AlimTalk | Sending SMS and LMS |
-| --- | --- | --- |
-| `iwinv` | `IWINV_API_KEY` | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`, `IWINV_SMS_COMPANY_ID` (IWINV's SMS status API needs the company id) |
-| `solapi` | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`, `KAKAO_PROFILE_ID` (the pfId), `KAKAO_PLUS_ID` (the channel ID, such as `@myshop`; k-msg requires it for SOLAPI) | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET` |
-| `aligo` | `ALIGO_API_KEY`, `ALIGO_USER_ID`, `KAKAO_PROFILE_ID` (the sender key) | `ALIGO_API_KEY`, `ALIGO_USER_ID` |
+| Provider | Sending the AlimTalk                                                                                                                                    | Sending SMS and LMS                                                                                                              |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `iwinv`  | `IWINV_API_KEY`                                                                                                                                         | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`, `IWINV_SMS_COMPANY_ID` (IWINV's SMS status API needs the company id) |
+| `solapi` | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`, `KAKAO_PROFILE_ID` (the pfId), `KAKAO_PLUS_ID` (the channel ID, such as `@myshop`; k-msg requires it for SOLAPI) | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`                                                                                            |
+| `aligo`  | `ALIGO_API_KEY`, `ALIGO_USER_ID`, `KAKAO_PROFILE_ID` (the sender key)                                                                                   | `ALIGO_API_KEY`, `ALIGO_USER_ID`                                                                                                 |
 
 `ALIGO_TEST_MODE=true` makes Aligo validate requests without sending them, and
 `TRACKING_DB_PATH` moves the SQLite file. Only the selected providers'
@@ -121,13 +121,13 @@ Body: `{"phone":"010-1234-5678","customerName":"Minji Kim","trackingNumber":"123
 number; `customerName` is 1 to 50 characters; `trackingNumber` is 6 to 30
 letters, digits or `-`.
 
-| Status | Meaning |
-| --- | --- |
-| `202` | `{"messageId":"..."}`: the provider accepted the AlimTalk |
-| `400` | `INVALID_REQUEST`, with every problem in the message |
-| `429` | `RATE_LIMITED`: the provider is rate limiting sends |
-| `502` | `PROVIDER_ERROR`: the provider refused the send, usually because of credentials, balance, the template or the sender number. The server log has the provider's message. |
-| `503` | `PROVIDER_UNAVAILABLE`: a network error or the 10-second timeout; try again later |
+| Status | Meaning                                                                                                                                                                 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `202`  | `{"messageId":"..."}`: the provider accepted the AlimTalk                                                                                                               |
+| `400`  | `INVALID_REQUEST`, with every problem in the message                                                                                                                    |
+| `429`  | `RATE_LIMITED`: the provider is rate limiting sends                                                                                                                     |
+| `502`  | `PROVIDER_ERROR`: the provider refused the send, usually because of credentials, balance, the template or the sender number. The server log has the provider's message. |
+| `503`  | `PROVIDER_UNAVAILABLE`: a network error or the 10-second timeout; try again later                                                                                       |
 
 ### `POST /orders/shipped/batch`
 

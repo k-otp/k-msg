@@ -36,16 +36,16 @@ cron, every minute -> DeliveryTrackingService.runOnce -> provider status lookup
                                                  '-> D1 kmsg_webhook_deliveries
 ```
 
-| File | Purpose |
-| --- | --- |
-| `src/index.ts` | Routes, error handling and the `scheduled` handler |
-| `src/env.ts` | Checks bindings, vars and secrets on every request and cron run |
-| `src/providers.ts` | Creates the provider `KMSG_PROVIDER` selects |
-| `src/runtime.ts` | Builds `KMsg`, the tracking service and the status webhooks per request |
-| `src/webhooks.ts` | Webhook runtime, URL rules, signing and verification |
-| `src/http.ts` | Bearer authentication, JSON body reading, send error mapping |
-| `src/validation.ts` | Request body checks |
-| `migrations/` | D1 schema |
+| File                | Purpose                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| `src/index.ts`      | Routes, error handling and the `scheduled` handler                      |
+| `src/env.ts`        | Checks bindings, vars and secrets on every request and cron run         |
+| `src/providers.ts`  | Creates the provider `KMSG_PROVIDER` selects                            |
+| `src/runtime.ts`    | Builds `KMsg`, the tracking service and the status webhooks per request |
+| `src/webhooks.ts`   | Webhook runtime, URL rules, signing and verification                    |
+| `src/http.ts`       | Bearer authentication, JSON body reading, send error mapping            |
+| `src/validation.ts` | Request body checks                                                     |
+| `migrations/`       | D1 schema                                                               |
 
 Each request and cron run builds its own `KMsg`, tracking service and webhook
 runtime from the bindings. Nothing that holds I/O state is kept in module
@@ -174,12 +174,12 @@ request answers `500 CONFIGURATION_ERROR` and the log names the value.
 `0212345678` or `1588-1234`; carriers reject messages from unregistered
 numbers.
 
-| `KMSG_PROVIDER` | Secrets | Notes |
-| --- | --- | --- |
-| `mock` | none | Default. Keeps messages in memory and reports them as `DELIVERED`. Local development only. |
-| `iwinv` | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`, `IWINV_SMS_COMPANY_ID` | `IWINVProvider` needs the AlimTalk key even for SMS, and SMS status lookups need the company id. |
-| `solapi` | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET` | The `solapi` SDK needs `nodejs_compat`, which `wrangler.jsonc` enables. It takes no abort signal, so the 10-second send timeout does not apply. |
-| `aligo` | `ALIGO_API_KEY`, `ALIGO_USER_ID` | `ALIGO_TEST_MODE=true` makes Aligo accept messages without sending them. Aligo has no status lookup in k-msg: its messages stay `SENT` until the tracker gives up after 24 hours and marks them `UNKNOWN`. |
+| `KMSG_PROVIDER` | Secrets                                                                            | Notes                                                                                                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mock`          | none                                                                               | Default. Keeps messages in memory and reports them as `DELIVERED`. Local development only.                                                                                                                 |
+| `iwinv`         | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`, `IWINV_SMS_COMPANY_ID` | `IWINVProvider` needs the AlimTalk key even for SMS, and SMS status lookups need the company id.                                                                                                           |
+| `solapi`        | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`                                              | The `solapi` SDK needs `nodejs_compat`, which `wrangler.jsonc` enables. It takes no abort signal, so the 10-second send timeout does not apply.                                                            |
+| `aligo`         | `ALIGO_API_KEY`, `ALIGO_USER_ID`                                                   | `ALIGO_TEST_MODE=true` makes Aligo accept messages without sending them. Aligo has no status lookup in k-msg: its messages stay `SENT` until the tracker gives up after 24 hours and marks them `UNKNOWN`. |
 
 IWINV and Aligo only accept API calls from IP addresses registered in their
 consoles, and a Worker does not send from a fixed address. Check the
@@ -205,11 +205,11 @@ provider gets 10 seconds to answer (SOLAPI ignores this limit). Failures keep
 the provider's own error text in the logs and answer with the
 `KMsgErrorCode`:
 
-| Status | `code` |
-| --- | --- |
-| `429` | `RATE_LIMIT_EXCEEDED`, with `Retry-After` when the provider gives one |
-| `503` | `NETWORK_ERROR`, `NETWORK_SERVICE_UNAVAILABLE`, `REQUEST_ABORTED`, or `NETWORK_TIMEOUT`, after which the message may still have been sent |
-| `502` | Any other code, such as `AUTHENTICATION_FAILED`, `INSUFFICIENT_BALANCE` or `INVALID_REQUEST` |
+| Status | `code`                                                                                                                                    |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `429`  | `RATE_LIMIT_EXCEEDED`, with `Retry-After` when the provider gives one                                                                     |
+| `503`  | `NETWORK_ERROR`, `NETWORK_SERVICE_UNAVAILABLE`, `REQUEST_ABORTED`, or `NETWORK_TIMEOUT`, after which the message may still have been sent |
+| `502`  | Any other code, such as `AUTHENTICATION_FAILED`, `INSUFFICIENT_BALANCE` or `INVALID_REQUEST`                                              |
 
 ### `GET /messages/:messageId` (admin)
 
@@ -281,18 +281,24 @@ A delivery is a `POST` with a JSON body:
   "type": "message.delivered",
   "timestamp": "2026-09-26T13:28:19.788Z",
   "version": "1.0",
-  "data": { "...": "the GET /messages/:messageId fields", "previousStatus": "SENT" },
-  "metadata": { "messageId": "00445612-e3e6-41b0-aa0e-a6f9b1e5282b", "providerId": "mock" }
+  "data": {
+    "...": "the GET /messages/:messageId fields",
+    "previousStatus": "SENT"
+  },
+  "metadata": {
+    "messageId": "00445612-e3e6-41b0-aa0e-a6f9b1e5282b",
+    "providerId": "mock"
+  }
 }
 ```
 
 and these headers:
 
-| Header | Value |
-| --- | --- |
-| `X-Webhook-ID` | The event id (not covered by the signature) |
-| `X-Webhook-Event` | The event type |
-| `X-Webhook-Timestamp` | Unix time in seconds |
+| Header                | Value                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| `X-Webhook-ID`        | The event id (not covered by the signature)                                                     |
+| `X-Webhook-Event`     | The event type                                                                                  |
+| `X-Webhook-Timestamp` | Unix time in seconds                                                                            |
 | `X-Webhook-Signature` | `sha256=` and the hex HMAC-SHA256 of `<timestamp>.<raw body>`, keyed with the endpoint's secret |
 
 A receiver checks the signature over the raw body, rejects timestamps more
@@ -308,8 +314,12 @@ export function isAuthentic(body: string, headers: Headers, secret: string) {
   const timestamp = headers.get("X-Webhook-Timestamp") ?? "";
   const signature = headers.get("X-Webhook-Signature") ?? "";
   return (
-    signatures.verifySignatureWithTimestamp(body, timestamp, signature, secret) &&
-    signatures.verifyTimestamp(timestamp, 300)
+    signatures.verifySignatureWithTimestamp(
+      body,
+      timestamp,
+      signature,
+      secret,
+    ) && signatures.verifyTimestamp(timestamp, 300)
   );
 }
 ```
@@ -322,11 +332,11 @@ keeps every attempt, and the Worker logs `webhook delivery failed`.
 
 ## Schema and migrations
 
-| Migration | Tables | Source |
-| --- | --- | --- |
-| `0001_delivery_tracking.sql` | `kmsg_delivery_tracking` | `buildDeliveryTrackingSchemaSql({ dialect: "sqlite" })` from `@k-msg/messaging/adapters/cloudflare`, the same SQL as `k-msg db schema print --dialect sqlite --target tracking --format sql` |
-| `0002_webhooks.sql` | `kmsg_webhook_endpoints`, `kmsg_webhook_deliveries` | `buildWebhookSchemaSql()` from `@k-msg/webhook/adapters/cloudflare` |
-| `0003_sample_receiver.sql` | `sample_receiver_events` | This example's receiver, not k-msg |
+| Migration                    | Tables                                              | Source                                                                                                                                                                                       |
+| ---------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0001_delivery_tracking.sql` | `kmsg_delivery_tracking`                            | `buildDeliveryTrackingSchemaSql({ dialect: "sqlite" })` from `@k-msg/messaging/adapters/cloudflare`, the same SQL as `k-msg db schema print --dialect sqlite --target tracking --format sql` |
+| `0002_webhooks.sql`          | `kmsg_webhook_endpoints`, `kmsg_webhook_deliveries` | `buildWebhookSchemaSql()` from `@k-msg/webhook/adapters/cloudflare`                                                                                                                          |
+| `0003_sample_receiver.sql`   | `sample_receiver_events`                            | This example's receiver, not k-msg                                                                                                                                                           |
 
 The migrations are the source of truth: the tracking store and the webhook
 persistence are both created with `initializeSchema: false`, so requests run
