@@ -75,6 +75,11 @@ CLI 기준:
 - 대체문자 내용이 없으면 `resendType`을 보내지 않아 IWINV 기본값 `"Y"`(알림톡 내용 재발송)가 적용됩니다.
 - IWINV는 내용 길이에 따라 SMS(90바이트 이하) 또는 LMS로 보내므로 `failover.fallbackChannel`에
   대응하는 IWINV 필드는 없습니다.
+- `getDeliveryStatus({ type: "ALIMTALK", ... })`는 대체문자 결과를 `fallback`으로 돌려주고
+  (`resendStatus`: `OK`면 `DELIVERED`, 그 밖의 코드는 `FAILED`) 상태도 그 결과로 정합니다. 알림톡이
+  실패했어도 대체문자가 도착했으면 `DELIVERED`이고 `statusCode`는 알림톡 코드(예: 카카오톡 사용자가
+  아님 `3019`)로 남습니다. 대체문자 결과가 아직 없으면 `FAILED`이고, `query.fallbackGraceMs`를 넘기면
+  알림톡 발송 뒤 그 시간 동안은 `PENDING`입니다(`@k-msg/core`의 `resolveFailedPrimaryDeliveryStatus`).
 
 알림톡 `code` 요약:
 - `200`: 발송 성공

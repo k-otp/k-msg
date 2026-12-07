@@ -16,6 +16,12 @@ import { mapSolapiError } from "./solapi.error";
 import { mapSolapiStatusCode, parseDate } from "./solapi.helpers";
 import type { SolapiSdkClient } from "./solapi.internal.types";
 
+/**
+ * Delivery status of one SOLAPI message. SOLAPI sends a fallback (replacement)
+ * message under its own message id, so this lookup does not report
+ * `DeliveryStatusResult.fallback`: an AlimTalk whose fallback was delivered
+ * still reads `FAILED` here. Look up the replacement message to settle it.
+ */
 export async function getSolapiDeliveryStatus(params: {
   providerId: string;
   client: SolapiSdkClient;

@@ -10,6 +10,7 @@ import {
   KMSG_MESSAGE_TYPES,
   KMSG_POLLABLE_STATUSES,
   KMSG_TERMINAL_STATUSES,
+  resolveFailedPrimaryDeliveryStatus,
 } from "./index";
 
 describe("k-msg status/message helpers", () => {
@@ -49,5 +50,42 @@ describe("k-msg status/message helpers", () => {
     expect(isTerminalDeliveryStatus("PENDING")).toBe(false);
     expect(isPollableDeliveryStatus("PENDING")).toBe(true);
     expect(isPollableDeliveryStatus("FAILED")).toBe(false);
+  });
+
+  test("settles a failed primary send by its fallback, then by the grace window", () => {
+    const failedAt = new Date("2030-01-01T00:00:00.000Z");
+    const now = new Date(failedAt.getTime() + 60_000);
+    expect(
+      resolveFailedPrimaryDeliveryStatus({
+        fallback: { status: "DELIVERED", statusCode: "OK" },
+        failedAt,
+        graceMs: 600_000,
+        now,
+      }),
+    ).toBe("DELIVERED");
+    expect(
+      resolveFailedPrimaryDeliveryStatus({
+        fallback: { status: "FAILED", statusCode: "SMS_20" },
+        failedAt,
+        graceMs: 600_000,
+        now,
+      }),
+    ).toBe("FAILED");
+    expect(
+      resolveFailedPrimaryDeliveryStatus({ failedAt, graceMs: 600_000, now }),
+    ).toBe("PENDING");
+    expect(
+      resolveFailedPrimaryDeliveryStatus({
+        failedAt,
+        graceMs: 60_000,
+        now,
+      }),
+    ).toBe("FAILED");
+    expect(resolveFailedPrimaryDeliveryStatus({ failedAt, now })).toBe(
+      "FAILED",
+    );
+    expect(resolveFailedPrimaryDeliveryStatus({ graceMs: 600_000, now })).toBe(
+      "FAILED",
+    );
   });
 });

@@ -756,6 +756,78 @@ describe("IWINVProvider", () => {
     }
   });
 
+  test("getDeliveryStatus(ALIMTALK) settles a failed AlimTalk by its SMS resend", async () => {
+    // 2030-01-01 00:00:10 KST is the AlimTalk send; now is 30 seconds later.
+    const sentAtMs = Date.parse("2030-01-01T00:00:10+09:00");
+    Date.now = () => sentAtMs + 30_000;
+    let resend: { code: string | null; name: string | null } = {
+      code: null,
+      name: null,
+    };
+    fetchStub.fetch = async () =>
+      new Response(
+        JSON.stringify({
+          code: 200,
+          totalCount: 1,
+          list: [
+            {
+              seqNo: 17,
+              phone: "01012345678",
+              requestDate: "2030-01-01 00:00:00",
+              sendDate: "2030-01-01 00:00:10",
+              receiveDate: "2030-01-01 00:00:25",
+              statusCode: "3019",
+              statusCodeName: null,
+              resendStatus: resend.code,
+              resendStatusName: resend.name,
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+
+    const provider = new IWINVProvider({ apiKey: "api-key", debug: false });
+    const query = {
+      providerMessageId: "17",
+      type: "ALIMTALK" as const,
+      to: "010-1234-5678",
+      requestedAt: new Date(sentAtMs - 10_000),
+    };
+
+    resend = { code: "OK", name: "성공" };
+    const delivered = await provider.getDeliveryStatus(query);
+    expect(delivered.isSuccess && delivered.value).toMatchObject({
+      status: "DELIVERED",
+      statusCode: "3019",
+      fallback: {
+        status: "DELIVERED",
+        statusCode: "OK",
+        statusMessage: "성공",
+      },
+      deliveredAt: new Date("2029-12-31T15:00:25.000Z"),
+    });
+
+    resend = { code: "SMS_20", name: "기타 에러" };
+    const failed = await provider.getDeliveryStatus(query);
+    expect(failed.isSuccess && failed.value).toMatchObject({
+      status: "FAILED",
+      statusCode: "3019",
+      fallback: { status: "FAILED", statusCode: "SMS_20" },
+    });
+
+    // No resend result yet: failed at once by default, pending within an opted-in grace.
+    resend = { code: null, name: null };
+    const immediate = await provider.getDeliveryStatus(query);
+    expect(immediate.isSuccess && immediate.value?.status).toBe("FAILED");
+    expect(immediate.isSuccess && immediate.value?.fallback).toBeUndefined();
+    const graced = await provider.getDeliveryStatus({
+      ...query,
+      fallbackGraceMs: 10 * 60_000,
+    });
+    expect(graced.isSuccess && graced.value?.status).toBe("PENDING");
+    expect(graced.isSuccess && graced.value?.failedAt).toBeUndefined();
+  });
+
   test("getDeliveryStatus(SMS) queries v2 history and maps delivered status", async () => {
     let calledUrl = "";
     let calledSecret = "";
