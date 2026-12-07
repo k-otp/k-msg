@@ -1,4 +1,5 @@
 export * from "./hooks";
+export * from "./idempotency";
 export {
   KMsg,
   KMsgBuilder,

@@ -9,14 +9,14 @@ title: "WebhookEvent"
 
 Defined in: [packages/webhook/src/types/webhook.types.ts:233](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/types/webhook.types.ts#L233)
 
-## Type Declaration
-
-### data
-
-> **data**: `T`
-
 ## Type Parameters
 
 ### T
 
 `T` = `any`
+
+## Type Declaration
+
+### data
+
+> **data**: `T`

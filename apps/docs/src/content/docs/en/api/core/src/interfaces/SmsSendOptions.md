@@ -5,7 +5,7 @@ prev: false
 title: "SmsSendOptions"
 ---
 
-Defined in: [packages/core/src/types/message.ts:253](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L253)
+Defined in: [packages/core/src/types/message.ts:263](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L263)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/types/message.ts:253](https://github.com/k-otp/k-
 
 > `optional` **from?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:146](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L146)
+Defined in: [packages/core/src/types/message.ts:155](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L155)
 
 Sender number / sender id. Optional at KMsg layer; providers may require it.
 
@@ -27,11 +27,30 @@ Sender number / sender id. Optional at KMsg layer; providers may require it.
 
 ***
 
+### idempotencyKey?
+
+> `optional` **idempotencyKey?**: `string`
+
+Defined in: [packages/core/src/types/message.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L142)
+
+Caller-chosen key that makes the send idempotent. When `KMsg` has an
+idempotency store (`KMsgConfig.idempotency`), a second send with the same
+key within its TTL returns the first send's result instead of sending
+again, and fails with `IDEMPOTENCY_CONFLICT` while that send is in flight,
+after it ended with an unknown outcome, or when the request differs.
+Without a store the key is ignored.
+
+#### Inherited from
+
+[`CommonSendOptions`](/en/api/core/src/interfaces/commonsendoptions/).[`idempotencyKey`](/en/api/core/src/interfaces/commonsendoptions/#idempotencykey)
+
+***
+
 ### imageUrl?
 
 > `optional` **imageUrl?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:268](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L268)
+Defined in: [packages/core/src/types/message.ts:278](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L278)
 
 Optional image URL for MMS (provider-specific).
 
@@ -41,7 +60,7 @@ Optional image URL for MMS (provider-specific).
 
 > `optional` **media?**: [`MessageMedia`](/en/api/core/src/interfaces/messagemedia/)
 
-Defined in: [packages/core/src/types/message.ts:264](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L264)
+Defined in: [packages/core/src/types/message.ts:274](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L274)
 
 Media attachments. For backwards compatibility, `imageUrl` is treated as a legacy alias
 for `media.image.ref` by some providers.
@@ -67,7 +86,7 @@ Providers must echo this value back in SendResult.messageId.
 
 > `optional` **options?**: `object`
 
-Defined in: [packages/core/src/types/message.ts:150](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L150)
+Defined in: [packages/core/src/types/message.ts:159](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L159)
 
 Common delivery options understood by multiple providers.
 
@@ -96,7 +115,7 @@ Examples: "82", "+82".
 
 > `optional` **providerId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:137](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L137)
+Defined in: [packages/core/src/types/message.ts:146](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L146)
 
 Optional routing hint to force a specific provider by id.
 
@@ -110,7 +129,7 @@ Optional routing hint to force a specific provider by id.
 
 > `optional` **providerOptions?**: `Record`\<`string`, `unknown`\>
 
-Defined in: [packages/core/src/types/message.ts:162](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L162)
+Defined in: [packages/core/src/types/message.ts:171](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L171)
 
 Provider-specific escape hatch (use sparingly).
 
@@ -124,7 +143,7 @@ Provider-specific escape hatch (use sparingly).
 
 > `optional` **subject?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:259](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L259)
+Defined in: [packages/core/src/types/message.ts:269](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L269)
 
 LMS/MMS subject.
 
@@ -134,7 +153,7 @@ LMS/MMS subject.
 
 > **text**: `string`
 
-Defined in: [packages/core/src/types/message.ts:255](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L255)
+Defined in: [packages/core/src/types/message.ts:265](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L265)
 
 ***
 
@@ -142,7 +161,7 @@ Defined in: [packages/core/src/types/message.ts:255](https://github.com/k-otp/k-
 
 > **to**: `string`
 
-Defined in: [packages/core/src/types/message.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L142)
+Defined in: [packages/core/src/types/message.ts:151](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L151)
 
 Recipient phone number in Korean format without hyphens.
 
@@ -162,7 +181,7 @@ Recipient phone number in Korean format without hyphens.
 
 > **type**: `"SMS"` \| `"LMS"` \| `"MMS"`
 
-Defined in: [packages/core/src/types/message.ts:254](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L254)
+Defined in: [packages/core/src/types/message.ts:264](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L264)
 
 ***
 
@@ -170,4 +189,4 @@ Defined in: [packages/core/src/types/message.ts:254](https://github.com/k-otp/k-
 
 > `optional` **variables?**: [`MessageVariables`](/en/api/core/src/type-aliases/messagevariables/)
 
-Defined in: [packages/core/src/types/message.ts:269](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L269)
+Defined in: [packages/core/src/types/message.ts:279](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L279)

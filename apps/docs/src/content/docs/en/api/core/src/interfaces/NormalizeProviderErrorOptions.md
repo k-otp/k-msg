@@ -5,7 +5,7 @@ prev: false
 title: "NormalizeProviderErrorOptions"
 ---
 
-Defined in: [packages/core/src/errors.ts:188](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L188)
+Defined in: [packages/core/src/errors.ts:199](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L199)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/errors.ts:188](https://github.com/k-otp/k-msg/blo
 
 > `optional` **attempt?**: `number`
 
-Defined in: [packages/core/src/errors.ts:191](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L191)
+Defined in: [packages/core/src/errors.ts:202](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L202)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/core/src/errors.ts:191](https://github.com/k-otp/k-msg/blo
 
 > `optional` **defaultCode?**: [`KMsgErrorCode`](/en/api/core/src/enumerations/kmsgerrorcode/)
 
-Defined in: [packages/core/src/errors.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L192)
+Defined in: [packages/core/src/errors.ts:203](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L203)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/core/src/errors.ts:192](https://github.com/k-otp/k-msg/blo
 
 > `optional` **mode?**: [`ErrorRetryPolicyMode`](/en/api/core/src/type-aliases/errorretrypolicymode/)
 
-Defined in: [packages/core/src/errors.ts:189](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L189)
+Defined in: [packages/core/src/errors.ts:200](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L200)
 
 ***
 
@@ -37,4 +37,4 @@ Defined in: [packages/core/src/errors.ts:189](https://github.com/k-otp/k-msg/blo
 
 > `optional` **policy?**: [`ErrorRetryPolicy`](/en/api/core/src/interfaces/errorretrypolicy/)
 
-Defined in: [packages/core/src/errors.ts:190](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L190)
+Defined in: [packages/core/src/errors.ts:201](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L201)

@@ -5,7 +5,7 @@ prev: false
 title: "DeliveryStatusResult"
 ---
 
-Defined in: [packages/core/src/types/delivery-status.ts:70](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L70)
+Defined in: [packages/core/src/types/delivery-status.ts:117](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L117)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:70](https://github.com/k
 
 > `optional` **deliveredAt?**: `Date`
 
-Defined in: [packages/core/src/types/delivery-status.ts:77](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L77)
+Defined in: [packages/core/src/types/delivery-status.ts:124](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L124)
 
 ***
 
@@ -21,7 +21,19 @@ Defined in: [packages/core/src/types/delivery-status.ts:77](https://github.com/k
 
 > `optional` **failedAt?**: `Date`
 
-Defined in: [packages/core/src/types/delivery-status.ts:78](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L78)
+Defined in: [packages/core/src/types/delivery-status.ts:125](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L125)
+
+***
+
+### fallback?
+
+> `optional` **fallback?**: [`DeliveryFallbackResult`](/en/api/core/src/interfaces/deliveryfallbackresult/)
+
+Defined in: [packages/core/src/types/delivery-status.ts:131](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L131)
+
+The provider's own fallback of this message, when it reported one. `status`
+already accounts for it (see [resolveFailedPrimaryDeliveryStatus](/en/api/core/src/functions/resolvefailedprimarydeliverystatus/))
+while `statusCode` keeps the primary send's code.
 
 ***
 
@@ -29,7 +41,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:78](https://github.com/k
 
 > **providerId**: `string`
 
-Defined in: [packages/core/src/types/delivery-status.ts:71](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L71)
+Defined in: [packages/core/src/types/delivery-status.ts:118](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L118)
 
 ***
 
@@ -37,7 +49,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:71](https://github.com/k
 
 > **providerMessageId**: `string`
 
-Defined in: [packages/core/src/types/delivery-status.ts:72](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L72)
+Defined in: [packages/core/src/types/delivery-status.ts:119](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L119)
 
 ***
 
@@ -45,7 +57,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:72](https://github.com/k
 
 > `optional` **raw?**: `unknown`
 
-Defined in: [packages/core/src/types/delivery-status.ts:79](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L79)
+Defined in: [packages/core/src/types/delivery-status.ts:132](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L132)
 
 ***
 
@@ -53,7 +65,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:79](https://github.com/k
 
 > `optional` **sentAt?**: `Date`
 
-Defined in: [packages/core/src/types/delivery-status.ts:76](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L76)
+Defined in: [packages/core/src/types/delivery-status.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L123)
 
 ***
 
@@ -61,7 +73,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:76](https://github.com/k
 
 > **status**: [`DeliveryStatus`](/en/api/core/src/type-aliases/deliverystatus/)
 
-Defined in: [packages/core/src/types/delivery-status.ts:73](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L73)
+Defined in: [packages/core/src/types/delivery-status.ts:120](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L120)
 
 ***
 
@@ -69,7 +81,7 @@ Defined in: [packages/core/src/types/delivery-status.ts:73](https://github.com/k
 
 > `optional` **statusCode?**: `string`
 
-Defined in: [packages/core/src/types/delivery-status.ts:74](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L74)
+Defined in: [packages/core/src/types/delivery-status.ts:121](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L121)
 
 ***
 
@@ -77,4 +89,4 @@ Defined in: [packages/core/src/types/delivery-status.ts:74](https://github.com/k
 
 > `optional` **statusMessage?**: `string`
 
-Defined in: [packages/core/src/types/delivery-status.ts:75](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L75)
+Defined in: [packages/core/src/types/delivery-status.ts:122](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L122)

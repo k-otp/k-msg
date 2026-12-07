@@ -9,6 +9,20 @@ Defined in: [packages/core/src/types/delivery-status.ts:62](https://github.com/k
 
 ## Properties
 
+### fallbackGraceMs?
+
+> `optional` **fallbackGraceMs?**: `number`
+
+Defined in: [packages/core/src/types/delivery-status.ts:75](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/delivery-status.ts#L75)
+
+For a message sent with a provider-side fallback (for example SMS after a
+failed AlimTalk): how long after the primary send failed a missing
+fallback result still reads as `PENDING` instead of `FAILED`, so a poller
+does not settle a failure the fallback may still overturn. Omitted or `0`
+reports the failure at once. See [resolveFailedPrimaryDeliveryStatus](/en/api/core/src/functions/resolvefailedprimarydeliverystatus/).
+
+***
+
 ### providerMessageId
 
 > **providerMessageId**: `string`

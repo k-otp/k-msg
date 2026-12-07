@@ -5,7 +5,7 @@ prev: false
 title: "NormalizedProviderError"
 ---
 
-Defined in: [packages/core/src/errors.ts:175](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L175)
+Defined in: [packages/core/src/errors.ts:186](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L186)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/errors.ts:175](https://github.com/k-otp/k-msg/blo
 
 > `optional` **attempt?**: `number`
 
-Defined in: [packages/core/src/errors.ts:184](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L184)
+Defined in: [packages/core/src/errors.ts:195](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L195)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/core/src/errors.ts:184](https://github.com/k-otp/k-msg/blo
 
 > `optional` **causeChain?**: `unknown`[]
 
-Defined in: [packages/core/src/errors.ts:183](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L183)
+Defined in: [packages/core/src/errors.ts:194](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L194)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/core/src/errors.ts:183](https://github.com/k-otp/k-msg/blo
 
 > **classification**: [`ProviderRetryHint`](/en/api/core/src/type-aliases/providerretryhint/)
 
-Defined in: [packages/core/src/errors.ts:177](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L177)
+Defined in: [packages/core/src/errors.ts:188](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L188)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/core/src/errors.ts:177](https://github.com/k-otp/k-msg/blo
 
 > **code**: [`KMsgErrorCode`](/en/api/core/src/enumerations/kmsgerrorcode/)
 
-Defined in: [packages/core/src/errors.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L176)
+Defined in: [packages/core/src/errors.ts:187](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L187)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [packages/core/src/errors.ts:176](https://github.com/k-otp/k-msg/blo
 
 > `optional` **httpStatus?**: `number`
 
-Defined in: [packages/core/src/errors.ts:180](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L180)
+Defined in: [packages/core/src/errors.ts:191](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L191)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/core/src/errors.ts:180](https://github.com/k-otp/k-msg/blo
 
 > `optional` **providerErrorCode?**: `string`
 
-Defined in: [packages/core/src/errors.ts:178](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L178)
+Defined in: [packages/core/src/errors.ts:189](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L189)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: [packages/core/src/errors.ts:178](https://github.com/k-otp/k-msg/blo
 
 > `optional` **providerErrorText?**: `string`
 
-Defined in: [packages/core/src/errors.ts:179](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L179)
+Defined in: [packages/core/src/errors.ts:190](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L190)
 
 ***
 
@@ -69,7 +69,7 @@ Defined in: [packages/core/src/errors.ts:179](https://github.com/k-otp/k-msg/blo
 
 > `optional` **requestId?**: `string`
 
-Defined in: [packages/core/src/errors.ts:181](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L181)
+Defined in: [packages/core/src/errors.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L192)
 
 ***
 
@@ -77,7 +77,7 @@ Defined in: [packages/core/src/errors.ts:181](https://github.com/k-otp/k-msg/blo
 
 > `optional` **retryAfterMs?**: `number`
 
-Defined in: [packages/core/src/errors.ts:182](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L182)
+Defined in: [packages/core/src/errors.ts:193](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L193)
 
 ***
 
@@ -85,4 +85,4 @@ Defined in: [packages/core/src/errors.ts:182](https://github.com/k-otp/k-msg/blo
 
 > **sources**: [`NormalizedProviderErrorSources`](/en/api/core/src/interfaces/normalizedprovidererrorsources/)
 
-Defined in: [packages/core/src/errors.ts:185](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L185)
+Defined in: [packages/core/src/errors.ts:196](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L196)

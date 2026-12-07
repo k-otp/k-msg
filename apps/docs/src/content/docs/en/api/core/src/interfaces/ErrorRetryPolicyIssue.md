@@ -5,7 +5,7 @@ prev: false
 title: "ErrorRetryPolicyIssue"
 ---
 
-Defined in: [packages/core/src/errors.ts:140](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L140)
+Defined in: [packages/core/src/errors.ts:151](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L151)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/errors.ts:140](https://github.com/k-otp/k-msg/blo
 
 > **code**: `string`
 
-Defined in: [packages/core/src/errors.ts:141](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L141)
+Defined in: [packages/core/src/errors.ts:152](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L152)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/core/src/errors.ts:141](https://github.com/k-otp/k-msg/blo
 
 > **message**: `string`
 
-Defined in: [packages/core/src/errors.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L142)
+Defined in: [packages/core/src/errors.ts:153](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L153)
 
 ***
 
@@ -29,4 +29,4 @@ Defined in: [packages/core/src/errors.ts:142](https://github.com/k-otp/k-msg/blo
 
 > **path**: `string`
 
-Defined in: [packages/core/src/errors.ts:143](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L143)
+Defined in: [packages/core/src/errors.ts:154](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L154)

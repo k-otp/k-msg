@@ -7,7 +7,7 @@ title: "SmsDefaultSendInput"
 
 > **SmsDefaultSendInput** = `Omit`\<[`SmsSendOptions`](/en/api/core/src/interfaces/smssendoptions/), `"type"` \| `"text"`\> & `object`
 
-Defined in: [packages/core/src/types/message.ts:355](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L355)
+Defined in: [packages/core/src/types/message.ts:365](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L365)
 
 Relaxed SMS input type that allows omitting `type` and using `content` as an alias for `text`.
 Used for developer convenience when sending simple SMS messages.

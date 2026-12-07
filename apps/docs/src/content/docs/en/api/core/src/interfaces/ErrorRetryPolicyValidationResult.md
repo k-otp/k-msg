@@ -5,7 +5,7 @@ prev: false
 title: "ErrorRetryPolicyValidationResult"
 ---
 
-Defined in: [packages/core/src/errors.ts:146](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L146)
+Defined in: [packages/core/src/errors.ts:157](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L157)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/errors.ts:146](https://github.com/k-otp/k-msg/blo
 
 > **issues**: [`ErrorRetryPolicyIssue`](/en/api/core/src/interfaces/errorretrypolicyissue/)[]
 
-Defined in: [packages/core/src/errors.ts:148](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L148)
+Defined in: [packages/core/src/errors.ts:159](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L159)
 
 ***
 
@@ -21,4 +21,4 @@ Defined in: [packages/core/src/errors.ts:148](https://github.com/k-otp/k-msg/blo
 
 > **policy**: [`ErrorRetryPolicy`](/en/api/core/src/interfaces/errorretrypolicy/) \| `null`
 
-Defined in: [packages/core/src/errors.ts:147](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L147)
+Defined in: [packages/core/src/errors.ts:158](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L158)

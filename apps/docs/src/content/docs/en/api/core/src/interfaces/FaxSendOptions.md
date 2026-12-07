@@ -5,7 +5,7 @@ prev: false
 title: "FaxSendOptions"
 ---
 
-Defined in: [packages/core/src/types/message.ts:222](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L222)
+Defined in: [packages/core/src/types/message.ts:232](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L232)
 
 ## Indexable
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/types/message.ts:222](https://github.com/k-otp/k-
 
 > `optional` **fileIds?**: `string`[]
 
-Defined in: [packages/core/src/types/message.ts:223](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L223)
+Defined in: [packages/core/src/types/message.ts:233](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L233)
 
 ***
 
@@ -25,4 +25,4 @@ Defined in: [packages/core/src/types/message.ts:223](https://github.com/k-otp/k-
 
 > `optional` **fileUrls?**: `string`[]
 
-Defined in: [packages/core/src/types/message.ts:224](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L224)
+Defined in: [packages/core/src/types/message.ts:234](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L234)

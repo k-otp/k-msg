@@ -5,7 +5,7 @@ prev: false
 title: "NaverSendOptions"
 ---
 
-Defined in: [packages/core/src/types/message.ts:199](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L199)
+Defined in: [packages/core/src/types/message.ts:209](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L209)
 
 ## Indexable
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/types/message.ts:199](https://github.com/k-otp/k-
 
 > `optional` **buttons?**: `unknown`[]
 
-Defined in: [packages/core/src/types/message.ts:207](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L207)
+Defined in: [packages/core/src/types/message.ts:217](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L217)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [packages/core/src/types/message.ts:207](https://github.com/k-otp/k-
 
 > `optional` **disableSms?**: `boolean`
 
-Defined in: [packages/core/src/types/message.ts:205](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L205)
+Defined in: [packages/core/src/types/message.ts:215](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L215)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/core/src/types/message.ts:205](https://github.com/k-otp/k-
 
 > `optional` **talkId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:200](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L200)
+Defined in: [packages/core/src/types/message.ts:210](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L210)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [packages/core/src/types/message.ts:200](https://github.com/k-otp/k-
 
 > `optional` **templateId?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:204](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L204)
+Defined in: [packages/core/src/types/message.ts:214](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L214)
 
 Override the template identifier for NSA (provider-specific).
 
@@ -51,4 +51,4 @@ Override the template identifier for NSA (provider-specific).
 
 > `optional` **variables?**: [`MessageVariables`](/en/api/core/src/type-aliases/messagevariables/)
 
-Defined in: [packages/core/src/types/message.ts:206](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L206)
+Defined in: [packages/core/src/types/message.ts:216](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L216)

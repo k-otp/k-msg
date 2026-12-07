@@ -156,6 +156,47 @@ const result = await kmsg.send(
 
 provider가 지원하는 항목은 `provider.transportCapabilities`(`abortSignal`, `injectableFetch`)에 선언되어 있고, 지원하지 않는 항목은 무시됩니다.
 
+## 멱등 발송
+
+발송에 `idempotencyKey`를 주고 저장소를 설정하면, 재시도해도 메시지가 두 번
+나가지 않습니다.
+
+```ts
+import { InMemoryIdempotencyStore, KMsg } from "@k-msg/messaging";
+
+const kmsg = new KMsg({
+  providers: [provider],
+  idempotency: { store: new InMemoryIdempotencyStore() }, // ttlMs 기본 24시간
+});
+
+const result = await kmsg.send({
+  to: "01012345678",
+  text: "[K-OTP] 인증번호 123456",
+  idempotencyKey: `otp:${requestId}`,
+});
+```
+
+`ttlMs` 안에 같은 키로 다시 보내면:
+
+| 첫 발송                                                                                                                  | 두 번째 발송                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 성공                                                                                                                     | 첫 결과(같은 `messageId`)를 `IDEMPOTENT_REPLAY` 경고와 함께 돌려줍니다. 아무것도 보내지 않고 훅도 실행하지 않습니다                                                          |
+| 아직 진행 중                                                                                                             | `IDEMPOTENCY_CONFLICT`, `details.reason: "IN_PROGRESS"`로 실패합니다                                                                                                         |
+| 거절됨 (`INVALID_REQUEST`, `AUTHENTICATION_FAILED`, `INSUFFICIENT_BALANCE`, `TEMPLATE_NOT_FOUND`, `RATE_LIMIT_EXCEEDED`) | 다시 보냅니다. 거절되면 키가 풀립니다                                                                                                                                        |
+| 안 보내졌다는 증거 없이 실패 (`PROVIDER_ERROR`, 네트워크 오류, 타임아웃)                                                 | `IDEMPOTENCY_CONFLICT`, `details.reason: "OUTCOME_UNKNOWN"`과 첫 `messageId`로 실패하므로 발송 상태를 확인할 수 있습니다. `onUnknownOutcome: "release"`면 대신 다시 보냅니다 |
+| 다른 요청 (다른 내용, 수신자, 템플릿 등)                                                                                 | `IDEMPOTENCY_CONFLICT`, `details.reason: "KEY_REUSED"`로 실패합니다                                                                                                          |
+
+저장소가 없으면 키는 무시됩니다. 키는 `send()`와 `send([...])`에 적용되며, 잡
+큐 프로세서의 발송에는 적용되지 않습니다.
+
+`InMemoryIdempotencyStore`는 한 프로세스용입니다. 여러 인스턴스가 보낸다면 공유
+저장소로 `IdempotencyStore`를 구현하세요. `claim`은 원자적이어야 하고(충돌 시
+아무것도 하지 않고 만료된 행만 바꾸는 insert, 또는 Durable Object 같은 단일 작성자
+객체), 레코드는 epoch 밀리초 시각을 쓰는 순수 JSON입니다. 점유하지 못하는 저장소는
+아무것도 보내기 전에 `UNKNOWN_ERROR`(`details.reason:
+"IDEMPOTENCY_STORE_UNAVAILABLE"`)로 실패하고, 결과를 기록하지 못하는 저장소는 로그만
+남기고 발송 결과를 그대로 둡니다.
+
 ## ALIMTALK 대체 문자
 
 `failover.fallbackContent`와 `failover.fallbackTitle`에도 SMS 텍스트처럼 `#{변수}`를 쓸 수 있고, 메시지의 `variables`로 채워집니다. `fallbackChannel`을 생략하면 `KMsg`가 채워진 텍스트 길이로 정합니다: `defaults.sms.autoLmsBytes`보다 길면 `lms`, 아니면 `sms`. tracking 기반 API 대체 발송도 이 채널을 따르고, 채널이 없는 레코드(`KMsg`를 거치지 않은 발송)는 90바이트를 넘으면 LMS로 보냅니다. 멈춘 폴링(signal abort 또는 `close()`)은 새 대체 발송을 시작하지 않습니다. 레코드는 폴링이 가져간 그대로 남고, 이미 실패를 저장했다면 그 상태로 되돌려 놓으므로 다음 폴링이 보냅니다. `apiFailover.sender`의 두 번째 인자에 있는 `signal`을 발송에 넘기면 `close()`가 진행 중인 발송을 기다리지 않고, 그렇게 취소된 발송은 실패한 시도로 기록됩니다.

@@ -501,7 +501,7 @@ Add a variable definition
 
 ##### type?
 
-`"string"` \| `"number"` \| `"date"` \| `"custom"`
+`"string"` \| `"number"` \| `"date"` \| `"custom"` = `"string"`
 
 ##### required?
 

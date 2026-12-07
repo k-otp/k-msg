@@ -132,6 +132,15 @@ export interface CommonSendOptions {
    */
   messageId?: string;
   /**
+   * Caller-chosen key that makes the send idempotent. When `KMsg` has an
+   * idempotency store (`KMsgConfig.idempotency`), a second send with the same
+   * key within its TTL returns the first send's result instead of sending
+   * again, and fails with `IDEMPOTENCY_CONFLICT` while that send is in flight,
+   * after it ended with an unknown outcome, or when the request differs.
+   * Without a store the key is ignored.
+   */
+  idempotencyKey?: string;
+  /**
    * Optional routing hint to force a specific provider by id.
    */
   providerId?: string;
@@ -188,6 +197,7 @@ export type SendWarningCode =
   | "FAILOVER_UNSUPPORTED_PROVIDER"
   | "FAILOVER_PARTIAL_PROVIDER"
   | "FALLBACK_CONTENT_MISSING"
+  | "IDEMPOTENT_REPLAY"
   | (string & {});
 
 export interface SendWarning {

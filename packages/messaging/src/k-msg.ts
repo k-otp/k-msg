@@ -22,6 +22,13 @@ import type {
   KMsgHooks,
   KMsgObserverHook,
 } from "./hooks";
+import {
+  beginIdempotentSend,
+  type ResolvedIdempotency,
+  readIdempotencyKey,
+  resolveIdempotencyConfig,
+} from "./idempotency/guard";
+import type { KMsgIdempotencyConfig } from "./idempotency/types";
 import { logFallbackFailure } from "./shared/log-fallback";
 import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "./sms-bytes";
 import type { BatchSendResult } from "./types/message.types";
@@ -186,6 +193,19 @@ export interface KMsgConfig {
     strategy: PersistenceStrategy;
     repo: MessageRepository;
   };
+
+  /**
+   * Makes sends with an `idempotencyKey` idempotent. A second send with the
+   * same key within `ttlMs` (24 hours by default) returns the first send's
+   * result, with an `IDEMPOTENT_REPLAY` warning, and nothing is sent. It fails
+   * with `IDEMPOTENCY_CONFLICT` while the first send is in flight, when the
+   * request differs, or, with `onUnknownOutcome: "hold"` (the default), after
+   * the first send ended without proof that it was not sent. A key whose send
+   * was refused (an invalid request, authentication, balance, template or
+   * rate limit) is freed. Answers from the store fire no hooks: nothing is
+   * sent. Use a store shared by every instance that sends.
+   */
+  idempotency?: KMsgIdempotencyConfig;
 }
 
 interface ResolvedInput {
@@ -276,6 +296,7 @@ export class KMsg {
     strategy: PersistenceStrategy;
     repo: MessageRepository;
   };
+  private readonly idempotency?: ResolvedIdempotency;
 
   /**
    * Creates a new KMsg instance with the specified configuration.
@@ -317,6 +338,7 @@ export class KMsg {
     this.defaults = config.defaults || {};
     this.rrIndexByKey = new Map();
     this.persistence = config.persistence;
+    this.idempotency = resolveIdempotencyConfig(config.idempotency);
   }
 
   /**
@@ -544,24 +566,83 @@ export class KMsg {
     request?: ProviderRequestContext,
   ): Promise<Result<SendResult, KMsgError>> {
     const normalized = this.normalizeInput(input);
+    return this.withIdempotency(normalized, async (context) => {
+      const providerResult = this.selectProvider(normalized);
+      if (providerResult.isFailure) {
+        await this.notifyFailure(context, providerResult.error);
+        return fail(providerResult.error);
+      }
+
+      return this.sendWithProvider(
+        providerResult.value,
+        normalized,
+        context,
+        request,
+      );
+    });
+  }
+
+  /**
+   * Runs onBeforeSend and then `send`, under the send's idempotency key when
+   * `KMsg` has a store and the send has a key. Only onBeforeSend runs before
+   * anything can reach the provider, so only its throw frees the key; a throw
+   * from `send` (a persistence update failing after the provider accepted
+   * the message) settles the key as an unknown outcome.
+   */
+  private async withIdempotency(
+    normalized: SendOptions & { messageId: string },
+    send: (context: HookContext) => Promise<Result<SendResult, KMsgError>>,
+  ): Promise<Result<SendResult, KMsgError>> {
     const context = this.createHookContext(normalized);
+    const beforeSend = async () => {
+      if (this.hooks.onBeforeSend) {
+        await this.hooks.onBeforeSend(context);
+      }
+    };
 
-    if (this.hooks.onBeforeSend) {
-      await this.hooks.onBeforeSend(context);
+    const key = this.idempotency ? readIdempotencyKey(normalized) : undefined;
+    if (!this.idempotency || !key) {
+      await beforeSend();
+      return send(context);
     }
 
-    const providerResult = this.selectProvider(normalized);
-    if (providerResult.isFailure) {
-      await this.notifyFailure(context, providerResult.error);
-      return fail(providerResult.error);
-    }
-
-    return this.sendWithProvider(
-      providerResult.value,
+    const begun = await beginIdempotentSend(
+      this.idempotency,
+      key,
       normalized,
-      context,
-      request,
+      (phase, error) =>
+        logFallbackFailure(
+          `[k-msg] idempotency store failed to ${phase} a key; the send result stands`,
+          error,
+        ),
     );
+    if (begun.kind === "answered") return begun.result;
+
+    try {
+      await beforeSend();
+    } catch (error) {
+      await begun.claim.abandon();
+      throw error;
+    }
+
+    let result: Result<SendResult, KMsgError>;
+    try {
+      result = await send(context);
+    } catch (error) {
+      await begun.claim.finish(
+        fail(
+          new KMsgError(
+            KMsgErrorCode.UNKNOWN_ERROR,
+            "The send threw after it may have reached the provider",
+            undefined,
+            { causeChain: [error] },
+          ),
+        ),
+      );
+      throw error;
+    }
+    await begun.claim.finish(result);
+    return result;
   }
 
   private async sendWithProvider(
@@ -800,19 +881,10 @@ export class KMsg {
     index: number;
     result: Result<SendResult, KMsgError>;
   }> {
-    const context = this.createHookContext(item.normalized);
-
-    if (this.hooks.onBeforeSend) {
-      await this.hooks.onBeforeSend(context);
-    }
-
     return {
       index: item.index,
-      result: await this.sendWithProvider(
-        item.provider,
-        item.normalized,
-        context,
-        request,
+      result: await this.withIdempotency(item.normalized, (context) =>
+        this.sendWithProvider(item.provider, item.normalized, context, request),
       ),
     };
   }
@@ -1191,6 +1263,10 @@ export class KMsg {
       const variables = this.coerceVariables(record.variables);
       const providerId =
         typeof record.providerId === "string" ? record.providerId : undefined;
+      const idempotencyKey =
+        typeof record.idempotencyKey === "string"
+          ? record.idempotencyKey
+          : undefined;
 
       const messageId =
         typeof record.messageId === "string" && record.messageId.length > 0
@@ -1208,6 +1284,7 @@ export class KMsg {
         ...(subject ? { subject } : {}),
         ...(variables ? { variables } : {}),
         ...(providerId ? { providerId } : {}),
+        ...(idempotencyKey ? { idempotencyKey } : {}),
         messageId,
       };
       return normalized as SendOptions & { messageId: string };
@@ -1596,6 +1673,17 @@ export class KMsgBuilder {
   }
 
   /**
+   * Sets the idempotency store for sends with an `idempotencyKey`.
+   *
+   * @param idempotency - Store, TTL and unknown-outcome policy
+   * @returns this builder for method chaining
+   */
+  withIdempotency(idempotency: KMsgConfig["idempotency"]): this {
+    this.config.idempotency = idempotency;
+    return this;
+  }
+
+  /**
    * Builds and returns a new KMsg instance with the configured settings.
    *
    * @returns A new KMsg instance
@@ -1615,6 +1703,7 @@ export class KMsgBuilder {
       defaults: this.config.defaults,
       hooks: this.config.hooks,
       persistence: this.config.persistence,
+      idempotency: this.config.idempotency,
     });
   }
 }

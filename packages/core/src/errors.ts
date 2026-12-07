@@ -12,6 +12,13 @@ export enum KMsgErrorCode {
   REQUEST_ABORTED = "REQUEST_ABORTED",
   PROVIDER_ERROR = "PROVIDER_ERROR",
   MESSAGE_SEND_FAILED = "MESSAGE_SEND_FAILED",
+  /**
+   * A send reused an idempotency key whose earlier send is still in flight,
+   * ended with an unknown outcome, or carried a different request.
+   * `details.reason` says which: `IN_PROGRESS`, `OUTCOME_UNKNOWN` or
+   * `KEY_REUSED`.
+   */
+  IDEMPOTENCY_CONFLICT = "IDEMPOTENCY_CONFLICT",
   CRYPTO_CONFIG_ERROR = "CRYPTO_CONFIG_ERROR",
   CRYPTO_ENCRYPT_FAILED = "CRYPTO_ENCRYPT_FAILED",
   CRYPTO_DECRYPT_FAILED = "CRYPTO_DECRYPT_FAILED",
@@ -62,6 +69,10 @@ const ERROR_MESSAGES: Record<KMsgErrorCode, { ko: string; en: string }> = {
   [KMsgErrorCode.PROVIDER_ERROR]: {
     ko: "제공자 오류가 발생했습니다",
     en: "Provider error",
+  },
+  [KMsgErrorCode.IDEMPOTENCY_CONFLICT]: {
+    ko: "같은 멱등성 키로 처리 중이거나 결과를 알 수 없는 발송이 있습니다",
+    en: "Idempotency key conflicts with an earlier send",
   },
   [KMsgErrorCode.MESSAGE_SEND_FAILED]: {
     ko: "메시지 전송에 실패했습니다",
@@ -213,6 +224,7 @@ const DEFAULT_NON_RETRYABLE_ERROR_CODES: ReadonlySet<RetryPolicyErrorCode> =
     KMsgErrorCode.INSUFFICIENT_BALANCE,
     KMsgErrorCode.TEMPLATE_NOT_FOUND,
     KMsgErrorCode.MESSAGE_SEND_FAILED,
+    KMsgErrorCode.IDEMPOTENCY_CONFLICT,
     KMsgErrorCode.REQUEST_ABORTED,
     KMsgErrorCode.CRYPTO_CONFIG_ERROR,
     KMsgErrorCode.CRYPTO_ENCRYPT_FAILED,

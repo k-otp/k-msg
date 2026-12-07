@@ -7,7 +7,7 @@ title: "validateErrorRetryPolicy"
 
 > **validateErrorRetryPolicy**(`input`, `options?`): [`ErrorRetryPolicyValidationResult`](/en/api/core/src/interfaces/errorretrypolicyvalidationresult/)
 
-Defined in: [packages/core/src/errors.ts:748](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L748)
+Defined in: [packages/core/src/errors.ts:760](https://github.com/k-otp/k-msg/blob/main/packages/core/src/errors.ts#L760)
 
 ## Parameters
 

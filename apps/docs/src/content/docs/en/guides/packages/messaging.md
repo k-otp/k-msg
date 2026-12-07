@@ -211,6 +211,48 @@ const result = await kmsg.send(
 
 Providers declare what they honor in `provider.transportCapabilities` (`abortSignal`, `injectableFetch`); one that does not support an option ignores it.
 
+## Idempotent Sends
+
+Give a send an `idempotencyKey` and configure a store, and retrying it cannot
+send the message twice:
+
+```ts
+import { InMemoryIdempotencyStore, KMsg } from "@k-msg/messaging";
+
+const kmsg = new KMsg({
+  providers: [provider],
+  idempotency: { store: new InMemoryIdempotencyStore() }, // ttlMs: 24h default
+});
+
+const result = await kmsg.send({
+  to: "01012345678",
+  text: "[K-OTP] 인증번호 123456",
+  idempotencyKey: `otp:${requestId}`,
+});
+```
+
+A second send with the same key within `ttlMs`:
+
+| First send                                                                                                                | Second send                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| succeeded                                                                                                                 | returns the first result (same `messageId`), with an `IDEMPOTENT_REPLAY` warning; nothing is sent and no hooks fire                                                                          |
+| still in flight                                                                                                           | fails with `IDEMPOTENCY_CONFLICT`, `details.reason: "IN_PROGRESS"`                                                                                                                           |
+| refused (`INVALID_REQUEST`, `AUTHENTICATION_FAILED`, `INSUFFICIENT_BALANCE`, `TEMPLATE_NOT_FOUND`, `RATE_LIMIT_EXCEEDED`) | is sent: a refusal frees the key                                                                                                                                                             |
+| failed without proof it was not sent (`PROVIDER_ERROR`, network errors, timeouts)                                         | fails with `IDEMPOTENCY_CONFLICT`, `details.reason: "OUTCOME_UNKNOWN"` and the first `messageId`, so you can check its delivery status. `onUnknownOutcome: "release"` sends it again instead |
+| a different request (other text, recipient, template, ...)                                                                | fails with `IDEMPOTENCY_CONFLICT`, `details.reason: "KEY_REUSED"`                                                                                                                            |
+
+Without a store the key is ignored. Keys apply to `send()` and `send([...])`;
+the job queue processor sends without them.
+
+`InMemoryIdempotencyStore` serves one process. When several instances send,
+implement `IdempotencyStore` on shared storage: `claim` must be atomic (an
+insert that does nothing on conflict and replaces only an expired row, or a
+single-writer object such as a Durable Object), and records are plain JSON
+with epoch-millisecond times. A store that cannot claim fails the send with
+`UNKNOWN_ERROR` (`details.reason: "IDEMPOTENCY_STORE_UNAVAILABLE"`) before
+anything is sent; a store that cannot settle is logged and the send result
+stands.
+
 ## ALIMTALK Fallback Text
 
 `failover.fallbackContent` and `failover.fallbackTitle` take the same `#{variable}` placeholders as SMS text, filled in from the message's `variables`. When `fallbackChannel` is omitted, `KMsg` sets it from the filled-in text: `lms` if it is longer than `defaults.sms.autoLmsBytes`, otherwise `sms`.

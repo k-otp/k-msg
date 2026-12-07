@@ -5,7 +5,7 @@ prev: false
 title: "KMsgConfig"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:155](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L155)
+Defined in: [packages/messaging/src/k-msg.ts:162](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L162)
 
 Configuration object for initializing a KMsg instance.
 
@@ -35,7 +35,7 @@ const config: KMsgConfig = {
 
 > `optional` **defaults?**: [`KMsgDefaultsConfig`](/en/api/k-msg/src/interfaces/kmsgdefaultsconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:170](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L170)
+Defined in: [packages/messaging/src/k-msg.ts:177](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L177)
 
 Optional defaults applied to outgoing messages.
 
@@ -45,10 +45,28 @@ Optional defaults applied to outgoing messages.
 
 > `optional` **hooks?**: [`KMsgHooks`](/en/api/messaging/src/interfaces/kmsghooks/)
 
-Defined in: [packages/messaging/src/k-msg.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L176)
+Defined in: [packages/messaging/src/k-msg.ts:183](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L183)
 
 Optional lifecycle hooks for send operations.
 Hooks are called at various stages: before send, on success, on error, and on completion.
+
+***
+
+### idempotency?
+
+> `optional` **idempotency?**: [`KMsgIdempotencyConfig`](/en/api/messaging/src/interfaces/kmsgidempotencyconfig/)
+
+Defined in: [packages/messaging/src/k-msg.ts:208](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L208)
+
+Makes sends with an `idempotencyKey` idempotent. A second send with the
+same key within `ttlMs` (24 hours by default) returns the first send's
+result, with an `IDEMPOTENT_REPLAY` warning, and nothing is sent. It fails
+with `IDEMPOTENCY_CONFLICT` while the first send is in flight, when the
+request differs, or, with `onUnknownOutcome: "hold"` (the default), after
+the first send ended without proof that it was not sent. A key whose send
+was refused (an invalid request, authentication, balance, template or
+rate limit) is freed. Answers from the store fire no hooks: nothing is
+sent. Use a store shared by every instance that sends.
 
 ***
 
@@ -56,7 +74,7 @@ Hooks are called at various stages: before send, on success, on error, and on co
 
 > `optional` **persistence?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:185](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L185)
+Defined in: [packages/messaging/src/k-msg.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L192)
 
 Optional persistence configuration for message storage.
 - `none`: No persistence (default)
@@ -78,7 +96,7 @@ Optional persistence configuration for message storage.
 
 > **providers**: [`Provider`](/en/api/core/src/interfaces/provider/)[]
 
-Defined in: [packages/messaging/src/k-msg.ts:160](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L160)
+Defined in: [packages/messaging/src/k-msg.ts:167](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L167)
 
 Array of provider instances to use for sending messages.
 At least one provider is required.
@@ -89,6 +107,6 @@ At least one provider is required.
 
 > `optional` **routing?**: [`KMsgRoutingConfig`](/en/api/k-msg/src/interfaces/kmsgroutingconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:165](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L165)
+Defined in: [packages/messaging/src/k-msg.ts:172](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L172)
 
 Optional routing configuration for provider selection.
