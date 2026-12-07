@@ -90,7 +90,16 @@ The mock provider reports the message as delivered, and the `wrangler dev`
 terminal logs the change:
 
 ```json
-{"level":"info","message":"delivery status changed","messageId":"30dbcf60-f6ff-4dd0-b9c9-b06b80896975","providerId":"mock","previousStatus":"SENT","status":"DELIVERED","to":"010****5678","providerStatusCode":null}
+{
+  "level": "info",
+  "message": "delivery status changed",
+  "messageId": "30dbcf60-f6ff-4dd0-b9c9-b06b80896975",
+  "providerId": "mock",
+  "previousStatus": "SENT",
+  "status": "DELIVERED",
+  "to": "010****5678",
+  "providerStatusCode": null
+}
 ```
 
 Read the tracked status, using the `messageId` you got:
@@ -101,7 +110,19 @@ curl http://localhost:8787/messages/30dbcf60-f6ff-4dd0-b9c9-b06b80896975 \
 ```
 
 ```json
-{"messageId":"30dbcf60-f6ff-4dd0-b9c9-b06b80896975","providerId":"mock","type":"SMS","status":"DELIVERED","providerStatusCode":null,"providerStatusMessage":null,"requestedAt":"2026-09-26T13:47:02.073Z","statusUpdatedAt":"2026-09-26T13:47:47.585Z","sentAt":"2026-09-26T13:47:02.073Z","deliveredAt":"2026-09-26T13:47:02.073Z","failedAt":null}
+{
+  "messageId": "30dbcf60-f6ff-4dd0-b9c9-b06b80896975",
+  "providerId": "mock",
+  "type": "SMS",
+  "status": "DELIVERED",
+  "providerStatusCode": null,
+  "providerStatusMessage": null,
+  "requestedAt": "2026-09-26T13:47:02.073Z",
+  "statusUpdatedAt": "2026-09-26T13:47:47.585Z",
+  "sentAt": "2026-09-26T13:47:02.073Z",
+  "deliveredAt": "2026-09-26T13:47:02.073Z",
+  "failedAt": null
+}
 ```
 
 And the row itself:
@@ -130,12 +151,12 @@ IWINV_SMS_AUTH_KEY=...
 IWINV_SMS_COMPANY_ID=...
 ```
 
-| `KMSG_PROVIDER` | Required secrets | Delivery status |
-| --- | --- | --- |
-| `mock` (default) | none | Reports every message it sent as `DELIVERED`. |
-| `iwinv` | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`, `IWINV_SMS_COMPANY_ID` | Polled; SMS status lookups need the company id. `IWINVProvider` needs the AlimTalk key even for SMS. |
-| `solapi` | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET` | Polled. |
-| `aligo` | `ALIGO_API_KEY`, `ALIGO_USER_ID` | Aligo has no status lookup, so its messages become `UNKNOWN` at the first check. `ALIGO_TEST_MODE=true` validates requests without sending them. |
+| `KMSG_PROVIDER`  | Required secrets                                                                   | Delivery status                                                                                                                                  |
+| ---------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mock` (default) | none                                                                               | Reports every message it sent as `DELIVERED`.                                                                                                    |
+| `iwinv`          | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`, `IWINV_SMS_COMPANY_ID` | Polled; SMS status lookups need the company id. `IWINVProvider` needs the AlimTalk key even for SMS.                                             |
+| `solapi`         | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`                                              | Polled.                                                                                                                                          |
+| `aligo`          | `ALIGO_API_KEY`, `ALIGO_USER_ID`                                                   | Aligo has no status lookup, so its messages become `UNKNOWN` at the first check. `ALIGO_TEST_MODE=true` validates requests without sending them. |
 
 Every provider except `mock` also needs `KMSG_SENDER_NUMBER`, digits only
 (hyphens are removed). Korean carriers only deliver from sender numbers
@@ -148,10 +169,10 @@ variable.
 Every endpoint needs `Authorization: Bearer <API_TOKEN>`. Errors look like
 `{"error":{"code":"INVALID_INPUT","message":"..."}}`.
 
-| Endpoint | What it does | Success response |
-| --- | --- | --- |
-| `POST /messages` | Sends a message and records it for tracking. | `202 {"messageId","type","status"}` with a `Location` header. |
-| `GET /messages/:messageId` | Returns the tracked status of a message. | `200` with the status (above). |
+| Endpoint                   | What it does                                 | Success response                                              |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------- |
+| `POST /messages`           | Sends a message and records it for tracking. | `202 {"messageId","type","status"}` with a `Location` header. |
+| `GET /messages/:messageId` | Returns the tracked status of a message.     | `200` with the status (above).                                |
 
 `POST /messages` takes `{"to": "01012345678", "text": "..."}` and nothing
 else: `to` is a Korean mobile number (hyphens and spaces are allowed), `text`
@@ -162,19 +183,19 @@ is at most 2,000 bytes with non-ASCII characters counted as 2, and a text over
 A tracked `status` is `PENDING`, `SENT`, `DELIVERED`, `FAILED`, `CANCELLED`
 or `UNKNOWN`; the last four are final.
 
-| Status | Code | When |
-| --- | --- | --- |
-| 400 | `INVALID_JSON` | The body is not JSON. |
-| 400 | `INVALID_INPUT` | A field is missing, invalid or unexpected, or the id is not a UUID. |
-| 401 | `UNAUTHORIZED` | The bearer token is missing or wrong. |
-| 404 | `NOT_FOUND` | Unknown route, or no tracked message has this id. |
-| 413 | `PAYLOAD_TOO_LARGE` | The body is over 16 KiB. |
-| 429 | `RATE_LIMIT_EXCEEDED` | The provider is rate limiting; `Retry-After` says when to retry if the provider said. |
-| 502 | the provider's `KMsgErrorCode`, such as `AUTHENTICATION_FAILED` | The provider refused the message. |
-| 503 | `NETWORK_TIMEOUT` | The provider did not answer within 10 seconds. It may still have sent the message. |
-| 503 | `NETWORK_ERROR`, `NETWORK_SERVICE_UNAVAILABLE` | The provider could not be reached. |
-| 500 | `CONFIGURATION_ERROR` | A variable, secret or binding is missing or invalid; the Worker logs name it. |
-| 500 | `INTERNAL_ERROR` | Anything else, such as the database being unreachable. |
+| Status | Code                                                            | When                                                                                  |
+| ------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 400    | `INVALID_JSON`                                                  | The body is not JSON.                                                                 |
+| 400    | `INVALID_INPUT`                                                 | A field is missing, invalid or unexpected, or the id is not a UUID.                   |
+| 401    | `UNAUTHORIZED`                                                  | The bearer token is missing or wrong.                                                 |
+| 404    | `NOT_FOUND`                                                     | Unknown route, or no tracked message has this id.                                     |
+| 413    | `PAYLOAD_TOO_LARGE`                                             | The body is over 16 KiB.                                                              |
+| 429    | `RATE_LIMIT_EXCEEDED`                                           | The provider is rate limiting; `Retry-After` says when to retry if the provider said. |
+| 502    | the provider's `KMsgErrorCode`, such as `AUTHENTICATION_FAILED` | The provider refused the message.                                                     |
+| 503    | `NETWORK_TIMEOUT`                                               | The provider did not answer within 10 seconds. It may still have sent the message.    |
+| 503    | `NETWORK_ERROR`, `NETWORK_SERVICE_UNAVAILABLE`                  | The provider could not be reached.                                                    |
+| 500    | `CONFIGURATION_ERROR`                                           | A variable, secret or binding is missing or invalid; the Worker logs name it.         |
+| 500    | `INTERNAL_ERROR`                                                | Anything else, such as the database being unreachable.                                |
 
 The provider's own error text is logged, never returned.
 

@@ -2,13 +2,13 @@
 
 Each example is a small app built around one real use case, written the way you would ship it. All of them run offline with the mock provider (`KMSG_PROVIDER=mock`, the default) and switch to IWINV, SOLAPI, or Aligo through environment variables.
 
-| Example | Runtime | What it shows |
-| --- | --- | --- |
-| [`node-express-otp`](./node-express-otp) | Node + Express | OTP request and verification: hashed codes, expiry, cooldowns, and attempt limits |
-| [`bun-order-notifications`](./bun-order-notifications) | Bun + Hono | AlimTalk with SMS fallback, routing by message type, capped batches, and SQLite delivery tracking |
-| [`cloudflare-worker-d1`](./cloudflare-worker-d1) | Cloudflare Workers + D1 | Delivery tracking on a cron, signed webhooks for status changes, and a receiver that verifies them |
-| [`cloudflare-worker-queue-do`](./cloudflare-worker-queue-do) | Cloudflare Workers + Durable Objects | An idempotent send queue with retries and cleanup |
-| [`cloudflare-worker-hyperdrive`](./cloudflare-worker-hyperdrive) | Cloudflare Workers + Hyperdrive | Delivery tracking in Postgres with cron polling |
+| Example                                                          | Runtime                              | What it shows                                                                                      |
+| ---------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| [`node-express-otp`](./node-express-otp)                         | Node + Express                       | OTP request and verification: hashed codes, expiry, cooldowns, and attempt limits                  |
+| [`bun-order-notifications`](./bun-order-notifications)           | Bun + Hono                           | AlimTalk with SMS fallback, routing by message type, capped batches, and SQLite delivery tracking  |
+| [`cloudflare-worker-d1`](./cloudflare-worker-d1)                 | Cloudflare Workers + D1              | Delivery tracking on a cron, signed webhooks for status changes, and a receiver that verifies them |
+| [`cloudflare-worker-queue-do`](./cloudflare-worker-queue-do)     | Cloudflare Workers + Durable Objects | An idempotent send queue with retries and cleanup                                                  |
+| [`cloudflare-worker-hyperdrive`](./cloudflare-worker-hyperdrive) | Cloudflare Workers + Hyperdrive      | Delivery tracking in Postgres with cron polling                                                    |
 
 ## Shared conventions
 

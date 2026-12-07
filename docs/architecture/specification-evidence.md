@@ -4,10 +4,10 @@
 
 ## Governed Documents
 
-| Document | Units | Claim hosts | Why it is governed |
-| --- | --- | --- | --- |
-| [`docs/security/field-crypto-v1.md`](../security/field-crypto-v1.md) | every H2 | `packages/core/src/crypto`, `packages/core/src/logger.ts`, and the messaging and webhook `field-crypto.ts` modules | The policy contract for encryption, envelopes, fail modes, field modes, and log redaction must hold in every package that stores protected fields. |
-| [`docs/compliance/kr-b2b-retention.md`](../compliance/kr-b2b-retention.md) | every H2 | `packages/messaging/src/delivery-tracking/retention.ts` | Compliance baseline numbers must match the shipped preset. |
+| Document                                                                   | Units    | Claim hosts                                                                                                        | Why it is governed                                                                                                                                 |
+| -------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`docs/security/field-crypto-v1.md`](../security/field-crypto-v1.md)       | every H2 | `packages/core/src/crypto`, `packages/core/src/logger.ts`, and the messaging and webhook `field-crypto.ts` modules | The policy contract for encryption, envelopes, fail modes, field modes, and log redaction must hold in every package that stores protected fields. |
+| [`docs/compliance/kr-b2b-retention.md`](../compliance/kr-b2b-retention.md) | every H2 | `packages/messaging/src/delivery-tracking/retention.ts`                                                            | Compliance baseline numbers must match the shipped preset.                                                                                         |
 
 Both references set `requireReview`, so each acknowledgement carries a fingerprint of the section it cites.
 

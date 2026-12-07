@@ -36,7 +36,7 @@
     "graph:ttsc:snapshot": "bun run scripts/toolchain/check-ttsc-graph.ts --write",
     "benchmark:ttsc": "bun run scripts/toolchain/benchmark-ttsc.ts",
     "benchmark:ttsc:ts7": "bun run benchmark:ttsc",
-    "check:ci": "bun run scripts/toolchain/assert-bun-version.ts && bun test ./scripts/toolchain/assert-bun-version.test.ts && bun run typecheck && bun run graph:ttsc:check && bun run build:all && bun run check:package-artifacts && bun run test:unit && bun run test:integration && bun run --cwd apps/cli test && bun run --cwd apps/cli build",
+    "check:ci": "bun run scripts/toolchain/assert-bun-version.ts && bun test ./scripts/toolchain/assert-bun-version.test.ts ./scripts/ci/markdown-frontmatter.test.ts && bun run typecheck && bun run graph:ttsc:check && bun run build:all && bun run check:package-artifacts && bun run test:unit && bun run test:integration && bun run --cwd apps/cli test && bun run --cwd apps/cli build",
     "check:package-artifacts": "node --test ./scripts/ci/package-artifacts-lib.test.mjs && node ./scripts/ci/check-package-artifacts.mjs",
     "lint": "biome lint .",
     "format": "biome format --write .",

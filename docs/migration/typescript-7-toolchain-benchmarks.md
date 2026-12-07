@@ -11,16 +11,16 @@ Generated on `2026-09-26T06:32:44.341Z` for `darwin-arm64`.
 - `@ttsc/graph`: `0.30.4`
 - `typescript`: `7.0.2`
 
-| Scenario | Command | Runs | Median wall time | Relative to workspace ttsc | Notes |
-| --- | --- | ---: | ---: | ---: | --- |
-| Workspace ttsc | `bun run typecheck` | 3 | `10.871s` | baseline | Canonical workspace validation with type-aware lint diagnostics |
-| Workspace tsc fallback | `bun run typecheck:tsc` | 3 | `1.171s` | 9.28x faster | Same target registry through the compiler fallback |
-| Focused core ttsc | `bun x ttsc --noEmit --project packages/core/tsconfig.json` | 3 | `1.672s` | 6.50x faster | Small-package edit feedback with ttsc lint enabled |
-| Focused core tsc | `bun x tsc --noEmit --project packages/core/tsconfig.json` | 3 | `0.093s` | 117.14x faster | Small-package edit feedback through the fallback compiler |
-| Evidence gate | `bun x ttsc --noEmit --project tsconfig.evidence.json` | 3 | `1.922s` | 5.66x faster | Specification coverage and review expiry over the runtime packages |
-| Graph architecture gate | `bun run graph:ttsc:check` | 1 | `1.567s` | 6.94x faster | Compiler graph architecture invariant and snapshot validation |
-| Docs source generation | `bun run docs:generate` | 1 | `0.555s` | 19.58x faster | Generated CLI, schema, guide, and API inputs |
-| Starlight docs build | `bun run docs:build` | 1 | `35.633s` | 3.28x slower | Astro/Starlight build including TypeDoc API pages |
+| Scenario                | Command                                                     | Runs | Median wall time | Relative to workspace ttsc | Notes                                                              |
+| ----------------------- | ----------------------------------------------------------- | ---: | ---------------: | -------------------------: | ------------------------------------------------------------------ |
+| Workspace ttsc          | `bun run typecheck`                                         |    3 |        `10.871s` |                   baseline | Canonical workspace validation with type-aware lint diagnostics    |
+| Workspace tsc fallback  | `bun run typecheck:tsc`                                     |    3 |         `1.171s` |               9.28x faster | Same target registry through the compiler fallback                 |
+| Focused core ttsc       | `bun x ttsc --noEmit --project packages/core/tsconfig.json` |    3 |         `1.672s` |               6.50x faster | Small-package edit feedback with ttsc lint enabled                 |
+| Focused core tsc        | `bun x tsc --noEmit --project packages/core/tsconfig.json`  |    3 |         `0.093s` |             117.14x faster | Small-package edit feedback through the fallback compiler          |
+| Evidence gate           | `bun x ttsc --noEmit --project tsconfig.evidence.json`      |    3 |         `1.922s` |               5.66x faster | Specification coverage and review expiry over the runtime packages |
+| Graph architecture gate | `bun run graph:ttsc:check`                                  |    1 |         `1.567s` |               6.94x faster | Compiler graph architecture invariant and snapshot validation      |
+| Docs source generation  | `bun run docs:generate`                                     |    1 |         `0.555s` |              19.58x faster | Generated CLI, schema, guide, and API inputs                       |
+| Starlight docs build    | `bun run docs:build`                                        |    1 |        `35.633s` |               3.28x slower | Astro/Starlight build including TypeDoc API pages                  |
 
 ## Interpretation
 
@@ -33,4 +33,3 @@ Generated on `2026-09-26T06:32:44.341Z` for `darwin-arm64`.
 - The graph gate validates package dependency direction, cycles, compiler diagnostics, the specification citation map, and the checked-in architecture snapshot; it does not replace typechecking.
 - `apps/docs` remains on its local TypeScript 6 compatibility boundary, so docs generation/build timings are reported separately.
 - Absolute timings depend on cache and machine state. Re-run `bun run benchmark:ttsc` after toolchain or target-scope changes.
-

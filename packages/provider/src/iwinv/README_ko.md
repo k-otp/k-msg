@@ -1,6 +1,7 @@
 # IWINV Provider (한국어)
 
 K-Message IWINV 프로바이더는 하나의 `send` API로 아래 채널을 통합 처리합니다.
+
 - 알림톡
 - SMS / LMS / MMS
 - RCS 템플릿(`RCS_TPL`)
@@ -56,6 +57,7 @@ CLI 기준:
   - IP 미등록: `{"code":206,"message":"등록하지 않은 IP에서는 발송되지 않습니다."}`
 
 템플릿 변수:
+
 - IWINV의 `templateParam`은 위치 기반 배열이지만, IWINV 규격서에는 위치와 변수의 대응이 나와 있지 않습니다.
   `IWINVProvider`는 서로 다른 `#{이름}`마다 값 하나를, 템플릿 내용과 버튼 링크에서 그 이름이 처음 나오는
   순서대로 보냅니다(IWINV 매뉴얼 예시는 한 버튼의 두 링크에 같은 `#{idx}`를 씁니다). IWINV 콘솔이 변수마다
@@ -69,6 +71,7 @@ CLI 기준:
   템플릿은 IWINV가 거부합니다(코드 `508`).
 
 대체문자(`reSend`):
+
 - `failover.fallbackContent`(또는 `providerOptions.resendContent`)는 IWINV의 직접 입력 타입인
   `resendType: "N"`과 함께 `resendContent`로 보냅니다. `failover.fallbackTitle`은 LMS 제목인
   `resendTitle`이 됩니다.
@@ -82,6 +85,7 @@ CLI 기준:
   알림톡 발송 뒤 그 시간 동안은 `PENDING`입니다(`@k-msg/core`의 `resolveFailedPrimaryDeliveryStatus`).
 
 알림톡 `code` 요약:
+
 - `200`: 발송 성공
 - `501`: `templateCode` 오류
 - `505`: 사전 등록되지 않은 발신번호
@@ -101,6 +105,7 @@ CLI 기준:
   - `{"resultCode":0,"message":"전송 성공","requestNo":"...","msgType":"SMS"}`
 
 중요:
+
 - SMS v2는 실제 검증에서 소문자 `secret` 헤더로 정상 동작했습니다.
 - IP 화이트리스트가 걸려 있으면 실제 egress IP를 반드시 등록해야 합니다.
 - MMS 이미지 입력은 `options.media.image.bytes` 또는 `options.media.image.blob`만 지원합니다.
@@ -117,6 +122,7 @@ CLI 기준:
   - BODY: `{"version":"1.0"}`
 
 참고:
+
 - `IWINVProvider`는 `getBalance(query?)`를 지원합니다.
   - 기본 채널: `ALIMTALK` (알림톡 charge API 사용), `apiKey`가 없으면 `SMS`
   - `SMS/LMS/MMS`: SMS v2 charge API(`secret` 인증) 사용

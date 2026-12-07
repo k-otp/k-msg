@@ -64,7 +64,15 @@ The alarm fires right away and the mock provider accepts the message. The
 `wrangler dev` terminal logs it, with the number masked:
 
 ```json
-{"level":"info","message":"message sent","jobId":"job_1790430000499_14869ec7","attempt":1,"to":"010****5678","providerId":"mock","providerMessageId":"mock-1790430000508-g9t3isjax"}
+{
+  "level": "info",
+  "message": "message sent",
+  "jobId": "job_1790430000499_14869ec7",
+  "attempt": 1,
+  "to": "010****5678",
+  "providerId": "mock",
+  "providerMessageId": "mock-1790430000508-g9t3isjax"
+}
 ```
 
 Run the same `curl` again: the response has the same `jobId` and an
@@ -79,7 +87,19 @@ curl http://localhost:8787/messages/job_1790430000499_14869ec7 \
 ```
 
 ```json
-{"jobId":"job_1790430000499_14869ec7","status":"completed","failedAttempts":0,"maxAttempts":5,"createdAt":"2026-09-26T13:40:00.499Z","nextAttemptAt":null,"completedAt":"2026-09-26T13:40:00.509Z","failedAt":null,"lastError":null,"providerId":"mock","providerMessageId":"mock-1790430000508-g9t3isjax"}
+{
+  "jobId": "job_1790430000499_14869ec7",
+  "status": "completed",
+  "failedAttempts": 0,
+  "maxAttempts": 5,
+  "createdAt": "2026-09-26T13:40:00.499Z",
+  "nextAttemptAt": null,
+  "completedAt": "2026-09-26T13:40:00.509Z",
+  "failedAt": null,
+  "lastError": null,
+  "providerId": "mock",
+  "providerMessageId": "mock-1790430000508-g9t3isjax"
+}
 ```
 
 See the queue's counters, and run a pass without waiting for the alarm:
@@ -107,12 +127,12 @@ SOLAPI_API_KEY=...
 SOLAPI_API_SECRET=...
 ```
 
-| `KMSG_PROVIDER` | Required secrets | Notes |
-| --- | --- | --- |
-| `mock` (default) | none | Sends nothing. |
-| `iwinv` | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY` | `IWINVProvider` needs the AlimTalk key even for SMS. |
-| `solapi` | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET` | |
-| `aligo` | `ALIGO_API_KEY`, `ALIGO_USER_ID` | `ALIGO_TEST_MODE=true` validates requests without sending them. |
+| `KMSG_PROVIDER`  | Required secrets                                           | Notes                                                           |
+| ---------------- | ---------------------------------------------------------- | --------------------------------------------------------------- |
+| `mock` (default) | none                                                       | Sends nothing.                                                  |
+| `iwinv`          | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY` | `IWINVProvider` needs the AlimTalk key even for SMS.            |
+| `solapi`         | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`                      |                                                                 |
+| `aligo`          | `ALIGO_API_KEY`, `ALIGO_USER_ID`                           | `ALIGO_TEST_MODE=true` validates requests without sending them. |
 
 Every provider except `mock` also needs `KMSG_SENDER_NUMBER`, digits only
 (hyphens are removed). Korean carriers only deliver from sender numbers
@@ -128,12 +148,12 @@ the `vars` of `wrangler.jsonc`; `.dev.vars` overrides them locally.
 Every endpoint needs `Authorization: Bearer <API_TOKEN>`. Errors look like
 `{"error":{"code":"INVALID_INPUT","message":"..."}}`.
 
-| Endpoint | What it does | Success response |
-| --- | --- | --- |
-| `POST /messages` | Queues a message. Needs an `Idempotency-Key` header. | `202 {"jobId":"..."}` with a `Location` header; a replay also has `Idempotent-Replayed: true`. |
-| `GET /messages/:jobId` | Returns the job's status. | `200` with the job (below). |
-| `GET /queue/stats` | Counters, due and open jobs, next alarm and cleanup times. | `200` |
-| `POST /queue/drain` | Runs a pass now (up to 25 jobs) instead of waiting for the alarm. | `200 {"processed","sent","retried","failed"}` |
+| Endpoint               | What it does                                                      | Success response                                                                               |
+| ---------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `POST /messages`       | Queues a message. Needs an `Idempotency-Key` header.              | `202 {"jobId":"..."}` with a `Location` header; a replay also has `Idempotent-Replayed: true`. |
+| `GET /messages/:jobId` | Returns the job's status.                                         | `200` with the job (below).                                                                    |
+| `GET /queue/stats`     | Counters, due and open jobs, next alarm and cleanup times.        | `200`                                                                                          |
+| `POST /queue/drain`    | Runs a pass now (up to 25 jobs) instead of waiting for the alarm. | `200 {"processed","sent","retried","failed"}`                                                  |
 
 `POST /messages` takes `{"to": "01012345678", "text": "..."}` and nothing
 else: `to` is a Korean mobile number (hyphens and spaces are allowed), `text`
@@ -149,18 +169,18 @@ A job has `status` `pending`, `processing`, `completed` or `failed`, plus
 accepted the message, `providerId` and `providerMessageId`. It never includes
 the recipient or the text.
 
-| Status | Code | When |
-| --- | --- | --- |
-| 400 | `INVALID_JSON` | The body is not JSON. |
-| 400 | `INVALID_INPUT` | A field is missing, invalid or unexpected. |
-| 400 | `IDEMPOTENCY_KEY_REQUIRED` | `POST /messages` has no `Idempotency-Key`. |
-| 401 | `UNAUTHORIZED` | The bearer token is missing or wrong. |
-| 404 | `NOT_FOUND` | Unknown route, or no such job (finished jobs are deleted by the cleanup). |
-| 413 | `PAYLOAD_TOO_LARGE` | The body is over 16 KiB. |
-| 422 | `IDEMPOTENCY_KEY_REUSED` | The key was already used for a different message. |
-| 500 | `CONFIGURATION_ERROR` | A variable or secret is missing or invalid; the Worker logs name it. |
-| 503 | `QUEUE_UNAVAILABLE` | The Durable Object is overloaded or restarting; retry with the same key. |
-| 500 | `INTERNAL_ERROR` | Anything else. |
+| Status | Code                       | When                                                                      |
+| ------ | -------------------------- | ------------------------------------------------------------------------- |
+| 400    | `INVALID_JSON`             | The body is not JSON.                                                     |
+| 400    | `INVALID_INPUT`            | A field is missing, invalid or unexpected.                                |
+| 400    | `IDEMPOTENCY_KEY_REQUIRED` | `POST /messages` has no `Idempotency-Key`.                                |
+| 401    | `UNAUTHORIZED`             | The bearer token is missing or wrong.                                     |
+| 404    | `NOT_FOUND`                | Unknown route, or no such job (finished jobs are deleted by the cleanup). |
+| 413    | `PAYLOAD_TOO_LARGE`        | The body is over 16 KiB.                                                  |
+| 422    | `IDEMPOTENCY_KEY_REUSED`   | The key was already used for a different message.                         |
+| 500    | `CONFIGURATION_ERROR`      | A variable or secret is missing or invalid; the Worker logs name it.      |
+| 503    | `QUEUE_UNAVAILABLE`        | The Durable Object is overloaded or restarting; retry with the same key.  |
+| 500    | `INTERNAL_ERROR`           | Anything else.                                                            |
 
 Provider errors never reach the client: sending happens in the background,
 so they show up as the job's `lastError` and in the logs.

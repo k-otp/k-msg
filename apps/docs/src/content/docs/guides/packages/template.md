@@ -42,7 +42,9 @@ await templates.create({
 ```typescript
 import { parseTemplateButtons, validateTemplatePayload } from "@k-msg/template";
 
-const buttons = parseTemplateButtons('[{"type":"WL","name":"열기","url_mobile":"https://example.com"}]');
+const buttons = parseTemplateButtons(
+  '[{"type":"WL","name":"열기","url_mobile":"https://example.com"}]',
+);
 if (buttons.isFailure) throw buttons.error;
 
 const payload = validateTemplatePayload(

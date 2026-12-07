@@ -39,12 +39,12 @@ All providers implement the `Provider` interface from `@k-msg/core`:
 `fetch` implementation. Check `provider.transportCapabilities` before relying
 on either feature; a missing declaration is treated as unsupported.
 
-| Provider | AbortSignal | Injectable fetch | Notes |
-| --- | --- | --- | --- |
-| `iwinv` | supported | supported | `send` and `getDeliveryStatus` forward the context to every underlying request |
-| `aligo` | supported | supported | every send channel uses the shared fetch transport |
-| `solapi` | supported | unsupported | the SOLAPI SDK takes no signal or fetch, so the provider checks the signal before each SDK call and stops waiting when it aborts; a send request the SDK already made cannot be cancelled and SOLAPI may still deliver it, so that case returns `REQUEST_ABORTED` (not retried by default) even for a timeout |
-| `mock` | supported | unsupported | simulated delays observe the signal; no HTTP transport is used |
+| Provider | AbortSignal | Injectable fetch | Notes                                                                                                                                                                                                                                                                                                         |
+| -------- | ----------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iwinv`  | supported   | supported        | `send` and `getDeliveryStatus` forward the context to every underlying request                                                                                                                                                                                                                                |
+| `aligo`  | supported   | supported        | every send channel uses the shared fetch transport                                                                                                                                                                                                                                                            |
+| `solapi` | supported   | unsupported      | the SOLAPI SDK takes no signal or fetch, so the provider checks the signal before each SDK call and stops waiting when it aborts; a send request the SDK already made cannot be cancelled and SOLAPI may still deliver it, so that case returns `REQUEST_ABORTED` (not retried by default) even for a timeout |
+| `mock`   | supported   | unsupported      | simulated delays observe the signal; no HTTP transport is used                                                                                                                                                                                                                                                |
 
 ```ts
 const controller = new AbortController();
@@ -64,12 +64,12 @@ Import paths:
 
 Single source of truth: `packages/provider/src/onboarding/specs.ts`
 
-| Provider | Channel onboarding | Template API | plusId policy | plusId inference | Live test support |
-| --- | --- | --- | --- | --- | --- |
-| `iwinv` | manual (console) | available | optional | unsupported | supported |
-| `aligo` | api | available | required_if_no_inference | supported | supported |
-| `solapi` | none (vendor metadata) | unavailable | optional | unsupported | partial |
-| `mock` | api (test fixture) | available | optional | supported | none |
+| Provider | Channel onboarding     | Template API | plusId policy            | plusId inference | Live test support |
+| -------- | ---------------------- | ------------ | ------------------------ | ---------------- | ----------------- |
+| `iwinv`  | manual (console)       | available    | optional                 | unsupported      | supported         |
+| `aligo`  | api                    | available    | required_if_no_inference | supported        | supported         |
+| `solapi` | none (vendor metadata) | unavailable  | optional                 | unsupported      | partial           |
+| `mock`   | api (test fixture)     | available    | optional                 | supported        | none              |
 
 Runtime access:
 
@@ -85,11 +85,11 @@ Interpretation notes:
 
 `variables` are matched to the template's `#{name}` placeholders by name:
 
-| Provider | Sent as |
-| --- | --- |
-| `iwinv` | `templateParam`, one value per distinct placeholder name, in order of first appearance in the content and then the button links |
-| `aligo` | `message_1`, the template text with the values filled in |
-| `solapi` | `kakaoOptions.variables`; SOLAPI fills the template |
+| Provider | Sent as                                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `iwinv`  | `templateParam`, one value per distinct placeholder name, in order of first appearance in the content and then the button links |
+| `aligo`  | `message_1`, the template text with the values filled in                                                                        |
+| `solapi` | `kakaoOptions.variables`; SOLAPI fills the template                                                                             |
 
 IWINV and Aligo need the template text for this. They take it from `providerOptions.templateContent`, or else look the template up (IWINV `POST /api/template/`, Aligo `/akv10/template/list/`) through the send's request context and keep it for 10 minutes per provider instance. A placeholder without a value in `variables` (no key, or `undefined`) fails the send with `INVALID_REQUEST` before anything is sent. IWINV skips the lookup when `variables` is empty and no `templateContent` is given, and sends `providerOptions.templateParam` as-is; see `src/iwinv/README.md`.
 
@@ -97,11 +97,11 @@ IWINV and Aligo need the template text for this. They take it from `providerOpti
 
 `DeliveryTrackingService` in `@k-msg/messaging` polls `provider.getDeliveryStatus()`.
 
-| Provider | `getDeliveryStatus` |
-| --- | --- |
-| `iwinv` | AlimTalk history; SMS/LMS/MMS history needs `smsCompanyId`; RCS history, matched by brand, template, recipient and request time (IWINV's send answer has no message key) |
-| `solapi` | SOLAPI message list |
-| `aligo` | not implemented |
+| Provider | `getDeliveryStatus`                                                                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `iwinv`  | AlimTalk history; SMS/LMS/MMS history needs `smsCompanyId`; RCS history, matched by brand, template, recipient and request time (IWINV's send answer has no message key) |
+| `solapi` | SOLAPI message list                                                                                                                                                      |
+| `aligo`  | not implemented                                                                                                                                                          |
 
 Aligo has result lookups (`/akv10/history/detail/`, `/sms_list/`) but does not publish the result codes they return, so `AligoProvider` has no `getDeliveryStatus()`. Tracked Aligo messages stay `SENT` until `polling.maxTrackingDurationMs` (24 h by default) marks them `UNKNOWN`; set `polling.unsupportedProviderStrategy: "unknown"` to settle them at the first poll instead. For the same reason tracking-based API failover never resends an Aligo AlimTalk: Aligo sends its own fallback when `failover.enabled` is set.
 
@@ -109,12 +109,12 @@ Aligo has result lookups (`/akv10/history/detail/`, `/sms_list/`) but does not p
 
 `failover` on ALIMTALK is standardized in `@k-msg/core`, but provider-native mapping differs.
 
-| Provider | Native mapping | Warning |
-| --- | --- | --- |
-| `iwinv` | `reSend`, `resendType`, `resendContent`, `resendTitle` | none (treated as native) |
-| `solapi` | `kakao.disableSms`, `text`, `subject` | `FAILOVER_PARTIAL_PROVIDER` only without a sender number |
-| `aligo` | `failover`, `fmessage_1`, `fsubject_1` | `FAILOVER_PARTIAL_PROVIDER` |
-| `mock` | no native mapping | `FAILOVER_UNSUPPORTED_PROVIDER` |
+| Provider | Native mapping                                         | Warning                                                  |
+| -------- | ------------------------------------------------------ | -------------------------------------------------------- |
+| `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle` | none (treated as native)                                 |
+| `solapi` | `kakao.disableSms`, `text`, `subject`                  | `FAILOVER_PARTIAL_PROVIDER` only without a sender number |
+| `aligo`  | `failover`, `fmessage_1`, `fsubject_1`                 | `FAILOVER_PARTIAL_PROVIDER`                              |
+| `mock`   | no native mapping                                      | `FAILOVER_UNSUPPORTED_PROVIDER`                          |
 
 Boundary:
 
@@ -127,10 +127,10 @@ Boundary:
 
 `failover` on `RCS_TPL`/`RCS_ITPL`/`RCS_LTPL` (`RcsFailoverOptions` in `@k-msg/core`, the same shape as ALIMTALK's) asks for an SMS/LMS fallback when the RCS message is not delivered. `KMsg` fills its placeholders and sizes it for SMS or LMS as for ALIMTALK. Tracking-based API-level fallback does not apply to RCS.
 
-| Provider | Native mapping | Warning |
-| --- | --- | --- |
-| `iwinv` | `reSend`, `resendType`, `resendContent`, `resendTitle` (`RCS_TPL` only) | none (treated as native) |
-| `solapi` | not mapped; SOLAPI's own fallback follows `rcs.disableSms` | `FAILOVER_UNSUPPORTED_PROVIDER` |
+| Provider | Native mapping                                                          | Warning                         |
+| -------- | ----------------------------------------------------------------------- | ------------------------------- |
+| `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle` (`RCS_TPL` only) | none (treated as native)        |
+| `solapi` | not mapped; SOLAPI's own fallback follows `rcs.disableSms`              | `FAILOVER_UNSUPPORTED_PROVIDER` |
 
 ## Usage (with KMsg)
 

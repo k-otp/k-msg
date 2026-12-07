@@ -50,18 +50,22 @@ Rules:
 `bun run docs:generate` runs the following in order:
 
 1. `scripts/docs/collect-entrypoints.ts`
+
 - Reads package `exports` and builds TypeDoc entrypoints
 - Output: `apps/docs/typedoc.entrypoints.json`
 
 2. `scripts/docs/generate-cli-help.ts`
+
 - Captures CLI help output from `apps/cli/src/k-msg.ts`
 - Output: `apps/docs/src/generated/cli/help.md`
 
 3. `scripts/docs/generate-schema-docs.ts`
+
 - Generates docs from `apps/cli/schemas/*.json`
 - Output: `apps/docs/src/generated/cli/schema.md`
 
 4. `scripts/docs/generate-guides.ts`
+
 - Generates guide pages from repo/package/example `README*.md`
 - Output: `apps/docs/src/content/docs/guides/**`, `apps/docs/src/content/docs/en/guides/**`, `index.md`
 
@@ -155,7 +159,9 @@ If sitemap `/api/` pages show the same `lastmod` value:
 
 1. Check build logs for `scripts/docs/ensure-git-history.ts`
 2. Confirm one of these appears:
+
 - `ok: git history prepared via: ...`
 - `ok: repository already has full history`
+
 3. If only warning logs appear, the build likely stayed shallow; `lastmod` precision may degrade
 4. To enforce strict behavior in CI/Pages, set `DOCS_REQUIRE_GIT_HISTORY=1`

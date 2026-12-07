@@ -62,11 +62,11 @@ npm test
 Set `KMSG_PROVIDER`, `KMSG_SENDER_NUMBER` (a sender number registered with that
 provider, digits only) and the provider's credentials in `.env`:
 
-| `KMSG_PROVIDER` | Variables |
-| --- | --- |
-| `iwinv` | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`. `IWINVProvider` requires the AlimTalk key (`IWINV_API_KEY`) even when it only sends SMS. |
-| `solapi` | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET` |
-| `aligo` | `ALIGO_API_KEY`, `ALIGO_USER_ID`; set `ALIGO_TEST_MODE=true` to have Aligo validate requests without sending them |
+| `KMSG_PROVIDER` | Variables                                                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iwinv`         | `IWINV_API_KEY`, `IWINV_SMS_API_KEY`, `IWINV_SMS_AUTH_KEY`. `IWINVProvider` requires the AlimTalk key (`IWINV_API_KEY`) even when it only sends SMS. |
+| `solapi`        | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`                                                                                                                |
+| `aligo`         | `ALIGO_API_KEY`, `ALIGO_USER_ID`; set `ALIGO_TEST_MODE=true` to have Aligo validate requests without sending them                                    |
 
 Only the selected provider's variables are read. If anything is missing or
 invalid, the server exits at startup and lists every problem.
@@ -79,11 +79,11 @@ console, so register your server's outbound IP there.
 `POST /otp/request` refuses a code, and counts nothing, when any of these is
 reached:
 
-| Limit | Default | Response |
-| --- | --- | --- |
-| Per number | 1 code per 60 seconds, 5 per hour | `429 RATE_LIMITED` |
-| Per client address | 20 codes per hour across all numbers | `429 RATE_LIMITED` |
-| Whole service | `OTP_MAX_SENDS_PER_HOUR` codes per hour (1000) | `503 SERVICE_BUSY`, logged as a warning |
+| Limit              | Default                                        | Response                                |
+| ------------------ | ---------------------------------------------- | --------------------------------------- |
+| Per number         | 1 code per 60 seconds, 5 per hour              | `429 RATE_LIMITED`                      |
+| Per client address | 20 codes per hour across all numbers           | `429 RATE_LIMITED`                      |
+| Whole service      | `OTP_MAX_SENDS_PER_HOUR` codes per hour (1000) | `503 SERVICE_BUSY`, logged as a warning |
 
 The per-client limit keeps one caller from texting many numbers, and the
 service-wide limit caps what abuse spread over many addresses can cost. Size
@@ -109,13 +109,13 @@ Malformed JSON gets `400 INVALID_JSON`, a body over 1 KB gets
 Body: `{"phone":"010-1234-5678"}`. `01012345678` and `+82 10-1234-5678` are
 accepted too.
 
-| Status | Meaning |
-| --- | --- |
-| `202` | `{"expiresInSeconds":300,"resendAfterSeconds":60}`. The answer never depends on whether the number has an account. |
-| `400` | `INVALID_PHONE` |
-| `429` | `RATE_LIMITED`, with `Retry-After` in seconds: a per-number or per-client limit was reached (see [Send limits](#send-limits)), or the provider itself is rate limiting |
-| `502` | `PROVIDER_ERROR`: the provider refused the send, usually because of credentials, balance or the sender number. The server log has the provider's message. |
-| `503` | `SERVICE_BUSY`, with `Retry-After`: the service-wide limit was reached. `PROVIDER_UNAVAILABLE`: a network error or the 10-second timeout; try again later |
+| Status | Meaning                                                                                                                                                                |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `202`  | `{"expiresInSeconds":300,"resendAfterSeconds":60}`. The answer never depends on whether the number has an account.                                                     |
+| `400`  | `INVALID_PHONE`                                                                                                                                                        |
+| `429`  | `RATE_LIMITED`, with `Retry-After` in seconds: a per-number or per-client limit was reached (see [Send limits](#send-limits)), or the provider itself is rate limiting |
+| `502`  | `PROVIDER_ERROR`: the provider refused the send, usually because of credentials, balance or the sender number. The server log has the provider's message.              |
+| `503`  | `SERVICE_BUSY`, with `Retry-After`: the service-wide limit was reached. `PROVIDER_UNAVAILABLE`: a network error or the 10-second timeout; try again later              |
 
 An accepted request counts toward the limits even when the send then fails, so
 a client cannot hammer a provider that is failing.
@@ -124,11 +124,11 @@ a client cannot hammer a provider that is failing.
 
 Body: `{"phone":"010-1234-5678","code":"123456"}`
 
-| Status | Meaning |
-| --- | --- |
-| `200` | `{"verified":true}`; the code is used up |
-| `400` | `INVALID_REQUEST` for a missing or malformed phone or code, `INVALID_CODE` for a wrong, expired or already used code |
-| `429` | `TOO_MANY_ATTEMPTS`: 5 wrong codes were entered; request a new one |
+| Status | Meaning                                                                                                              |
+| ------ | -------------------------------------------------------------------------------------------------------------------- |
+| `200`  | `{"verified":true}`; the code is used up                                                                             |
+| `400`  | `INVALID_REQUEST` for a missing or malformed phone or code, `INVALID_CODE` for a wrong, expired or already used code |
+| `429`  | `TOO_MANY_ATTEMPTS`: 5 wrong codes were entered; request a new one                                                   |
 
 ## Production checklist
 

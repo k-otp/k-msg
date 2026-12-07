@@ -3,6 +3,7 @@
 Use this template when adding a new provider under `packages/provider/src/<provider>/`.
 
 Suggested files:
+
 - `packages/provider/src/<provider>/README.md` (English, recommended)
 - `packages/provider/src/<provider>/README_ko.md` (Korean, optional)
 
@@ -57,9 +58,11 @@ call it out explicitly in this README.
 Explain the minimum config needed to construct the provider.
 
 Required:
+
 - `<field>`: <what it is>
 
 Optional:
+
 - `<field>`: <what it is>
 
 Environment variables (optional, if `createDefault<Provider>()` exists):
@@ -119,6 +122,7 @@ if (result.isFailure) throw result.error;
 Document only what is true for THIS provider (not the whole KMsg ecosystem).
 
 Examples:
+
 - SMS/LMS: sender requirements, subject/title handling, byte limits, auto-upgrade limitations (if any)
 - MMS: supported media, file size limits, supported content types, upload steps (if any)
 - ALIMTALK: template variables mapping rules, fallback (reSend) behavior, sender requirements for fallback
@@ -157,6 +161,7 @@ Explain what `healthCheck()` validates (URLs, credentials presence, optional API
 ## Testing
 
 Add:
+
 - Unit tests for success and error mapping per supported type.
 - Network mocking strategy (fetch mocking, fixtures, etc).
 
@@ -166,4 +171,3 @@ Typical commands:
 bun run test:unit
 bun run typecheck
 ```
-

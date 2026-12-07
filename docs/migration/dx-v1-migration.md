@@ -13,26 +13,29 @@ The v1 release unifies the public API around `new KMsg({ providers })` + `send({
 The message type field was renamed from `channel` to `type`.
 
 **Before (legacy):**
+
 ```ts
 await kmsg.send({
-  channel: 'ALIMTALK',
-  to: '01012345678',
-  templateId: 'AUTH_OTP',
-  variables: { code: '123456' },
+  channel: "ALIMTALK",
+  to: "01012345678",
+  templateId: "AUTH_OTP",
+  variables: { code: "123456" },
 });
 ```
 
 **After (v1):**
+
 ```ts
 await kmsg.send({
-  type: 'ALIMTALK',
-  to: '01012345678',
-  templateId: 'AUTH_OTP',
-  variables: { code: '123456' },
+  type: "ALIMTALK",
+  to: "01012345678",
+  templateId: "AUTH_OTP",
+  variables: { code: "123456" },
 });
 ```
 
 **Migration:**
+
 - Global find/replace `channel:` with `type:` in send calls
 - Update any custom types that reference `channel`
 
@@ -43,26 +46,29 @@ await kmsg.send({
 The AlimTalk template field was renamed for consistency.
 
 **Before (legacy):**
+
 ```ts
 await kmsg.send({
-  channel: 'ALIMTALK',
-  to: '01012345678',
-  templateCode: 'AUTH_OTP',
-  variables: { code: '123456' },
+  channel: "ALIMTALK",
+  to: "01012345678",
+  templateCode: "AUTH_OTP",
+  variables: { code: "123456" },
 });
 ```
 
 **After (v1):**
+
 ```ts
 await kmsg.send({
-  type: 'ALIMTALK',
-  to: '01012345678',
-  templateId: 'AUTH_OTP',
-  variables: { code: '123456' },
+  type: "ALIMTALK",
+  to: "01012345678",
+  templateId: "AUTH_OTP",
+  variables: { code: "123456" },
 });
 ```
 
 **Migration:**
+
 - Global find/replace `templateCode:` with `templateId:` in AlimTalk sends
 
 ---
@@ -71,42 +77,44 @@ await kmsg.send({
 
 The following public APIs have been removed entirely:
 
-| Removed API | Replacement |
-|-------------|-------------|
-| `Platform` | `KMsg` class |
+| Removed API         | Replacement                               |
+| ------------------- | ----------------------------------------- |
+| `Platform`          | `KMsg` class                              |
 | `UniversalProvider` | `Provider` interface + concrete providers |
-| `StandardRequest` | `SendInput` / `SendOptions` types |
+| `StandardRequest`   | `SendInput` / `SendOptions` types         |
 
 **Before (legacy):**
+
 ```ts
-import { Platform, UniversalProvider, StandardRequest } from '@k-msg/core';
+import { Platform, UniversalProvider, StandardRequest } from "@k-msg/core";
 
 const platform = new Platform({
   providers: [provider],
 });
 
 const request: StandardRequest = {
-  channel: 'SMS',
-  to: '01012345678',
-  message: 'Hello',
+  channel: "SMS",
+  to: "01012345678",
+  message: "Hello",
 };
 
 await platform.send(request);
 ```
 
 **After (v1):**
+
 ```ts
-import { KMsg } from 'k-msg';
-import { IWINVProvider } from '@k-msg/provider';
+import { KMsg } from "k-msg";
+import { IWINVProvider } from "@k-msg/provider";
 
 const kmsg = new KMsg({
   providers: [new IWINVProvider({ apiKey: process.env.IWINV_API_KEY! })],
 });
 
 await kmsg.send({
-  type: 'SMS',
-  to: '01012345678',
-  text: 'Hello',
+  type: "SMS",
+  to: "01012345678",
+  text: "Hello",
 });
 ```
 
@@ -116,28 +124,31 @@ await kmsg.send({
 
 Provider imports have been consolidated. The main `@k-msg/provider` path now exports runtime-neutral providers.
 
-| Old Path | New Path |
-|----------|----------|
-| `@k-msg/provider/iwinv` | `@k-msg/provider` (includes `IWINVProvider`) |
-| `@k-msg/provider/aligo` | `@k-msg/provider/aligo` (subpath still available) |
+| Old Path                 | New Path                                                 |
+| ------------------------ | -------------------------------------------------------- |
+| `@k-msg/provider/iwinv`  | `@k-msg/provider` (includes `IWINVProvider`)             |
+| `@k-msg/provider/aligo`  | `@k-msg/provider/aligo` (subpath still available)        |
 | `@k-msg/provider/solapi` | `@k-msg/provider/solapi` (subpath required for peer dep) |
 
 **Before (legacy):**
+
 ```ts
-import { IWINVProvider } from '@k-msg/provider/iwinv';
-import { AligoProvider } from '@k-msg/provider/aligo';
+import { IWINVProvider } from "@k-msg/provider/iwinv";
+import { AligoProvider } from "@k-msg/provider/aligo";
 ```
 
 **After (v1):**
+
 ```ts
 // IWINVProvider is now on the main path
-import { IWINVProvider, AligoProvider } from '@k-msg/provider';
+import { IWINVProvider, AligoProvider } from "@k-msg/provider";
 
 // SolapiProvider requires subpath (peer dep isolation)
-import { SolapiProvider } from '@k-msg/provider/solapi';
+import { SolapiProvider } from "@k-msg/provider/solapi";
 ```
 
 **Migration:**
+
 - Update IWINV imports to use the main `@k-msg/provider` path
 - Keep Solapi imports as-is (subpath required for optional peer dependency)
 
@@ -148,20 +159,22 @@ import { SolapiProvider } from '@k-msg/provider/solapi';
 The message content field was renamed for clarity.
 
 **Before (legacy):**
+
 ```ts
 await kmsg.send({
-  channel: 'SMS',
-  to: '01012345678',
-  message: 'Hello world',
+  channel: "SMS",
+  to: "01012345678",
+  message: "Hello world",
 });
 ```
 
 **After (v1):**
+
 ```ts
 await kmsg.send({
-  type: 'SMS',
-  to: '01012345678',
-  text: 'Hello world',
+  type: "SMS",
+  to: "01012345678",
+  text: "Hello world",
 });
 ```
 
@@ -173,18 +186,19 @@ await kmsg.send({
 
 The direct constructor call remains supported, but factory methods are available for ergonomics.
 
-| Pattern | Use Case |
-|---------|----------|
-| `new KMsg({ providers })` | Full configuration (default) |
-| `KMsg.create({ providers })` | Functional style alias |
-| `KMsg.builder().addProvider(...).build()` | Fluent configuration |
+| Pattern                                   | Use Case                     |
+| ----------------------------------------- | ---------------------------- |
+| `new KMsg({ providers })`                 | Full configuration (default) |
+| `KMsg.create({ providers })`              | Functional style alias       |
+| `KMsg.builder().addProvider(...).build()` | Fluent configuration         |
 
 **Single Provider (simplified):**
+
 ```ts
 // Before
 const kmsg = new KMsg({
   providers: [new IWINVProvider({ apiKey: process.env.IWINV_API_KEY! })],
-  routing: { defaultProviderId: 'iwinv' },
+  routing: { defaultProviderId: "iwinv" },
 });
 
 // After (single provider without extra routing)
@@ -194,19 +208,24 @@ const kmsg = new KMsg({
 ```
 
 **Builder Pattern (multi-provider):**
+
 ```ts
 const kmsg = KMsg.builder()
-  .addProvider(new SolapiProvider({
-    apiKey: process.env.SOLAPI_API_KEY!,
-    apiSecret: process.env.SOLAPI_API_SECRET!,
-    defaultFrom: '01000000000',
-  }))
-  .addProvider(new IWINVProvider({
-    apiKey: process.env.IWINV_API_KEY!,
-  }))
+  .addProvider(
+    new SolapiProvider({
+      apiKey: process.env.SOLAPI_API_KEY!,
+      apiSecret: process.env.SOLAPI_API_SECRET!,
+      defaultFrom: "01000000000",
+    }),
+  )
+  .addProvider(
+    new IWINVProvider({
+      apiKey: process.env.IWINV_API_KEY!,
+    }),
+  )
   .withRouting({
-    defaultProviderId: 'solapi',
-    byType: { ALIMTALK: 'iwinv' },
+    defaultProviderId: "solapi",
+    byType: { ALIMTALK: "iwinv" },
   })
   .withDefaults({
     sms: { autoLmsBytes: 90 },
@@ -220,19 +239,19 @@ const kmsg = KMsg.builder()
 
 Runtime-specific exports moved to adapter subpaths.
 
-| Old Import (removed from root) | New Import |
-|--------------------------------|------------|
-| `BunSqlDeliveryTrackingStore` | `@k-msg/messaging/adapters/bun` |
-| `SqliteDeliveryTrackingStore` | `@k-msg/messaging/adapters/bun` |
-| `SQLiteJobQueue` | `@k-msg/messaging/adapters/bun` |
-| `JobProcessor` | `@k-msg/messaging/adapters/node` |
-| `MessageJobProcessor` | `@k-msg/messaging/adapters/node` |
-| `MessageRetryHandler` | `@k-msg/messaging/adapters/node` |
-| `createDeliveryTrackingHooks` | `@k-msg/messaging/tracking` |
-| `DeliveryTrackingService` | `@k-msg/messaging/tracking` |
-| `InMemoryDeliveryTrackingStore` | `@k-msg/messaging/tracking` |
-| `BulkMessageSender` | `@k-msg/messaging/sender` |
-| `Job`, `JobQueue`, `JobStatus` | `@k-msg/messaging/queue` |
+| Old Import (removed from root)  | New Import                       |
+| ------------------------------- | -------------------------------- |
+| `BunSqlDeliveryTrackingStore`   | `@k-msg/messaging/adapters/bun`  |
+| `SqliteDeliveryTrackingStore`   | `@k-msg/messaging/adapters/bun`  |
+| `SQLiteJobQueue`                | `@k-msg/messaging/adapters/bun`  |
+| `JobProcessor`                  | `@k-msg/messaging/adapters/node` |
+| `MessageJobProcessor`           | `@k-msg/messaging/adapters/node` |
+| `MessageRetryHandler`           | `@k-msg/messaging/adapters/node` |
+| `createDeliveryTrackingHooks`   | `@k-msg/messaging/tracking`      |
+| `DeliveryTrackingService`       | `@k-msg/messaging/tracking`      |
+| `InMemoryDeliveryTrackingStore` | `@k-msg/messaging/tracking`      |
+| `BulkMessageSender`             | `@k-msg/messaging/sender`        |
+| `Job`, `JobQueue`, `JobStatus`  | `@k-msg/messaging/queue`         |
 
 ---
 
@@ -249,10 +268,11 @@ These are simple find/replace operations with no runtime impact.
 ### Phase 2: Import Updates (Medium Risk)
 
 1. Update provider imports:
+
    ```bash
    # Find IWINV subpath imports
    grep -r "@k-msg/provider/iwinv" src/
-   
+
    # Replace with main path
    # Before: import { IWINVProvider } from '@k-msg/provider/iwinv';
    # After:  import { IWINVProvider } from '@k-msg/provider';
@@ -273,9 +293,10 @@ These are simple find/replace operations with no runtime impact.
 ### Full Migration Example
 
 **Before (legacy):**
+
 ```ts
-import { Platform, UniversalProvider, StandardRequest } from '@k-msg/core';
-import { IWINVProvider } from '@k-msg/provider/iwinv';
+import { Platform, UniversalProvider, StandardRequest } from "@k-msg/core";
+import { IWINVProvider } from "@k-msg/provider/iwinv";
 
 const provider = new IWINVProvider({
   apiKey: process.env.IWINV_API_KEY!,
@@ -284,19 +305,20 @@ const provider = new IWINVProvider({
 const platform = new Platform({ providers: [provider] });
 
 const request: StandardRequest = {
-  channel: 'ALIMTALK',
-  to: '01012345678',
-  templateCode: 'AUTH_OTP',
-  variables: { code: '123456' },
+  channel: "ALIMTALK",
+  to: "01012345678",
+  templateCode: "AUTH_OTP",
+  variables: { code: "123456" },
 };
 
 await platform.send(request);
 ```
 
 **After (v1):**
+
 ```ts
-import { KMsg } from 'k-msg';
-import { IWINVProvider } from '@k-msg/provider';
+import { KMsg } from "k-msg";
+import { IWINVProvider } from "@k-msg/provider";
 
 const kmsg = new KMsg({
   providers: [
@@ -307,10 +329,10 @@ const kmsg = new KMsg({
 });
 
 await kmsg.send({
-  type: 'ALIMTALK',
-  to: '01012345678',
-  templateId: 'AUTH_OTP',
-  variables: { code: '123456' },
+  type: "ALIMTALK",
+  to: "01012345678",
+  templateId: "AUTH_OTP",
+  variables: { code: "123456" },
 });
 ```
 
@@ -322,18 +344,18 @@ Update your type imports:
 
 ```ts
 // Before
-import type { StandardRequest, MessageChannel } from '@k-msg/core';
+import type { StandardRequest, MessageChannel } from "@k-msg/core";
 
 // After
-import type { SendInput, MessageType } from '@k-msg/core';
+import type { SendInput, MessageType } from "@k-msg/core";
 ```
 
 Type mapping:
 
-| Legacy Type | New Type |
-|-------------|----------|
-| `StandardRequest` | `SendInput` |
-| `MessageChannel` | `MessageType` |
+| Legacy Type         | New Type         |
+| ------------------- | ---------------- |
+| `StandardRequest`   | `SendInput`      |
+| `MessageChannel`    | `MessageType`    |
 | `SendResult.status` | `DeliveryStatus` |
 
 ---

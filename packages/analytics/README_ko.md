@@ -48,7 +48,12 @@ await kmsg.send({ to: "01012345678", text: "hello" });
 // 2) Analytics (동일한 store에서 조회)
 const analytics = new DeliveryTrackingAnalyticsService({ store });
 const summary = await analytics.getSummary(
-  { requestedAt: { start: new Date(Date.now() - 24 * 60 * 60 * 1000), end: new Date() } },
+  {
+    requestedAt: {
+      start: new Date(Date.now() - 24 * 60 * 60 * 1000),
+      end: new Date(),
+    },
+  },
   { includeByProviderId: true, includeByType: true },
 );
 

@@ -138,13 +138,13 @@ for example from `DeliveryTrackingService`'s `onStatusChange`, to its event
 and emit it. `PENDING`, the status before a provider accepts a message, has
 none.
 
-| Delivery status | Event |
-| --- | --- |
-| `SENT` | `message.sent` |
-| `DELIVERED` | `message.delivered` |
-| `FAILED` | `message.failed` |
-| `CANCELLED` | `message.cancelled` |
-| `UNKNOWN` | `message.unknown`: tracking ended without a final result, for example because the provider has no status lookup |
+| Delivery status | Event                                                                                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------------- |
+| `SENT`          | `message.sent`                                                                                                  |
+| `DELIVERED`     | `message.delivered`                                                                                             |
+| `FAILED`        | `message.failed`                                                                                                |
+| `CANCELLED`     | `message.cancelled`                                                                                             |
+| `UNKNOWN`       | `message.unknown`: tracking ended without a final result, for example because the provider has no status lookup |
 
 `message.clicked` and `message.read` are also available.
 
@@ -170,7 +170,10 @@ const config: WebhookConfig = {
   retryDelayMs: 1_000,
   timeoutMs: 5_000,
   enableSecurity: false,
-  enabledEvents: [WebhookEventType.MESSAGE_SENT, WebhookEventType.MESSAGE_FAILED],
+  enabledEvents: [
+    WebhookEventType.MESSAGE_SENT,
+    WebhookEventType.MESSAGE_FAILED,
+  ],
 };
 
 function createRuntime(env: Env): WebhookRuntimeService {
@@ -377,11 +380,11 @@ they are different parties.
 
 Each request carries these headers:
 
-| Header | Value |
-| --- | --- |
-| `X-Webhook-ID` | The event id |
-| `X-Webhook-Event` | The event type |
-| `X-Webhook-Timestamp` | Unix time, in seconds, when this attempt was sent |
+| Header                | Value                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `X-Webhook-ID`        | The event id                                                                                        |
+| `X-Webhook-Event`     | The event type                                                                                      |
+| `X-Webhook-Timestamp` | Unix time, in seconds, when this attempt was sent                                                   |
 | `X-Webhook-Signature` | `sha256=` and the hex HMAC-SHA256 of `<X-Webhook-Timestamp>.<raw body>`; only with `enableSecurity` |
 
 An endpoint's own `headers` are sent as well, but cannot replace these. Only
@@ -436,18 +439,18 @@ given. If the sender changed `algorithm`, `signatureHeader`, or
 
 ## Migration notes (breaking)
 
-| Old usage | New usage |
-| --- | --- |
-| `WebhookService` (root) | `WebhookRuntimeService` (root) |
-| `registerEndpoint()` auto test call | `addEndpoint()` only; test with `probeEndpoint()` |
-| Advanced classes from root | import from `@k-msg/webhook/toolkit` |
-| Cloudflare persistence from custom wiring | use `@k-msg/webhook/adapters/cloudflare` |
-| `fieldCrypto.endpoint` / `fieldCrypto.delivery` without `fields.secret` / `fields.payload`, or with `plain`/`mask` | set `fields.secret` (endpoint) and `fields.payload` (delivery) to `encrypt` or `encrypt+hash`; other values now fail at startup |
-| ciphertext written with `fieldCrypto.tenantId` set | now also bound to the tenant; values written before are rejected unless `fieldCrypto.acceptLegacyAad` is set. Deploy with the flag set, run `runtime.migrateFieldCryptoToTenant()` once every instance runs the new version (an older one still writes tenant-less values; running it again picks them up), pausing endpoint changes from other instances while it runs, then remove the flag. A custom delivery store must implement `replace()` and page `list()` with the `before` cursor |
-| The default HTTP client delivered to any public HTTPS host | it delivers only to `delivery.allowedHosts`, and `addEndpoint()` / `updateEndpoint()` throw `WebhookHostNotAllowedError` for other hosts. Add your receivers to `allowedHosts`, or inject a DNS-pinned or egress-filtered `httpClient` for arbitrary URLs (see [Outbound host policy](#outbound-host-policy)) |
-| `new WebhookRuntimeService({ security: { allowPrivateHosts: true } })` without `httpClient` | throws "Private webhook destinations require an explicitly configured HTTP client" at construction. Pass an `httpClient` for local development, or drop `allowPrivateHosts` and list the host in `allowedHosts` |
-| Receiver responses stored in full in delivery attempts | the stored `responseBody` is the first 4096 bytes (`maxResponseBodyBytes`, `0` omits it), and `responseBodyTruncated` marks a cut |
-| `BatchDispatcher` / `BatchConfig` from `@k-msg/webhook/toolkit` | removed; it never sent a request. Use `runtime.emit()` / `flush()`, or `WebhookDispatcher.dispatch()` for a single delivery (see [Toolkit subpath](#toolkit-subpath)) |
+| Old usage                                                                                                          | New usage                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WebhookService` (root)                                                                                            | `WebhookRuntimeService` (root)                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `registerEndpoint()` auto test call                                                                                | `addEndpoint()` only; test with `probeEndpoint()`                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Advanced classes from root                                                                                         | import from `@k-msg/webhook/toolkit`                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Cloudflare persistence from custom wiring                                                                          | use `@k-msg/webhook/adapters/cloudflare`                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `fieldCrypto.endpoint` / `fieldCrypto.delivery` without `fields.secret` / `fields.payload`, or with `plain`/`mask` | set `fields.secret` (endpoint) and `fields.payload` (delivery) to `encrypt` or `encrypt+hash`; other values now fail at startup                                                                                                                                                                                                                                                                                                                                                              |
+| ciphertext written with `fieldCrypto.tenantId` set                                                                 | now also bound to the tenant; values written before are rejected unless `fieldCrypto.acceptLegacyAad` is set. Deploy with the flag set, run `runtime.migrateFieldCryptoToTenant()` once every instance runs the new version (an older one still writes tenant-less values; running it again picks them up), pausing endpoint changes from other instances while it runs, then remove the flag. A custom delivery store must implement `replace()` and page `list()` with the `before` cursor |
+| The default HTTP client delivered to any public HTTPS host                                                         | it delivers only to `delivery.allowedHosts`, and `addEndpoint()` / `updateEndpoint()` throw `WebhookHostNotAllowedError` for other hosts. Add your receivers to `allowedHosts`, or inject a DNS-pinned or egress-filtered `httpClient` for arbitrary URLs (see [Outbound host policy](#outbound-host-policy))                                                                                                                                                                                |
+| `new WebhookRuntimeService({ security: { allowPrivateHosts: true } })` without `httpClient`                        | throws "Private webhook destinations require an explicitly configured HTTP client" at construction. Pass an `httpClient` for local development, or drop `allowPrivateHosts` and list the host in `allowedHosts`                                                                                                                                                                                                                                                                              |
+| Receiver responses stored in full in delivery attempts                                                             | the stored `responseBody` is the first 4096 bytes (`maxResponseBodyBytes`, `0` omits it), and `responseBodyTruncated` marks a cut                                                                                                                                                                                                                                                                                                                                                            |
+| `BatchDispatcher` / `BatchConfig` from `@k-msg/webhook/toolkit`                                                    | removed; it never sent a request. Use `runtime.emit()` / `flush()`, or `WebhookDispatcher.dispatch()` for a single delivery (see [Toolkit subpath](#toolkit-subpath))                                                                                                                                                                                                                                                                                                                        |
 
 Before and after, for a Worker that delivers to `hooks.example.com`:
 

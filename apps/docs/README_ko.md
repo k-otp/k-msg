@@ -48,18 +48,22 @@
 `bun run docs:generate`는 아래 순서로 실행됩니다.
 
 1. `scripts/docs/collect-entrypoints.ts`
+
 - 패키지 `exports`를 읽어 TypeDoc 엔트리포인트 자동 수집
 - 출력: `apps/docs/typedoc.entrypoints.json`
 
 2. `scripts/docs/generate-cli-help.ts`
+
 - `apps/cli/src/k-msg.ts`의 help 출력 스냅샷 생성
 - 출력: `apps/docs/src/generated/cli/help.md`
 
 3. `scripts/docs/generate-schema-docs.ts`
+
 - `apps/cli/schemas/*.json` 기반 스키마 문서 생성
 - 출력: `apps/docs/src/generated/cli/schema.md`
 
 4. `scripts/docs/generate-guides.ts`
+
 - 루트/패키지/예제 `README*.md` 기반 가이드 생성
 - 출력: `apps/docs/src/content/docs/guides/**`, `apps/docs/src/content/docs/en/guides/**`, `index.md`
 
@@ -153,7 +157,9 @@
 
 1. 빌드 로그에서 `scripts/docs/ensure-git-history.ts` 로그를 확인합니다.
 2. 아래 로그 중 하나가 보이는지 확인합니다.
+
 - `ok: git history prepared via: ...`
 - `ok: repository already has full history`
+
 3. 경고 로그만 보이면 shallow 상태로 빌드되었을 가능성이 높고 `lastmod` 정밀도가 떨어질 수 있습니다.
 4. CI/Pages에서 strict 강제를 원하면 `DOCS_REQUIRE_GIT_HISTORY=1`을 설정합니다.

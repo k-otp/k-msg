@@ -30,17 +30,17 @@ bun add @k-msg/messaging @k-msg/core
 
 ## Migration (Breaking)
 
-| Old import (removed from root) | New import |
-| --- | --- |
-| `BunSqlDeliveryTrackingStore` | `@k-msg/messaging/adapters/bun` |
-| `SqliteDeliveryTrackingStore` | `@k-msg/messaging/adapters/bun` |
-| `SQLiteJobQueue` | `@k-msg/messaging/adapters/bun` |
-| `JobProcessor` / `MessageJobProcessor` | `@k-msg/messaging/adapters/node` |
-| `MessageRetryHandler` | `@k-msg/messaging/adapters/node` |
-| `createDeliveryTrackingHooks` / `DeliveryTrackingService` / `InMemoryDeliveryTrackingStore` | `@k-msg/messaging/tracking` |
-| `BulkMessageSender` | `@k-msg/messaging/sender` |
-| `Job` / `JobQueue` / `JobStatus` | `@k-msg/messaging/queue` |
-| `VariableReplacer` / `VariableUtils` / `defaultVariableReplacer` | `@k-msg/template` (`TemplatePersonalizer` / `TemplateVariableUtils` / `defaultTemplatePersonalizer`) |
+| Old import (removed from root)                                                              | New import                                                                                           |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `BunSqlDeliveryTrackingStore`                                                               | `@k-msg/messaging/adapters/bun`                                                                      |
+| `SqliteDeliveryTrackingStore`                                                               | `@k-msg/messaging/adapters/bun`                                                                      |
+| `SQLiteJobQueue`                                                                            | `@k-msg/messaging/adapters/bun`                                                                      |
+| `JobProcessor` / `MessageJobProcessor`                                                      | `@k-msg/messaging/adapters/node`                                                                     |
+| `MessageRetryHandler`                                                                       | `@k-msg/messaging/adapters/node`                                                                     |
+| `createDeliveryTrackingHooks` / `DeliveryTrackingService` / `InMemoryDeliveryTrackingStore` | `@k-msg/messaging/tracking`                                                                          |
+| `BulkMessageSender`                                                                         | `@k-msg/messaging/sender`                                                                            |
+| `Job` / `JobQueue` / `JobStatus`                                                            | `@k-msg/messaging/queue`                                                                             |
+| `VariableReplacer` / `VariableUtils` / `defaultVariableReplacer`                            | `@k-msg/template` (`TemplatePersonalizer` / `TemplateVariableUtils` / `defaultTemplatePersonalizer`) |
 
 `JobProcessor` and `MessageJobProcessor` now require explicit `jobQueue` injection.
 
@@ -236,6 +236,7 @@ After a message is accepted by a provider (including scheduled sends), you can *
 reconcile delivery state and update your internal records.
 
 `DeliveryTrackingService` is storage-backed and supports:
+
 - In-memory store (runtime-neutral default)
 - SQLite/Bun.SQL via `@k-msg/messaging/adapters/bun`
 - Cloudflare SQL/KV/R2/DO via `@k-msg/messaging/adapters/cloudflare`
@@ -571,7 +572,11 @@ export class SendQueue extends DurableObject<Env> {
   );
 
   async alarm(): Promise<void> {
-    for (let job = await this.queue.dequeue(); job; job = await this.queue.dequeue()) {
+    for (
+      let job = await this.queue.dequeue();
+      job;
+      job = await this.queue.dequeue()
+    ) {
       const result = await kmsg.send(job.data, {
         signal: AbortSignal.timeout(10_000),
       });
@@ -621,7 +626,8 @@ export default {
       initializeSchema: false,
       // Sends time out after 10 seconds, so a minute is plenty.
       leaseMs: 60_000,
-      onLeaseExpired: (job) => console.warn("lease expired", job.id, job.status),
+      onLeaseExpired: (job) =>
+        console.warn("lease expired", job.id, job.status),
     });
 
     for (let job = await queue.dequeue(); job; job = await queue.dequeue()) {
@@ -683,11 +689,11 @@ const spec = getDeliveryTrackingSchemaSpec(trackingOptions);
 
 `typeStrategy.timestamp` sets the type of the time columns (`requested_at`, `next_check_at`, and the other `*_at` columns):
 
-| `timestamp` | Postgres | MySQL | SQLite / D1 |
-| --- | --- | --- | --- |
-| `bigint` (default) | `BIGINT` | `BIGINT` | `INTEGER` |
-| `integer` | `BIGINT` | `BIGINT` | `INTEGER` |
-| `date` | `TIMESTAMPTZ` | `BIGINT` | `INTEGER` |
+| `timestamp`        | Postgres      | MySQL    | SQLite / D1 |
+| ------------------ | ------------- | -------- | ----------- |
+| `bigint` (default) | `BIGINT`      | `BIGINT` | `INTEGER`   |
+| `integer`          | `BIGINT`      | `BIGINT` | `INTEGER`   |
+| `date`             | `TIMESTAMPTZ` | `BIGINT` | `INTEGER`   |
 
 The stores write epoch milliseconds to numeric time columns and `Date`s to `TIMESTAMPTZ`. Epoch milliseconds (about 1.8 × 10¹² today) need 64 bits. SQLite's `INTEGER` has them, but `INTEGER` on Postgres and MySQL is 32-bit, so `integer` is an alias of `bigint`.
 
@@ -729,8 +735,8 @@ If you keep a Drizzle schema rendered by `renderDrizzleSchemaSource()`, render i
 ### Supported Drizzle Versions
 
 | `@k-msg/messaging` | Supported `drizzle-orm` |
-| --- | --- |
-| `0.19.x` | `^0.44.0 || ^0.45.0 || >=1.0.0-beta <1.0.0` |
+| ------------------ | ----------------------- |
+| `0.19.x`           | `^0.44.0                |     | ^0.45.0 |     | >=1.0.0-beta <1.0.0` |
 
 Compatibility for this line is validated in CI against the `drizzle-compat` matrix:
 
