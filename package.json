@@ -111,12 +111,12 @@
       "@ttsc/graph": "^0.30.4",
       "@ttsc/lint": "^0.30.4",
       "@types/bun": "^1.3.14",
-      "@types/node": "^26.0.1",
-      "zod": "^4.4.3",
-      "hono": "^4.8.10",
-      "postgres": "^3.4.7",
+      "@types/node": "^26.6.11",
+      "zod": "^4.6.7",
+      "hono": "^4.13.23",
+      "postgres": "^3.4.10",
       "@cloudflare/workers-types": "^4.20260214.0",
-      "express": "^5.1.0",
+      "express": "^5.3.0",
       "@types/express": "^5.0.3"
     }
   }

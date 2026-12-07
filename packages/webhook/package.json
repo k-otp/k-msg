@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "@k-msg/core": "workspace:*",
-    "@noble/hashes": "^1.8.0",
+    "@noble/hashes": "^1.8.2",
     "zod": "catalog:"
   },
   "devDependencies": {
