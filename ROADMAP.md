@@ -24,6 +24,7 @@
 - [x] Webhook runtime (`WebhookRuntimeService`, Cloudflare D1 adapter, `verifyWebhookRequest`)
 - [x] Runtime adapters for Bun, Node, and Cloudflare (`k-msg/adapters/*`)
 - [x] Provider onboarding specs and `k-msg providers doctor`
+- [x] Idempotent sends: `idempotencyKey`, `KMsgConfig.idempotency`, the `IdempotencyStore` contract and `InMemoryIdempotencyStore`
 
 ### Partial / Needs Hardening
 
@@ -31,11 +32,11 @@
 - [ ] Dynamic routing policy (quality/cost/health-aware)
 - [ ] Common template lifecycle (`draft/review/publish`) — partial: `TemplateLifecycleService` covers create/update/delete/list and provider inspection; no draft/publish states
 - [ ] Operations KPI/reporting scenarios are standardized — partial: `DeliveryTrackingAnalyticsService` reports from tracking records
+- [ ] Shared idempotency stores (D1/SQL/KV) and keys on the job queue path — partial: in-memory store only; `KMsg.send` paths only
 
 ### Not Implemented Yet
 
 - [ ] `schedule()` contract on common `KMsg` API
-- [ ] Interface-level idempotency contract (`idempotencyKey`)
 - [ ] Policy DSL routing model
 - [ ] Template versioning/approval workflow
 - [ ] SLO/error-budget operation documents
@@ -48,7 +49,7 @@
 
 - [ ] Define error taxonomy (retryable/non-retryable, user/system cause) — partial: retryable/non-retryable classification ships; no user/system cause dimension
 - [x] Define minimum observability fields and event names (`HookContext`, `KMsgObserverHook`, webhook `message.*` events)
-- [ ] Draft idempotency storage interface + TTL/collision rules
+- [x] Draft idempotency storage interface + TTL/collision rules (`IdempotencyStore`, `ttlMs`, `KEY_REUSED`)
 - [ ] Clarify docs: "currently supported" vs "planned"
 
 ### P2 (After P1 stabilizes)

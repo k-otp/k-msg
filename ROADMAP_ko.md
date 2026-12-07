@@ -24,6 +24,7 @@
 - [x] webhook 런타임(`WebhookRuntimeService`, Cloudflare D1 어댑터, `verifyWebhookRequest`)
 - [x] Bun / Node / Cloudflare 런타임 어댑터(`k-msg/adapters/*`)
 - [x] provider 온보딩 스펙 + `k-msg providers doctor`
+- [x] 멱등 발송: `idempotencyKey`, `KMsgConfig.idempotency`, `IdempotencyStore` 계약, `InMemoryIdempotencyStore`
 
 ### 부분 구현 / 보강 필요
 
@@ -31,11 +32,11 @@
 - [ ] 동적 라우팅 정책(품질/비용/헬스 기반)
 - [ ] 공통 템플릿 라이프사이클(`draft/review/publish`) — 부분: `TemplateLifecycleService`가 생성/수정/삭제/목록/provider 검수 요청을 제공, draft/publish 상태는 없음
 - [ ] 운영 KPI/리포팅 시나리오 표준화 — 부분: `DeliveryTrackingAnalyticsService`가 tracking 레코드 기반 리포트 제공
+- [ ] 공유 idempotency 저장소(D1/SQL/KV)와 잡 큐 경로의 키 적용 — 부분: 메모리 저장소만, `KMsg.send` 경로만
 
 ### 미구현
 
 - [ ] 공통 `KMsg` API의 `schedule()` 계약
-- [ ] 인터페이스 레벨 idempotency 계약(`idempotencyKey`)
 - [ ] 정책 DSL 라우팅 모델
 - [ ] 템플릿 버전/승인 워크플로우
 - [ ] SLO/Error budget 운영 문서
@@ -48,7 +49,7 @@
 
 - [ ] 에러 taxonomy 정리(재시도 가능/불가, 사용자/시스템 원인) — 부분: 재시도 가능/불가 분류는 구현, 사용자/시스템 원인 구분은 없음
 - [x] 최소 관측성 필드/이벤트 이름 확정(`HookContext`, `KMsgObserverHook`, webhook `message.*` 이벤트)
-- [ ] idempotency 저장소 인터페이스 + TTL/충돌 규칙 초안
+- [x] idempotency 저장소 인터페이스 + TTL/충돌 규칙 초안(`IdempotencyStore`, `ttlMs`, `KEY_REUSED`)
 - [ ] 문서에서 "현재 지원"과 "계획" 범위 명확 분리
 
 ### P2 (P1 안정화 이후)
