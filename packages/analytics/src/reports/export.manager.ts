@@ -77,7 +77,6 @@ export interface ExcelExportOptions {
 export class ExportManager {
   private config: ExportConfig;
   private exports: Map<string, ExportResult> = new Map();
-  private exportQueue: Array<{ id: string; priority: number; data: any }> = [];
 
   private defaultConfig: ExportConfig = {
     formats: [
@@ -279,16 +278,19 @@ export class ExportManager {
     exportId: string,
   ): Promise<ExportResult> {
     const delimiter = options.delimiter || ",";
-    const dateFormat = options.dateFormat || "yyyy-MM-dd HH:mm:ss";
+    const _dateFormat = options.dateFormat || "yyyy-MM-dd HH:mm:ss";
 
     let csvContent = "";
 
     // 헤더
     if (options.includeHeaders) {
-      csvContent +=
-        ["Metric Type", "Value", "Change", "Trend", "Breakdown"].join(
-          delimiter,
-        ) + "\n";
+      csvContent += `${[
+        "Metric Type",
+        "Value",
+        "Change",
+        "Trend",
+        "Breakdown",
+      ].join(delimiter)}\n`;
     }
 
     // 데이터 행
@@ -301,7 +303,7 @@ export class ExportManager {
         metric.breakdown ? JSON.stringify(metric.breakdown) : "",
       ];
 
-      csvContent += row.map((cell) => `"${cell}"`).join(delimiter) + "\n";
+      csvContent += `${row.map((cell) => `"${cell}"`).join(delimiter)}\n`;
     }
 
     const fileName = `report_${report.id}_${Date.now()}.csv`;
@@ -336,7 +338,7 @@ export class ExportManager {
     exportId: string,
   ): Promise<ExportResult> {
     // Excel 생성 로직 (실제로는 ExcelJS 등 라이브러리 사용)
-    const worksheetData = {
+    const _worksheetData = {
       name: "Report",
       data: report.metrics.map((metric) => ({
         "Metric Type": metric.type,
@@ -466,18 +468,17 @@ export class ExportManager {
 
     // 헤더
     if (options.includeHeaders) {
-      csvContent +=
-        [
-          "Timestamp",
-          "Type",
-          "Interval",
-          "Count",
-          "Sum",
-          "Average",
-          "Min",
-          "Max",
-          "Dimensions",
-        ].join(delimiter) + "\n";
+      csvContent += `${[
+        "Timestamp",
+        "Type",
+        "Interval",
+        "Count",
+        "Sum",
+        "Average",
+        "Min",
+        "Max",
+        "Dimensions",
+      ].join(delimiter)}\n`;
     }
 
     // 데이터
@@ -494,7 +495,7 @@ export class ExportManager {
         JSON.stringify(metric.dimensions),
       ];
 
-      csvContent += row.map((cell) => `"${cell}"`).join(delimiter) + "\n";
+      csvContent += `${row.map((cell) => `"${cell}"`).join(delimiter)}\n`;
     }
 
     const fileName = `metrics_${Date.now()}.csv`;
@@ -554,19 +555,18 @@ export class ExportManager {
 
     // 헤더
     if (options.includeHeaders) {
-      csvContent +=
-        [
-          "ID",
-          "Type",
-          "Title",
-          "Description",
-          "Severity",
-          "Metric",
-          "Value",
-          "Confidence",
-          "Detected At",
-          "Recommendations",
-        ].join(delimiter) + "\n";
+      csvContent += `${[
+        "ID",
+        "Type",
+        "Title",
+        "Description",
+        "Severity",
+        "Metric",
+        "Value",
+        "Confidence",
+        "Detected At",
+        "Recommendations",
+      ].join(delimiter)}\n`;
     }
 
     // 데이터
@@ -584,7 +584,7 @@ export class ExportManager {
         (insight.recommendations || []).join("; "),
       ];
 
-      csvContent += row.map((cell) => `"${cell}"`).join(delimiter) + "\n";
+      csvContent += `${row.map((cell) => `"${cell}"`).join(delimiter)}\n`;
     }
 
     const fileName = `insights_${Date.now()}.csv`;

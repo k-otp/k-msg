@@ -7,7 +7,7 @@ title: "statusFieldCryptoMigration"
 
 > **statusFieldCryptoMigration**(`client`, `planId`, `options`): `Promise`\<[`FieldCryptoMigrationStatus`](/en/api/k-msg/src/adapters/cloudflare/interfaces/fieldcryptomigrationstatus/)\>
 
-Defined in: [packages/messaging/src/migration/field-crypto/executor.ts:671](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/migration/field-crypto/executor.ts#L671)
+Defined in: [packages/messaging/src/migration/field-crypto/executor.ts:670](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/migration/field-crypto/executor.ts#L670)
 
 ## Parameters
 

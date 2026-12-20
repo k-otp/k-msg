@@ -93,7 +93,7 @@ export class AnalyticsService {
    * 대시보드 데이터 조회
    */
   async getDashboardData(timeRange: { start: Date; end: Date }) {
-    const now = new Date();
+    const _now = new Date();
     const previousPeriod = {
       start: new Date(
         timeRange.start.getTime() -

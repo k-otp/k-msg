@@ -271,3 +271,21 @@ toolchain bump.
   and runs `bun x bun@$SAMPO_BUN_VERSION update --lockfile-only --no-save`.
 - When changing `SAMPO_BUN_VERSION` (or dropping it for `BUN_VERSION`), run
   `bun run scripts/ci/check-release-lockfile.ts` first.
+
+## `check-biome-budget.ts`
+
+CI runs Biome with `--diagnostic-level=error`, so warnings never fail it. This
+script keeps them from growing: it counts warning and info diagnostics per rule
+and fails when a rule exceeds its count in `biome-warning-budget.json`, or when
+a rule with no budget reports anything.
+
+- Script path: `scripts/ci/check-biome-budget.ts` (test:
+  `check-biome-budget.test.ts`), run by `check:ci`
+- Rules that were cleared are set to `error` in `biome.json` instead
+  (`noUnusedImports`, `noUnusedVariables`, `useTemplate`, `useOptionalChain`,
+  `useMathMinMax`, `noGlobalIsNan`, `noGlobalIsFinite`, `noPrototypeBuiltins`);
+  `.astro` files are exempt from the two unused-code rules because Biome does
+  not see template usage.
+- After fixing warnings, lower the budget with
+  `bun run scripts/ci/check-biome-budget.ts --write`. Do not raise it to make a
+  change pass; fix the new warning instead.

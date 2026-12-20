@@ -288,7 +288,7 @@ function normalizeString(value: unknown): string | undefined {
 function resolveFieldCryptoSchema(
   options: DeliveryTrackingFieldCryptoSchemaOptions | undefined,
 ): ResolvedDeliveryTrackingFieldCryptoSchema {
-  if (!options || options.enabled !== true) {
+  if (options?.enabled !== true) {
     return { ...DEFAULT_FIELD_CRYPTO_SCHEMA };
   }
 

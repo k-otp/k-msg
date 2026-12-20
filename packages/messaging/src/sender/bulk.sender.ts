@@ -399,7 +399,7 @@ export class BulkMessageSender {
     }
 
     const batch = job.result.batches.find((b) => b.batchId === batchId);
-    if (!batch || batch.status !== "failed") {
+    if (batch?.status !== "failed") {
       return null;
     }
 

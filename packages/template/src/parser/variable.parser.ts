@@ -107,9 +107,9 @@ export class VariableParser {
       case "string":
         return typeof value === "string";
       case "number":
-        return typeof value === "number" && !isNaN(value);
+        return typeof value === "number" && !Number.isNaN(value);
       case "date":
-        return value instanceof Date || !isNaN(Date.parse(value));
+        return value instanceof Date || !Number.isNaN(Date.parse(value));
       case "custom":
         return true; // 커스텀 타입은 별도 검증 로직 필요
       default:

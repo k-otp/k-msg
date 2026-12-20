@@ -47,7 +47,6 @@ export interface Anomaly {
 export class AnomalyDetector {
   private config: AnomalyDetectionConfig;
   private historicalData: Map<string, number[]> = new Map();
-  private seasonalPatterns: Map<string, number[]> = new Map();
   private baselines: Map<
     string,
     { mean: number; stdDev: number; min: number; max: number }
@@ -607,7 +606,7 @@ export class AnomalyDetector {
   ): number {
     // 간단한 임계값 계산 (실제로는 더 복잡한 ML 알고리즘 사용)
     const sorted = [...values].sort((a, b) => a - b);
-    const cutoffIndex = Math.floor((1 - contamination) * sorted.length);
+    const _cutoffIndex = Math.floor((1 - contamination) * sorted.length);
     return 0.6; // 간소화된 임계값
   }
 

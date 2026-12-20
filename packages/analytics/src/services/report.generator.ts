@@ -1,5 +1,4 @@
 import type {
-  AggregatedMetric,
   AnalyticsConfig,
   AnalyticsReport,
   ReportMetric,
@@ -491,7 +490,7 @@ export class ReportGenerator {
       throw new Error("Report name is required");
     }
 
-    if (!report.dateRange || !report.dateRange.start || !report.dateRange.end) {
+    if (!report.dateRange?.start || !report.dateRange.end) {
       throw new Error("Valid date range is required");
     }
 

@@ -27,7 +27,6 @@ import {
 import type {
   FieldCryptoMigrationApplyInput,
   FieldCryptoMigrationApplyResult,
-  FieldCryptoMigrationChunkRecord,
   FieldCryptoMigrationRetryInput,
   FieldCryptoMigrationRunRecord,
   FieldCryptoMigrationStateTables,

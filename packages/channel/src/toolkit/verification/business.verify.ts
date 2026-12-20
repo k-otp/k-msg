@@ -4,7 +4,6 @@
  */
 
 import {
-  Channel,
   DocumentStatus,
   DocumentType,
   type VerificationDocument,

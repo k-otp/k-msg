@@ -80,7 +80,7 @@ describe("SQLiteJobQueue", () => {
   });
 
   test("should handle completion", async () => {
-    const job = await queue.enqueue("task", {});
+    const _job = await queue.enqueue("task", {});
     const dequeued = await queue.dequeue();
 
     if (!dequeued) throw new Error("Job not dequeued");

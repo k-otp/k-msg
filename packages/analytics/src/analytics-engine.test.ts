@@ -18,14 +18,12 @@ import {
   EventCollector,
   type EventData,
   ExportManager,
-  InsightEngine,
   MetricAggregator,
   type MetricData,
   MetricsCollector,
   // Types
   MetricType,
   RecommendationEngine,
-  ReportGenerator,
   // Aggregators
   TimeSeriesAggregator,
   WebhookCollector,
@@ -1077,7 +1075,7 @@ describe("Integration Tests", () => {
 
     const analyticsService = new AnalyticsService(config);
     const eventCollector = new EventCollector();
-    const anomalyDetector = new AnomalyDetector();
+    const _anomalyDetector = new AnomalyDetector();
     const dashboardGenerator = new DashboardGenerator();
 
     // 2. 이벤트 수집

@@ -5,7 +5,7 @@ prev: false
 title: "BusinessVerifierOptions"
 ---
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:102](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L102)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:101](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L101)
 
 Part of the experimental `@k-msg/channel/toolkit` reference implementation.
 
@@ -19,7 +19,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **autoApprovalThreshold**: `number`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:105](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L105)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:104](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L104)
 
 :::caution[Experimental]
 This API should not be used in production and may be trimmed from a public release.
@@ -31,7 +31,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **documentRetentionDays**: `number`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:107](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L107)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:106](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L106)
 
 :::caution[Experimental]
 This API should not be used in production and may be trimmed from a public release.
@@ -43,7 +43,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **enableAutoVerification**: `boolean`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:103](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L103)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:102](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L102)
 
 :::caution[Experimental]
 This API should not be used in production and may be trimmed from a public release.
@@ -55,7 +55,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **enableExternalAPIs**: `boolean`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:109](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L109)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:108](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L108)
 
 Not used: this reference implementation calls no external API.
 
@@ -69,7 +69,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > `optional` **externalAPIConfig?**: `object`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:111](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L111)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:110](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L110)
 
 Not used: this reference implementation calls no external API.
 
@@ -95,7 +95,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **requiredDocuments**: [`DocumentType`](/en/api/channel/src/toolkit/enumerations/documenttype/)[]
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:104](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L104)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:103](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L103)
 
 :::caution[Experimental]
 This API should not be used in production and may be trimmed from a public release.
@@ -107,7 +107,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **requireManualReview**: `boolean`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:106](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L106)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:105](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L105)
 
 :::caution[Experimental]
 This API should not be used in production and may be trimmed from a public release.

@@ -31,9 +31,7 @@ export function findMissingTemplateVariables(
   variables: Readonly<Record<string, unknown>>,
 ): string[] {
   const missing = placeholders.filter(
-    (name) =>
-      !Object.prototype.hasOwnProperty.call(variables, name) ||
-      variables[name] === undefined,
+    (name) => !Object.hasOwn(variables, name) || variables[name] === undefined,
   );
   return [...new Set(missing)];
 }

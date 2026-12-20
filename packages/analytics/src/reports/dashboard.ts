@@ -7,7 +7,6 @@ import { logger } from "@k-msg/core";
 import type {
   AggregatedMetric,
   AnalyticsQuery,
-  AnalyticsResult,
   InsightData,
 } from "../types/analytics.types.js";
 import { MetricType } from "../types/analytics.types.js";
@@ -516,7 +515,7 @@ export class DashboardGenerator {
     }
 
     return {
-      value: isFinite(value) ? value : 0,
+      value: Number.isFinite(value) ? value : 0,
       formatted: this.formatValue(value, config),
       timestamp: new Date(),
     };
@@ -825,7 +824,7 @@ export class DashboardGenerator {
   }
 
   private formatValue(value: number, config: VisualizationConfig): string {
-    if (!isFinite(value)) return "0";
+    if (!Number.isFinite(value)) return "0";
 
     if (value >= 1000000) {
       return `${(value / 1000000).toFixed(1)}M`;
