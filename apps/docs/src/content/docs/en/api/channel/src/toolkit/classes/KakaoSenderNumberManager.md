@@ -5,13 +5,23 @@ prev: false
 title: "KakaoSenderNumberManager"
 ---
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:8](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L8)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:13](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L13)
+
+Manages sender numbers for Kakao channels. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Constructors
 
 ### Constructor
 
 > **new KakaoSenderNumberManager**(): `KakaoSenderNumberManager`
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -23,7 +33,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:8](https://gith
 
 > **addSenderNumber**(`channelId`, `request`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/)\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:11](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L11)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L16)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -71,7 +85,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:11](https://git
 
 > **blockSenderNumber**(`senderNumberId`, `reason`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L176)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:182](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L182)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -93,7 +111,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:176](https://gi
 
 > **deleteSenderNumber**(`senderNumberId`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:155](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L155)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:160](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L160)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -111,7 +133,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:155](https://gi
 
 > **getSenderNumber**(`senderNumberId`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:64](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L64)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:69](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L69)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -129,7 +155,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:64](https://git
 
 > **listSenderNumbers**(`filters?`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/)[]\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:68](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L68)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:73](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L73)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -161,7 +191,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:68](https://git
 
 > **unblockSenderNumber**(`senderNumberId`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L192)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:199](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L199)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -179,7 +213,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:192](https://gi
 
 > **updateSenderNumber**(`senderNumberId`, `updates`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/)\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:108](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L108)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:113](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L113)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -201,7 +239,11 @@ Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:108](https://gi
 
 > **validateSenderNumberForSending**(`senderNumberId`): `Promise`\<\{ `errors`: `string`[]; `isValid`: `boolean`; \}\>
 
-Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:209](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L209)
+Defined in: [packages/channel/src/toolkit/kakao/sender-number.ts:216](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/sender-number.ts#L216)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 

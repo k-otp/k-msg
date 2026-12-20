@@ -5,7 +5,13 @@ prev: false
 title: "Permission"
 ---
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:28](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L28)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:43](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L43)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Properties
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:28](https://
 
 > **action**: [`ActionType`](/en/api/channel/src/toolkit/enumerations/actiontype/)
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:31](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L31)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:46](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L46)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -21,7 +31,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:31](https://
 
 > `optional` **conditions?**: `PermissionCondition`[]
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:33](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L33)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:48](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L48)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -29,7 +43,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:33](https://
 
 > **id**: `string`
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:29](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L29)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:44](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L44)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -37,7 +55,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:29](https://
 
 > **resource**: [`ResourceType`](/en/api/channel/src/toolkit/enumerations/resourcetype/)
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:30](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L30)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:45](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L45)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -45,4 +67,8 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:30](https://
 
 > **scope**: [`PermissionScope`](/en/api/channel/src/toolkit/enumerations/permissionscope/)
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:32](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L32)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:47](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L47)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::

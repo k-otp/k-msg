@@ -6,6 +6,7 @@ export {
   type KMsgConfig,
   type KMsgDefaultsConfig,
   type KMsgRoutingConfig,
+  type KMsgSendRequest,
   type RoutingStrategy,
 } from "./k-msg.js";
 export { estimateSmsBytes } from "./sms-bytes.js";

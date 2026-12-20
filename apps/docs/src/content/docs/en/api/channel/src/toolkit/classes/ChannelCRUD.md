@@ -5,7 +5,13 @@ prev: false
 title: "ChannelCRUD"
 ---
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L67)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:92](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L92)
+
+Creates, lists, updates and deletes channels and sender numbers, with an audit log. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Extends
 
@@ -17,7 +23,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:67](https://github.
 
 > **new ChannelCRUD**(`options?`): `ChannelCRUD`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:83](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L83)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:108](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L108)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -40,6 +50,10 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:83](https://github.
 > **addListener**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L16)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -65,7 +79,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:16](https://gi
 
 > **cleanup**(): `object`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:646](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L646)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:671](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L671)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -85,7 +103,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:646](https://github
 
 > **createChannel**(`request`, `userId?`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/)\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:93](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L93)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:118](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L118)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -169,7 +191,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:93](https://github.
 
 > **createSenderNumber**(`channelId`, `request`, `userId?`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/)\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:309](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L309)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:334](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L334)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -221,7 +247,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:309](https://github
 
 > **deleteChannel**(`channelId`, `userId?`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:198](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L198)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:223](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L223)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -243,7 +273,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:198](https://github
 
 > **deleteSenderNumber**(`senderNumberId`, `userId?`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:439](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L439)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:464](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L464)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -265,7 +299,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:439](https://github
 
 > **destroy**(): `void`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:678](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L678)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:703](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L703)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -278,6 +316,10 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:678](https://github
 > **emit**(`eventName`, ...`args`): `boolean`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:44](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L44)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -305,6 +347,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:44](https://gi
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:71](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L71)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Returns
 
 `string`[]
@@ -319,7 +365,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:71](https://gi
 
 > **getAuditLogs**(`entityType?`, `entityId?`, `limit?`): [`AuditLogEntry`](/en/api/channel/src/toolkit/interfaces/auditlogentry/)[]
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:573](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L573)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:598](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L598)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -345,7 +395,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:573](https://github
 
 > **getChannel**(`channelId`, `userId?`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:139](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L139)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:164](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L164)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -367,7 +421,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:139](https://github
 
 > **getSenderNumber**(`senderNumberId`, `userId?`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:364](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L364)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:389](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L389)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -389,7 +447,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:364](https://github
 
 > **getStatistics**(): `object`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:592](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L592)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:617](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L617)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -437,7 +499,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:592](https://github
 
 > **listChannels**(`filters?`, `pagination?`): `Promise`\<[`PaginatedResult`](/en/api/channel/src/toolkit/interfaces/paginatedresult/)\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/)\>\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:227](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L227)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:252](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L252)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -479,6 +545,10 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:227](https://github
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L67)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -499,7 +569,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:67](https://gi
 
 > **listSenderNumbers**(`filters?`, `pagination?`): `Promise`\<[`PaginatedResult`](/en/api/channel/src/toolkit/interfaces/paginatedresult/)\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/)\>\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:482](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L482)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:507](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L507)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -537,6 +611,10 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:482](https://github
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L20)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -562,6 +640,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:20](https://gi
 > **on**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:9](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L9)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -589,6 +671,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:9](https://git
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L35)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -615,6 +701,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:35](https://gi
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L57)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName?
@@ -636,6 +726,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:57](https://gi
 > **removeListener**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:31](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L31)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -661,7 +755,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:31](https://gi
 
 > **updateChannel**(`channelId`, `updates`, `userId?`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/)\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:152](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L152)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:177](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L177)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -687,7 +785,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:152](https://github
 
 > **updateSenderNumber**(`senderNumberId`, `updates`, `userId?`): `Promise`\<[`SenderNumber`](/en/api/channel/src/toolkit/interfaces/sendernumber/)\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:377](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L377)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:402](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L402)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 

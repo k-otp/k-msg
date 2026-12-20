@@ -187,16 +187,26 @@ const result = await kmsg.send({ to: "01012345678", text: "hello" });
 
 ## 타임아웃과 취소
 
-`send()`와 `sendOrThrow()`의 두 번째 인자는 해당 호출에서 provider로 그대로 전달됩니다. `AbortSignal`과, 필요하면 `fetch` 구현을 넘길 수 있고, 배치는 이를 함께 씁니다.
+provider 호출은 기본적으로 한 번에 30초로 제한됩니다. 설정의 `timeoutMs`로 바꾸거나, `send()`와 `sendOrThrow()`의 두 번째 인자로 그 호출에만 다르게 줄 수 있고, `0`이나 `Infinity`면 끕니다.
 
 ```ts
+const kmsg = new KMsg({ providers: [provider], timeoutMs: 10_000 });
+
 const result = await kmsg.send(
   { to: "01012345678", text: "hello" },
-  { signal: AbortSignal.timeout(5_000) },
+  { timeoutMs: 5_000 }, // 이 호출에만
 );
+if (result.isFailure && result.error.code === "NETWORK_TIMEOUT") {
+  // provider가 그래도 발송할 수 있으니, 다시 보내기 전에 상태를 확인하세요.
+}
 ```
 
-provider가 지원하는 항목은 `provider.transportCapabilities`(`abortSignal`, `injectableFetch`)에 선언되어 있고, 지원하지 않는 항목은 무시됩니다.
+두 번째 인자에는 provider로 전달되는 `AbortSignal`과 `fetch` 구현도 넘길 수 있습니다. `KMsg`는 넘긴 signal이 중단되거나 타임아웃이 지나면 중단되는 signal을 provider에 줍니다. 타임아웃이면 발송은 재시도 가능한 `NETWORK_TIMEOUT`(`details.timeoutMs`)으로, 직접 중단하면 `REQUEST_ABORTED`로 실패하며, 둘 중 어느 쪽이 먼저 일어났는지로 구분합니다. 예외는 SOLAPI입니다. SDK가 요청을 이미 보낸 뒤의 중단이나 타임아웃은 SDK가 메시지를 그래도 보낼 수 있어서 `details.requestSent: true`인 `REQUEST_ABORTED`가 됩니다.
+
+- 타임아웃은 provider 호출마다 적용됩니다. 배치에서는 배치 전체가 아니라 메시지마다 적용되고, 옵션은 배치가 함께 씁니다. 훅과 영속화 시간은 포함하지 않습니다.
+- 타임아웃된 요청도 provider에 이미 닿아 발송될 수 있습니다. [멱등 발송](#멱등-발송)을 쓰면 그 키는 결과를 알 수 없는 발송으로 유지되어(기본값 `onUnknownOutcome: "hold"`), 같은 키로 재시도해도 다시 보내지 않습니다.
+- provider가 지원하는 항목은 `provider.transportCapabilities`(`abortSignal`, `injectableFetch`)에 선언되어 있습니다. signal을 무시하는 provider는 타임아웃이 되면(타임아웃이 켜져 있을 때는 넘긴 signal이 중단되어도) `KMsg`가 더 기다리지 않고 나중 결과를 버립니다. 요청 자체는 계속 진행되어 메시지가 발송될 수 있습니다.
+- 잡 큐 프로세서(`JobProcessor`)는 provider를 직접 호출하므로 `KMsg`의 타임아웃이 적용되지 않습니다. `BulkSender`는 `KMsg`로 보내므로 적용됩니다.
 
 ## 멱등 발송
 
@@ -231,10 +241,16 @@ const result = await kmsg.send({
 저장소가 없으면 키는 무시됩니다. 키는 `send()`와 `send([...])`에 적용되며, 잡
 큐 프로세서의 발송에는 적용되지 않습니다.
 
-`InMemoryIdempotencyStore`는 한 프로세스용입니다. 여러 인스턴스가 보낸다면 공유
-저장소로 `IdempotencyStore`를 구현하세요. `claim`은 원자적이어야 하고(충돌 시
-아무것도 하지 않고 만료된 행만 바꾸는 insert, 또는 Durable Object 같은 단일 작성자
-객체), 레코드는 epoch 밀리초 시각을 쓰는 순수 JSON입니다. 점유하지 못하는 저장소는
+`InMemoryIdempotencyStore`는 프로세스 로컬입니다. 프로세스가 재시작하면 키가
+사라지고 다른 프로세스나 인스턴스와 공유되지 않으므로, 다른 인스턴스로 가거나
+재시작 뒤에 온 재시도는 다시 발송됩니다. 테스트나 오래 도는 단일 프로세스에
+맞습니다. 여러 인스턴스가 보내거나 재시작 뒤에도 키가 남아야 한다면 공유
+저장소로 `IdempotencyStore`를 구현하세요(영구 저장소는 아직 제공하지 않습니다).
+`claim`은 원자적이어야 하고(충돌 시 아무것도 하지 않고 만료된 행만 바꾸는 insert,
+또는 Durable Object 같은 단일 작성자 객체), 레코드는 epoch 밀리초 시각을 쓰는 순수
+JSON입니다. 구현한 저장소는
+[`idempotency-store-contract.ts`](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/test-utils/idempotency-store-contract.ts)의
+계약 테스트(`describeIdempotencyStoreContract`)로 확인하세요. 점유하지 못하는 저장소는
 아무것도 보내기 전에 `UNKNOWN_ERROR`(`details.reason:
 "IDEMPOTENCY_STORE_UNAVAILABLE"`)로 실패하고, 결과를 기록하지 못하는 저장소는 로그만
 남기고 발송 결과를 그대로 둡니다.

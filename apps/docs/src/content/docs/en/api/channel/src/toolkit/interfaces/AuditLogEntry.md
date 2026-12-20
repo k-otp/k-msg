@@ -5,7 +5,13 @@ prev: false
 title: "AuditLogEntry"
 ---
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:46](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L46)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:66](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L66)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Properties
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:46](https://github.
 
 > **action**: `"verify"` \| `"create"` \| `"read"` \| `"update"` \| `"delete"` \| `"suspend"` \| `"activate"`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:50](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L50)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:70](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L70)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -21,7 +31,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:50](https://github.
 
 > `optional` **changes?**: `object`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:60](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L60)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:80](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L80)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### after
 
@@ -37,7 +51,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:60](https://github.
 
 > **entityId**: `string`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:49](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L49)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:69](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L69)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -45,7 +63,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:49](https://github.
 
 > **entityType**: `"senderNumber"` \| `"channel"`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:48](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L48)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:68](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L68)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -53,7 +75,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:48](https://github.
 
 > **id**: `string`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:47](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L47)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L67)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -61,7 +87,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:47](https://github.
 
 > `optional` **metadata?**: `Record`\<`string`, `any`\>
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:64](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L64)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:84](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L84)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -69,7 +99,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:64](https://github.
 
 > **timestamp**: `Date`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:59](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L59)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:79](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L79)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -77,4 +111,8 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:59](https://github.
 
 > `optional` **userId?**: `string`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:58](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L58)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:78](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L78)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::

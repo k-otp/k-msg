@@ -5,7 +5,13 @@ prev: false
 title: "PermissionManager"
 ---
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:101](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L101)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:151](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L151)
+
+Checks role-based permissions on channel resources. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Extends
 
@@ -17,7 +23,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:101](https:/
 
 > **new PermissionManager**(): `PermissionManager`
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:110](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L110)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:160](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L160)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -34,6 +44,10 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:110](https:/
 > **addListener**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L16)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -59,7 +73,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:16](https://gi
 
 > **assignRoleToUser**(`userId`, `roleId`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:261](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L261)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:311](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L311)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -81,7 +99,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:261](https:/
 
 > **checkPermission**(`check`): `Promise`\<[`PermissionResult`](/en/api/channel/src/toolkit/interfaces/permissionresult/)\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:313](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L313)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:363](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L363)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -99,7 +121,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:313](https:/
 
 > **createRole**(`roleData`): `Promise`\<[`Role`](/en/api/channel/src/toolkit/interfaces/role/)\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:187](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L187)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:237](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L237)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -117,7 +143,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:187](https:/
 
 > **createUser**(`userData`): `Promise`\<[`User`](/en/api/channel/src/toolkit/interfaces/user/)\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:116](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L116)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:166](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L166)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -135,7 +165,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:116](https:/
 
 > **deleteRole**(`roleId`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:235](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L235)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:285](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L285)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -153,7 +187,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:235](https:/
 
 > **deleteUser**(`userId`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:172](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L172)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:222](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L222)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -172,6 +210,10 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:172](https:/
 > **emit**(`eventName`, ...`args`): `boolean`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:44](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L44)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -199,6 +241,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:44](https://gi
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:71](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L71)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Returns
 
 `string`[]
@@ -213,7 +259,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:71](https://gi
 
 > **getRole**(`roleId`): `Promise`\<[`Role`](/en/api/channel/src/toolkit/interfaces/role/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:205](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L205)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:255](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L255)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -231,7 +281,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:205](https:/
 
 > **getUser**(`userId`): `Promise`\<[`User`](/en/api/channel/src/toolkit/interfaces/user/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:138](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L138)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:188](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L188)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -249,7 +303,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:138](https:/
 
 > **getUserPermissions**(`userId`): `Promise`\<[`Permission`](/en/api/channel/src/toolkit/interfaces/permission/)[]\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:368](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L368)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:418](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L418)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -267,7 +325,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:368](https:/
 
 > **getUserRoles**(`userId`): `Promise`\<[`Role`](/en/api/channel/src/toolkit/interfaces/role/)[]\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:389](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L389)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:439](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L439)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -285,7 +347,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:389](https:/
 
 > **hasPermission**(`userId`, `resource`, `action`, `resourceId?`, `context?`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:329](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L329)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:379](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L379)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -321,6 +387,10 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:329](https:/
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L67)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -341,7 +411,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:67](https://gi
 
 > **listRoles**(): [`Role`](/en/api/channel/src/toolkit/interfaces/role/)[]
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:408](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L408)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:458](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L458)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -353,7 +427,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:408](https:/
 
 > **listUsers**(`filters?`): [`User`](/en/api/channel/src/toolkit/interfaces/user/)[]
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:394](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L394)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:444](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L444)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -378,6 +456,10 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:394](https:/
 > **off**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L20)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -405,6 +487,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:20](https://gi
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:9](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L9)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -430,6 +516,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:9](https://git
 > **once**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L35)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -457,6 +547,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:35](https://gi
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L57)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName?
@@ -478,6 +572,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:57](https://gi
 > **removeListener**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:31](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L31)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -503,7 +601,11 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:31](https://gi
 
 > **removeRoleFromUser**(`userId`, `roleId`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:289](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L289)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:339](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L339)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -525,7 +627,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:289](https:/
 
 > **requirePermission**(`userId`, `resource`, `action`, `resourceId?`, `context?`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:347](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L347)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:397](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L397)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -559,7 +665,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:347](https:/
 
 > **updateRole**(`roleId`, `updates`): `Promise`\<[`Role`](/en/api/channel/src/toolkit/interfaces/role/)\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:209](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L209)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:259](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L259)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -581,7 +691,11 @@ Defined in: [packages/channel/src/toolkit/management/permissions.ts:209](https:/
 
 > **updateUser**(`userId`, `updates`): `Promise`\<[`User`](/en/api/channel/src/toolkit/interfaces/user/)\>
 
-Defined in: [packages/channel/src/toolkit/management/permissions.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L142)
+Defined in: [packages/channel/src/toolkit/management/permissions.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/permissions.ts#L192)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 

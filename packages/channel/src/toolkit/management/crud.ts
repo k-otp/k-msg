@@ -16,6 +16,11 @@ import {
 } from "../../types/channel.types.js";
 import { EventEmitter } from "../shared/event-emitter.js";
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface PaginationOptions {
   page: number;
   limit: number;
@@ -23,6 +28,11 @@ export interface PaginationOptions {
   sortOrder?: "asc" | "desc";
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface PaginatedResult<T> {
   data: T[];
   total: number;
@@ -33,6 +43,11 @@ export interface PaginatedResult<T> {
   hasPrev: boolean;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface ChannelCRUDOptions {
   enableAuditLog: boolean;
   enableEventEmission: boolean;
@@ -43,6 +58,11 @@ export interface ChannelCRUDOptions {
   cleanupInterval: number; // in milliseconds
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface AuditLogEntry {
   id: string;
   entityType: "channel" | "senderNumber";
@@ -64,6 +84,11 @@ export interface AuditLogEntry {
   metadata?: Record<string, any>;
 }
 
+/**
+ * Creates, lists, updates and deletes channels and sender numbers, with an audit log. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+ *
+ * @experimental
+ */
 export class ChannelCRUD extends EventEmitter {
   private channels = new Map<string, Channel>();
   private senderNumbers = new Map<string, SenderNumber>();

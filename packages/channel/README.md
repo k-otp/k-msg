@@ -61,6 +61,8 @@ if (channels.isSuccess) {
 
 ## Toolkit API (`@k-msg/channel/toolkit`)
 
+> **Experimental.** The toolkit is a reference implementation, not a production store. Every manager keeps its state in memory, so it is lost when the process restarts and is not shared between processes; there is no persistence option. `BusinessVerifier` scores requests from local format checks only: it calls no business registry or OCR service. The exports are marked `@experimental` and may change or be removed in a minor release. For provider-backed channel operations, use the runtime API above.
+
 In-memory channel/admin helpers are now toolkit-only exports. They are local-state utilities for tests, demos, and admin tooling. They assume the channel record is already approved by the provider and do not model provider approval/review lifecycles, sender verification, or OTP issuance:
 
 - `KakaoChannelManager`

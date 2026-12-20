@@ -12,6 +12,11 @@ import {
 } from "../../types/channel.types.js";
 import { EventEmitter } from "../shared/event-emitter.js";
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface BusinessInfo {
   businessName: string;
   businessRegistrationNumber: string;
@@ -38,6 +43,11 @@ export interface BusinessInfo {
   }>;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface VerificationRequest {
   id: string;
   channelId: string;
@@ -51,6 +61,11 @@ export interface VerificationRequest {
   autoVerificationResults?: AutoVerificationResult[];
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface AutoVerificationResult {
   checkType:
     | "business_registry"
@@ -63,6 +78,11 @@ export interface AutoVerificationResult {
   metadata?: Record<string, any>;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface DocumentValidationResult {
   isValid: boolean;
   confidence: number; // 0-100
@@ -74,13 +94,20 @@ export interface DocumentValidationResult {
   }>;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface BusinessVerifierOptions {
   enableAutoVerification: boolean;
   requiredDocuments: DocumentType[];
   autoApprovalThreshold: number; // 0-100
   requireManualReview: boolean;
   documentRetentionDays: number;
+  /** Not used: this reference implementation calls no external API. */
   enableExternalAPIs: boolean;
+  /** Not used: this reference implementation calls no external API. */
   externalAPIConfig?: {
     businessRegistryAPI?: string;
     addressVerificationAPI?: string;
@@ -88,6 +115,11 @@ export interface BusinessVerifierOptions {
   };
 }
 
+/**
+ * Scores business verification requests from local format checks; it calls no business registry or OCR service. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+ *
+ * @experimental
+ */
 export class BusinessVerifier extends EventEmitter {
   private verificationRequests = new Map<string, VerificationRequest>();
   private documentValidators = new Map<
@@ -442,8 +474,9 @@ export class BusinessVerifier extends EventEmitter {
   private async verifyBusinessRegistration(
     businessInfo: BusinessInfo,
   ): Promise<AutoVerificationResult> {
-    // In a real implementation, this would call external business registry APIs
-    // For demo purposes, we'll simulate the verification
+    // No business registry is called (enableExternalAPIs and
+    // externalAPIConfig are not used): the score comes from local format
+    // checks of the submitted fields only.
 
     const score = this.calculateBusinessRegistrationScore(businessInfo);
 
@@ -595,7 +628,8 @@ export class BusinessVerifier extends EventEmitter {
           confidence -= 20;
         }
 
-        // In a real implementation, would use OCR to extract and validate content
+        // Only the file extension is checked; the document's content is not
+        // read (no OCR).
 
         return {
           isValid:

@@ -5,13 +5,23 @@ prev: false
 title: "ChannelService"
 ---
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:13](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L13)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:18](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L18)
+
+Stores channel configs and their sender numbers. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Constructors
 
 ### Constructor
 
 > **new ChannelService**(): `ChannelService`
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -23,7 +33,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:13](https:
 
 > **addSenderNumber**(`channelId`, `phoneNumber`, `name?`): `Promise`\<`ServiceSenderNumber`\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:75](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L75)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:80](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L80)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -49,7 +63,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:75](https:
 
 > **createChannel**(`channel`): `Promise`\<[`ChannelConfig`](/en/api/channel/src/toolkit/interfaces/channelconfig/)\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:17](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L17)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L22)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -67,7 +85,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:17](https:
 
 > **deleteChannel**(`channelId`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:64](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L64)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:69](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L69)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -85,7 +107,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:64](https:
 
 > **getChannel**(`channelId`): `Promise`\<[`ChannelConfig`](/en/api/channel/src/toolkit/interfaces/channelconfig/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:31](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L31)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:36](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L36)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -103,7 +129,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:31](https:
 
 > **getSenderNumbers**(`channelId?`): `Promise`\<`ServiceSenderNumber`[]\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:96](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L96)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:101](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L101)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -121,7 +151,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:96](https:
 
 > **listChannels**(`providerId?`): `Promise`\<[`ChannelConfig`](/en/api/channel/src/toolkit/interfaces/channelconfig/)[]\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L35)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:40](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L40)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -139,7 +173,11 @@ Defined in: [packages/channel/src/toolkit/services/channel.service.ts:35](https:
 
 > **updateChannel**(`channelId`, `updates`): `Promise`\<[`ChannelConfig`](/en/api/channel/src/toolkit/interfaces/channelconfig/)\>
 
-Defined in: [packages/channel/src/toolkit/services/channel.service.ts:45](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L45)
+Defined in: [packages/channel/src/toolkit/services/channel.service.ts:50](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/services/channel.service.ts#L50)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 

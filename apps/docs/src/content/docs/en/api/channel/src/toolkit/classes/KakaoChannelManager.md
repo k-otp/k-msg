@@ -5,13 +5,23 @@ prev: false
 title: "KakaoChannelManager"
 ---
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:8](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L8)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:13](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L13)
+
+Manages Kakao channel records. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Constructors
 
 ### Constructor
 
 > **new KakaoChannelManager**(): `KakaoChannelManager`
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -23,7 +33,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:8](https://github.com
 
 > **checkChannelHealth**(`channelId`): `Promise`\<\{ `isHealthy`: `boolean`; `issues`: `string`[]; `recommendations`: `string`[]; \}\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:167](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L167)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:173](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L173)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -41,7 +55,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:167](https://github.c
 
 > **createChannel**(`request`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/)\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:11](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L11)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L16)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -121,7 +139,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:11](https://github.co
 
 > **deleteChannel**(`channelId`): `Promise`\<`boolean`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:104](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L104)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:109](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L109)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -139,7 +161,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:104](https://github.c
 
 > **getChannel**(`channelId`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/) \| `null`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:77](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L77)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:82](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L82)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -157,7 +183,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:77](https://github.co
 
 > **listChannels**(`filters?`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/)[]\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:117](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L117)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:122](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L122)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -181,7 +211,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:117](https://github.c
 
 > **reactivateChannel**(`channelId`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:153](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L153)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:159](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L159)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -199,7 +233,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:153](https://github.c
 
 > **suspendChannel**(`channelId`, `reason`): `Promise`\<`void`\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:140](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L140)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:145](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L145)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -221,7 +259,11 @@ Defined in: [packages/channel/src/toolkit/kakao/channel.ts:140](https://github.c
 
 > **updateChannel**(`channelId`, `updates`): `Promise`\<[`Channel`](/en/api/channel/src/toolkit/interfaces/channel/)\>
 
-Defined in: [packages/channel/src/toolkit/kakao/channel.ts:81](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L81)
+Defined in: [packages/channel/src/toolkit/kakao/channel.ts:86](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/kakao/channel.ts#L86)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 

@@ -5,7 +5,13 @@ prev: false
 title: "ChannelMetadata"
 ---
 
-Defined in: [packages/channel/src/types/channel.types.ts:69](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L69)
+Defined in: [packages/channel/src/types/channel.types.ts:104](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L104)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Properties
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:69](https://github.com/
 
 > `optional` **businessInfo?**: `object`
 
-Defined in: [packages/channel/src/types/channel.types.ts:70](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L70)
+Defined in: [packages/channel/src/types/channel.types.ts:105](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L105)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### category
 
@@ -45,7 +55,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:70](https://github.com/
 
 > **features**: `object`
 
-Defined in: [packages/channel/src/types/channel.types.ts:89](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L89)
+Defined in: [packages/channel/src/types/channel.types.ts:124](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L124)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### maxButtonCount
 
@@ -69,7 +83,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:89](https://github.com/
 
 > `optional` **kakaoInfo?**: `object`
 
-Defined in: [packages/channel/src/types/channel.types.ts:78](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L78)
+Defined in: [packages/channel/src/types/channel.types.ts:113](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L113)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### brandName
 
@@ -93,7 +111,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:78](https://github.com/
 
 > **limits**: `object`
 
-Defined in: [packages/channel/src/types/channel.types.ts:84](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L84)
+Defined in: [packages/channel/src/types/channel.types.ts:119](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L119)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### dailyMessageLimit
 

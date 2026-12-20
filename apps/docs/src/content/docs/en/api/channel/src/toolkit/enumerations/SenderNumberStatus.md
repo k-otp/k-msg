@@ -5,7 +5,13 @@ prev: false
 title: "SenderNumberStatus"
 ---
 
-Defined in: [packages/channel/src/types/channel.types.ts:54](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L54)
+Defined in: [packages/channel/src/types/channel.types.ts:79](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L79)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Enumeration Members
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:54](https://github.com/
 
 > **BLOCKED**: `"BLOCKED"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:59](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L59)
+Defined in: [packages/channel/src/types/channel.types.ts:84](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L84)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -21,7 +31,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:59](https://github.com/
 
 > **PENDING**: `"PENDING"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:55](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L55)
+Defined in: [packages/channel/src/types/channel.types.ts:80](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L80)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -29,7 +43,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:55](https://github.com/
 
 > **REJECTED**: `"REJECTED"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:58](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L58)
+Defined in: [packages/channel/src/types/channel.types.ts:83](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L83)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -37,7 +55,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:58](https://github.com/
 
 > **VERIFIED**: `"VERIFIED"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L57)
+Defined in: [packages/channel/src/types/channel.types.ts:82](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L82)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -45,4 +67,8 @@ Defined in: [packages/channel/src/types/channel.types.ts:57](https://github.com/
 
 > **VERIFYING**: `"VERIFYING"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:56](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L56)
+Defined in: [packages/channel/src/types/channel.types.ts:81](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L81)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::

@@ -1067,7 +1067,8 @@ describe("KMsg request context", () => {
 
   test("forwards the caller's signal and fetch to the provider", async () => {
     const { provider, contexts } = createCapturingProvider();
-    const kmsg = new KMsg({ providers: [provider] });
+    // With the timeout off, the request reaches the provider as it is.
+    const kmsg = new KMsg({ providers: [provider], timeoutMs: 0 });
     const request: ProviderRequestContext = {
       signal: new AbortController().signal,
       fetch: async () => new Response("{}"),
@@ -1089,13 +1090,33 @@ describe("KMsg request context", () => {
     }
   });
 
-  test("calls the provider without a context when none is given", async () => {
+  test("calls the provider without a context when none is given and the timeout is off", async () => {
     const { provider, contexts } = createCapturingProvider();
-    const kmsg = new KMsg({ providers: [provider] });
+    const kmsg = new KMsg({ providers: [provider], timeoutMs: 0 });
 
     await kmsg.send({ to: "01012345678", text: "one" });
 
     expect(contexts).toEqual([undefined]);
+  });
+
+  test("passes fetch through, with its own signal, under the default timeout", async () => {
+    const { provider, contexts } = createCapturingProvider();
+    const kmsg = new KMsg({ providers: [provider] });
+    const controller = new AbortController();
+    const fetchImpl = async () => new Response("{}");
+
+    await kmsg.send(
+      { to: "01012345678", text: "one" },
+      { signal: controller.signal, fetch: fetchImpl },
+    );
+    await kmsg.send({ to: "01012345678", text: "two" });
+
+    expect(contexts).toHaveLength(2);
+    expect(contexts[0]?.fetch).toBe(fetchImpl);
+    expect(contexts[0]?.signal).toBeInstanceOf(AbortSignal);
+    expect(contexts[0]?.signal).not.toBe(controller.signal);
+    expect(contexts[0]?.signal?.aborted).toBe(false);
+    expect(Object.keys(contexts[1] ?? {})).toEqual(["signal"]);
   });
 });
 

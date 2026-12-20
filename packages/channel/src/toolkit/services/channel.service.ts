@@ -10,6 +10,11 @@ export interface ServiceSenderNumber {
   channelId: string;
 }
 
+/**
+ * Stores channel configs and their sender numbers. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+ *
+ * @experimental
+ */
 export class ChannelService {
   private channels: Map<string, ChannelConfig> = new Map();
   private senderNumbers: Map<string, ServiceSenderNumber> = new Map();

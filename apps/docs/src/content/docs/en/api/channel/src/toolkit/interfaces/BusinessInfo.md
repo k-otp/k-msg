@@ -5,7 +5,13 @@ prev: false
 title: "BusinessInfo"
 ---
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:15](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L15)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L20)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Properties
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:15](ht
 
 > **address**: `object`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L21)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L26)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### city
 
@@ -41,7 +51,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:21](ht
 
 > **businessName**: `string`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L16)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L21)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -49,15 +63,23 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:16](ht
 
 > **businessRegistrationNumber**: `string`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:17](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L17)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L22)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
 ### businessType
 
-> **businessType**: `"corporation"` \| `"individual"` \| `"partnership"` \| `"other"`
+> **businessType**: `"other"` \| `"corporation"` \| `"individual"` \| `"partnership"`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:18](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L18)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:23](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L23)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -65,7 +87,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:18](ht
 
 > **contactInfo**: `object`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:28](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L28)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:33](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L33)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### email
 
@@ -85,7 +111,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:28](ht
 
 > **establishedDate**: `Date`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L20)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L25)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -93,7 +123,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:20](ht
 
 > **industry**: `string`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L19)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:24](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L24)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -101,7 +135,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:19](ht
 
 > **representatives**: `object`[]
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:33](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L33)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:38](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L38)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### email
 
