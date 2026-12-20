@@ -1,5 +1,39 @@
 # @k-msg/messaging
 
+## 0.38.0 — 2026-12-20
+
+### Minor changes
+
+- [5c1f5d96](https://github.com/k-otp/k-msg/commit/5c1f5d9611a67c3d6a22ac75f645f9b7880c7a29) Phone numbers are now normalized and validated in one place.
+  
+  - `@k-msg/core` exports `normalizePhoneNumber(value, { kind, country })`. It strips spaces, hyphens, dots and parentheses, converts full-width digits, turns `+82`/`82` numbers into the domestic `0`-prefixed form, and checks Korean formats: mobile `01[016789]` and landline `02`/`0[3-6][1-5]` numbers (7–8 more digits) for recipients and senders, plus representative (15XX/16XX/18XX), 070 and 050X numbers for senders. It returns `{ ok: true, value, type, country }` or `{ ok: false, reason, message }`.
+  - Behavior change in `@k-msg/messaging`: `KMsg.send()` now normalizes `to` and `from` (both the typeless SMS input and typed `SendOptions`) and rejects an invalid number with `KMsgError` `INVALID_REQUEST` (`details.field`: `"to"` or `"from"`, `details.reason`) before any provider is called, after `onBeforeSend` and through `onError`/`onFinal`, like a send no provider can take. Inputs that used to reach a provider as given (for example `+82 10-1234-5678`, which IWINV sent as `821012345678` and SOLAPI as `+821012345678`) are now sent as `01012345678`, and inputs that a provider used to reject or send as is (`""`, `abc`, a representative number as a recipient, a `+` number with another country code) now fail in `KMsg`. In a batch only the invalid item fails. A blank `from` is dropped so the provider's configured sender applies. `RecipientSchema.phoneNumber` follows the same recipient rules instead of `/^[0-9]{10,11}$/`.
+  - International sends: a `+` number with a country code other than 82 is rejected with `UNSUPPORTED_COUNTRY`, except that SOLAPI sends abroad when `options.country` names the country; `to` is then sent as the national number. A SOLAPI `defaultCountry` other than 82 now needs `options.country` on each send made through `KMsg`.
+  - `@k-msg/provider`: IWINV, SOLAPI and Aligo apply the same rules to `to`, `options.from` and their configured sender when called directly, instead of their own transformations (Aligo used to pass the input through unchanged). IWINV and Aligo refuse a send whose `options.country` is not 82 with `UNSUPPORTED_COUNTRY`. — Thanks @imjlk!
+- [0255d5ff](https://github.com/k-otp/k-msg/commit/0255d5fff62fa54678f5e044e142db9ca49e5de5) `KMsg` now bounds every provider call with a timeout, 30 seconds by default. **Behavior change:** a send whose provider does not answer within 30 seconds now fails with `NETWORK_TIMEOUT` instead of waiting indefinitely, and providers always receive a request context with a `signal`, even when you pass no second argument (a test asserting `provider.send` was called with the options alone needs `timeoutMs: 0` or a looser assertion).
+  
+  - **Config:** `KMsgConfig.timeoutMs` (also `KMsgBuilder.withTimeout`) sets it; `0` or `Infinity` disables it. Other values must be a number of milliseconds up to 2147483647, or the constructor throws.
+  - **Per call:** the second argument of `send()` and `sendOrThrow()` is now `KMsgSendRequest`, which extends `ProviderRequestContext` (`signal`, `fetch`) with `timeoutMs`. It overrides the config for that call and is not passed to the provider. A batch shares it, but the timeout applies to each provider call (each message), not to the whole batch.
+  - **Signals:** the provider gets a signal that aborts when the caller's `signal` aborts or the timeout passes (`AbortSignal.any`, with a fallback where it is missing). A timeout fails with `NETWORK_TIMEOUT` (`details.timeoutMs`, retryable); a caller abort keeps `REQUEST_ABORTED`. `KMsg` tells them apart by which signal fired. A SOLAPI `REQUEST_ABORTED` with `details.requestSent: true` stays as it is.
+  - **Providers that ignore the signal:** `KMsg` stops waiting for them at the timeout (or when the caller aborts, while a timeout is set), and their later result is dropped. The request may still complete and deliver the message.
+  - **Idempotency:** a timed-out send is an unknown outcome, so with the default `onUnknownOutcome: "hold"` its key is held and a retry with the same key is not sent again.
+  - The job queue processor calls providers directly and does not apply the timeout; `BulkSender` sends through `KMsg` and does.
+  - `k-msg` re-exports the `KMsgSendRequest` type.
+  - The README now states that `InMemoryIdempotencyStore` is process-local and loses its keys on restart, and points to the `IdempotencyStore` contract tests for shared stores. — Thanks @imjlk!
+
+### Patch changes
+
+- [ee633f2b](https://github.com/k-otp/k-msg/commit/ee633f2b0c6f2809cd4364111010251f098b2d7d) Package metadata and packaging:
+  
+  - Every package now ships the MIT `LICENSE`, its `CHANGELOG.md` and its Korean README (`README_ko.md`).
+  - Every package declares the same supported Node.js range, `engines.node` `>=20.19.0`. The libraries other than `@k-msg/webhook` declared none before, and `@k-msg/cli` declared `>=18`. CI loads every library's ESM exports on Node.js 20.19.0.
+  - `k-msg` no longer declares an optional `react` peer dependency. No k-msg code uses React.
+  - `homepage` points to the documentation site, https://k-msg.and.guide. — Thanks @imjlk!
+- [67b8fe91](https://github.com/k-otp/k-msg/commit/67b8fe91d5c42d82823190736fcde99f65614f19) Type declarations now resolve under TypeScript's `moduleResolution: "node16"` / `"nodenext"` without `skipLibCheck`. Relative imports in the published `.d.ts` files carry explicit `.js` extensions, which fixes the `TS2834` / `TS2307` errors and the arethetypeswrong "Internal resolution error" reports.
+  
+  Packages that ship CommonJS (every package except the ESM-only `@k-msg/webhook`) also publish `.d.cts` declarations and select them per condition (`exports[*].import.types` → `.d.ts`, `exports[*].require.types` → `.d.cts`), so `require()` consumers no longer get ESM types ("masquerading as ESM"). `bundler` resolution is unchanged, and the JavaScript output is the same. — Thanks @imjlk!
+- Updated dependencies: core@0.38.0, provider@0.38.0, template@0.38.0
+
 ## 0.37.0 — 2026-12-07
 
 ### Minor changes

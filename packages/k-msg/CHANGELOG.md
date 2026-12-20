@@ -1,5 +1,33 @@
 # k-msg
 
+## 0.38.0 — 2026-12-20
+
+### Minor changes
+
+- [0255d5ff](https://github.com/k-otp/k-msg/commit/0255d5fff62fa54678f5e044e142db9ca49e5de5) `KMsg` now bounds every provider call with a timeout, 30 seconds by default. **Behavior change:** a send whose provider does not answer within 30 seconds now fails with `NETWORK_TIMEOUT` instead of waiting indefinitely, and providers always receive a request context with a `signal`, even when you pass no second argument (a test asserting `provider.send` was called with the options alone needs `timeoutMs: 0` or a looser assertion).
+  
+  - **Config:** `KMsgConfig.timeoutMs` (also `KMsgBuilder.withTimeout`) sets it; `0` or `Infinity` disables it. Other values must be a number of milliseconds up to 2147483647, or the constructor throws.
+  - **Per call:** the second argument of `send()` and `sendOrThrow()` is now `KMsgSendRequest`, which extends `ProviderRequestContext` (`signal`, `fetch`) with `timeoutMs`. It overrides the config for that call and is not passed to the provider. A batch shares it, but the timeout applies to each provider call (each message), not to the whole batch.
+  - **Signals:** the provider gets a signal that aborts when the caller's `signal` aborts or the timeout passes (`AbortSignal.any`, with a fallback where it is missing). A timeout fails with `NETWORK_TIMEOUT` (`details.timeoutMs`, retryable); a caller abort keeps `REQUEST_ABORTED`. `KMsg` tells them apart by which signal fired. A SOLAPI `REQUEST_ABORTED` with `details.requestSent: true` stays as it is.
+  - **Providers that ignore the signal:** `KMsg` stops waiting for them at the timeout (or when the caller aborts, while a timeout is set), and their later result is dropped. The request may still complete and deliver the message.
+  - **Idempotency:** a timed-out send is an unknown outcome, so with the default `onUnknownOutcome: "hold"` its key is held and a retry with the same key is not sent again.
+  - The job queue processor calls providers directly and does not apply the timeout; `BulkSender` sends through `KMsg` and does.
+  - `k-msg` re-exports the `KMsgSendRequest` type.
+  - The README now states that `InMemoryIdempotencyStore` is process-local and loses its keys on restart, and points to the `IdempotencyStore` contract tests for shared stores. — Thanks @imjlk!
+
+### Patch changes
+
+- [ee633f2b](https://github.com/k-otp/k-msg/commit/ee633f2b0c6f2809cd4364111010251f098b2d7d) Package metadata and packaging:
+  
+  - Every package now ships the MIT `LICENSE`, its `CHANGELOG.md` and its Korean README (`README_ko.md`).
+  - Every package declares the same supported Node.js range, `engines.node` `>=20.19.0`. The libraries other than `@k-msg/webhook` declared none before, and `@k-msg/cli` declared `>=18`. CI loads every library's ESM exports on Node.js 20.19.0.
+  - `k-msg` no longer declares an optional `react` peer dependency. No k-msg code uses React.
+  - `homepage` points to the documentation site, https://k-msg.and.guide. — Thanks @imjlk!
+- [67b8fe91](https://github.com/k-otp/k-msg/commit/67b8fe91d5c42d82823190736fcde99f65614f19) Type declarations now resolve under TypeScript's `moduleResolution: "node16"` / `"nodenext"` without `skipLibCheck`. Relative imports in the published `.d.ts` files carry explicit `.js` extensions, which fixes the `TS2834` / `TS2307` errors and the arethetypeswrong "Internal resolution error" reports.
+  
+  Packages that ship CommonJS (every package except the ESM-only `@k-msg/webhook`) also publish `.d.cts` declarations and select them per condition (`exports[*].import.types` → `.d.ts`, `exports[*].require.types` → `.d.cts`), so `require()` consumers no longer get ESM types ("masquerading as ESM"). `bundler` resolution is unchanged, and the JavaScript output is the same. — Thanks @imjlk!
+- Updated dependencies: core@0.38.0, messaging@0.38.0
+
 ## 0.37.0 — 2026-12-07
 
 ### Patch changes

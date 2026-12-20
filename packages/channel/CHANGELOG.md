@@ -1,5 +1,21 @@
 # @k-msg/channel
 
+## 0.38.0 — 2026-12-20
+
+### Patch changes
+
+- [ee633f2b](https://github.com/k-otp/k-msg/commit/ee633f2b0c6f2809cd4364111010251f098b2d7d) Package metadata and packaging:
+  
+  - Every package now ships the MIT `LICENSE`, its `CHANGELOG.md` and its Korean README (`README_ko.md`).
+  - Every package declares the same supported Node.js range, `engines.node` `>=20.19.0`. The libraries other than `@k-msg/webhook` declared none before, and `@k-msg/cli` declared `>=18`. CI loads every library's ESM exports on Node.js 20.19.0.
+  - `k-msg` no longer declares an optional `react` peer dependency. No k-msg code uses React.
+  - `homepage` points to the documentation site, https://k-msg.and.guide. — Thanks @imjlk!
+- [0255d5ff](https://github.com/k-otp/k-msg/commit/0255d5fff62fa54678f5e044e142db9ca49e5de5) Mark `@k-msg/channel/toolkit` as experimental. Its exports carry `@experimental` JSDoc, and the README says it is an in-memory reference implementation: state is lost on restart and not shared between processes, and `BusinessVerifier` scores requests from local format checks without calling a business registry or OCR service. Comments that promised a "real implementation" now describe what the code actually does. Behavior is unchanged. — Thanks @imjlk!
+- [67b8fe91](https://github.com/k-otp/k-msg/commit/67b8fe91d5c42d82823190736fcde99f65614f19) Type declarations now resolve under TypeScript's `moduleResolution: "node16"` / `"nodenext"` without `skipLibCheck`. Relative imports in the published `.d.ts` files carry explicit `.js` extensions, which fixes the `TS2834` / `TS2307` errors and the arethetypeswrong "Internal resolution error" reports.
+  
+  Packages that ship CommonJS (every package except the ESM-only `@k-msg/webhook`) also publish `.d.cts` declarations and select them per condition (`exports[*].import.types` → `.d.ts`, `exports[*].require.types` → `.d.cts`), so `require()` consumers no longer get ESM types ("masquerading as ESM"). `bundler` resolution is unchanged, and the JavaScript output is the same. — Thanks @imjlk!
+- Updated dependencies: core@0.38.0
+
 ## 0.37.0 — 2026-12-07
 
 ### Patch changes
