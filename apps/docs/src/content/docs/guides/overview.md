@@ -59,12 +59,20 @@ if (result.isFailure) console.error(result.error.code, result.error.message);
 ## 설치
 
 ```bash
-npm install k-msg
+npm install k-msg @k-msg/provider
 # or
-bun add k-msg
+bun add k-msg @k-msg/provider
 ```
 
-SOLAPI를 사용한다면 `solapi`를 별도로 설치하고 `@k-msg/provider/solapi`에서 import해야 합니다.
+`k-msg`는 `@k-msg/core`와 `@k-msg/messaging`을 함께 설치합니다. `IWINVProvider`, `MockProvider` 같은 provider는 `@k-msg/provider`에 있습니다.
+
+SOLAPI SDK는 `@k-msg/provider`의 선택적 peer dependency입니다. 아래 빠른 시작처럼 SOLAPI를 사용한다면 `solapi`도 설치하고 provider는 `@k-msg/provider/solapi`에서 import하세요:
+
+```bash
+npm install solapi
+# or
+bun add solapi
+```
 
 ### TypeScript 모듈 해석
 

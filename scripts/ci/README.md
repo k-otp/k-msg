@@ -224,6 +224,38 @@ is not loaded here.
   missing, or the running Node is not the declared floor. When a floor
   changes, update `node-version` in that setup-node step to match.
 
+## `check-readme-install.ts`
+
+Checks that the install commands in each README install every package that
+its quick start needs, so a reader who copies them gets a working first
+example.
+
+- Script path: `scripts/ci/check-readme-install.ts`
+- Tests: `scripts/ci/check-readme-install.test.ts`, which also runs the check
+  on this repository
+- Canonical gate: the test runs in the `bun test` step of `check:ci`
+- Local run: `bun run scripts/ci/check-readme-install.ts`
+- READMEs: `README.md`, `README_ko.md`, and every `packages/*/README.md` and
+  `packages/*/README_ko.md` that has a `## Installation`, `## Install` or
+  `## 설치` section. The root and `packages/k-msg` READMEs must have one.
+- Quick start area: the code blocks from the top of the README to the end of
+  the first `##` section titled like "Quick Start" (`빠른 시작`,
+  `Basic Usage`, `기본 사용`), or, without one, the first `##` section after
+  the install section. Blocks further down may assume extra packages.
+- Required packages: every bare import in the area's TypeScript and
+  JavaScript blocks (type-only imports excluded; a block that does not parse
+  falls back to matching `from "x"` and `import("x")`), plus every optional
+  peer dependency that the imported workspace entry point loads. The script
+  maps an export such as `@k-msg/provider/solapi` to its source file
+  (`./dist/solapi/index.mjs` -> `src/solapi/index.ts`) and follows static
+  imports, across workspace packages, to the optional peers in
+  `peerDependenciesMeta` (`solapi`). npm 7+, pnpm and Bun install regular
+  dependencies and required peers with the package, so those are not
+  required.
+- Every package manager shown (`npm install`, `bun add`, `pnpm add`,
+  `yarn add`) must install all required packages across its commands in the
+  area, so a separate `npm install solapi` block counts.
+
 ## `check-release-lockfile.ts`
 
 Checks that the Bun the release workflow runs Sampo with (`SAMPO_BUN_VERSION`

@@ -17,20 +17,28 @@ Provider implementations and advanced/runtime-specific APIs should be imported d
 
 Field-crypto helpers (`createAesGcmFieldCryptoProvider`, key resolvers, `FieldCryptoConfig`, `createDefaultMasker`, and related types) live on `k-msg/core`. Their `k-msg` root aliases are deprecated and will be removed in a future minor release.
 
-For core-only utilities in bundle-sensitive apps, prefer `k-msg/core` (or `@k-msg/core`) instead of importing them from `k-msg` root.
+For core-only utilities in bundle-sensitive apps, prefer `k-msg/core` instead of importing them from `k-msg` root. `@k-msg/core` exports the same utilities if you install it directly.
 
 ```ts
 import { parseErrorRetryPolicyFromJson } from "k-msg/core";
-// or
-import { parseErrorRetryPolicyFromJson } from "@k-msg/core";
 ```
 
 ## Installation
 
 ```bash
-npm install k-msg
+npm install k-msg @k-msg/provider
 # or
-bun add k-msg
+bun add k-msg @k-msg/provider
+```
+
+`k-msg` brings in `@k-msg/core` and `@k-msg/messaging`; providers such as `IWINVProvider` and `MockProvider` come from `@k-msg/provider`.
+
+SOLAPI's SDK is an optional peer dependency of `@k-msg/provider`. If you use SOLAPI, as the Quick Start below does, also install `solapi` and import the provider from `@k-msg/provider/solapi`:
+
+```bash
+npm install solapi
+# or
+bun add solapi
 ```
 
 ## Quick Start
