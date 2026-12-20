@@ -1,5 +1,10 @@
 import { z } from "zod/mini";
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface Channel {
   id: string;
   name: string;
@@ -13,6 +18,11 @@ export interface Channel {
   updatedAt: Date;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum ChannelType {
   KAKAO_ALIMTALK = "KAKAO_ALIMTALK",
   KAKAO_FRIENDTALK = "KAKAO_FRIENDTALK",
@@ -21,6 +31,11 @@ export enum ChannelType {
   MMS = "MMS",
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum ChannelStatus {
   PENDING = "PENDING", // 등록 대기
   VERIFYING = "VERIFYING", // 검증 중
@@ -30,6 +45,11 @@ export enum ChannelStatus {
   DELETED = "DELETED", // 삭제됨
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface SenderNumber {
   id: string;
   /**
@@ -51,6 +71,11 @@ export interface SenderNumber {
   updatedAt: Date;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum SenderNumberStatus {
   PENDING = "PENDING", // 등록 대기
   VERIFYING = "VERIFYING", // 인증 중
@@ -59,6 +84,11 @@ export enum SenderNumberStatus {
   BLOCKED = "BLOCKED", // 차단됨
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum SenderNumberCategory {
   BUSINESS = "BUSINESS", // 사업자
   PERSONAL = "PERSONAL", // 개인
@@ -66,6 +96,11 @@ export enum SenderNumberCategory {
   NON_PROFIT = "NON_PROFIT", // 비영리단체
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface ChannelMetadata {
   businessInfo?: {
     name: string;
@@ -94,6 +129,11 @@ export interface ChannelMetadata {
   };
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum VerificationStatus {
   NOT_REQUIRED = "NOT_REQUIRED",
   PENDING = "PENDING",
@@ -102,6 +142,11 @@ export enum VerificationStatus {
   REJECTED = "REJECTED",
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface VerificationDocument {
   id: string;
   type: DocumentType;
@@ -111,6 +156,11 @@ export interface VerificationDocument {
   status: DocumentStatus;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum DocumentType {
   BUSINESS_REGISTRATION = "BUSINESS_REGISTRATION",
   BUSINESS_LICENSE = "BUSINESS_LICENSE",
@@ -119,6 +169,11 @@ export enum DocumentType {
   OTHER = "OTHER",
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum DocumentStatus {
   UPLOADED = "UPLOADED",
   VERIFIED = "VERIFIED",
@@ -148,6 +203,11 @@ const SenderNumberBusinessInfoSchema = z.object({
   contactEmail: z.email(),
 });
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export const ChannelCreateRequestSchema = z.object({
   name: z.string().check(z.minLength(1), z.maxLength(100)),
   type: z.nativeEnum(ChannelType),
@@ -157,12 +217,22 @@ export const ChannelCreateRequestSchema = z.object({
   kakaoInfo: z.optional(ChannelKakaoInfoSchema),
 });
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export const SenderNumberCreateRequestSchema = z.object({
   phoneNumber: z.string().check(z.regex(/^[0-9]{10,11}$/)),
   category: z.nativeEnum(SenderNumberCategory),
   businessInfo: z.optional(SenderNumberBusinessInfoSchema),
 });
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export const ChannelFiltersSchema = z.object({
   provider: z.optional(z.string()),
   type: z.optional(z.nativeEnum(ChannelType)),
@@ -171,6 +241,11 @@ export const ChannelFiltersSchema = z.object({
   createdBefore: z.optional(z.date()),
 });
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export const SenderNumberFiltersSchema = z.object({
   channelId: z.optional(z.string()),
   status: z.optional(z.nativeEnum(SenderNumberStatus)),
@@ -178,20 +253,65 @@ export const SenderNumberFiltersSchema = z.object({
   verified: z.optional(z.boolean()),
 });
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type ChannelCreateRequest = z.infer<typeof ChannelCreateRequestSchema>;
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type SenderNumberCreateRequest = z.infer<
   typeof SenderNumberCreateRequestSchema
 >;
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type ChannelFilters = z.infer<typeof ChannelFiltersSchema>;
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type SenderNumberFilters = z.infer<typeof SenderNumberFiltersSchema>;
 
 // Legacy alias exports kept stable while the schemas become the source of truth.
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type ChannelCreateRequestType = ChannelCreateRequest;
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type SenderNumberCreateRequestType = SenderNumberCreateRequest;
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type ChannelFiltersType = ChannelFilters;
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export type SenderNumberFiltersType = SenderNumberFilters;
 
 // Additional types for service compatibility
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface ChannelConfig {
   id: string;
   name: string;

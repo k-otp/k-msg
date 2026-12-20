@@ -12,6 +12,10 @@ Per-operation transport context passed to provider calls.
 Providers that use fetch should forward `signal` unchanged to the
 underlying request and prefer `fetch` over the runtime global when supplied.
 
+## Extended by
+
+- [`KMsgSendRequest`](/en/api/k-msg/src/interfaces/kmsgsendrequest/)
+
 ## Properties
 
 ### fetch?

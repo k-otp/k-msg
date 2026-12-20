@@ -44,6 +44,7 @@ export {
   type KMsgConfig,
   type KMsgDefaultsConfig,
   type KMsgRoutingConfig,
+  type KMsgSendRequest,
 } from "@k-msg/messaging";
 // Deprecated: field-crypto helpers moved to `k-msg/core`.
 export * from "./deprecated-crypto.js";

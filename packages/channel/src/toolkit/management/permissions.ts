@@ -5,6 +5,11 @@
 
 import { EventEmitter } from "../shared/event-emitter.js";
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface User {
   id: string;
   email: string;
@@ -15,6 +20,11 @@ export interface User {
   updatedAt: Date;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface Role {
   id: string;
   name: string;
@@ -25,6 +35,11 @@ export interface Role {
   updatedAt: Date;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface Permission {
   id: string;
   resource: ResourceType;
@@ -33,6 +48,11 @@ export interface Permission {
   conditions?: PermissionCondition[];
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum ResourceType {
   CHANNEL = "channel",
   SENDER_NUMBER = "senderNumber",
@@ -44,6 +64,11 @@ export enum ResourceType {
   ANALYTICS = "analytics",
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum ActionType {
   CREATE = "create",
   READ = "read",
@@ -56,6 +81,11 @@ export enum ActionType {
   MANAGE = "manage",
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export enum PermissionScope {
   GLOBAL = "global",
   ORGANIZATION = "organization",
@@ -75,6 +105,11 @@ export interface PermissionCondition {
   value: any;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface AccessContext {
   userId: string;
   organizationId?: string;
@@ -83,6 +118,11 @@ export interface AccessContext {
   metadata?: Record<string, any>;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface PermissionCheck {
   userId: string;
   resource: ResourceType;
@@ -91,6 +131,11 @@ export interface PermissionCheck {
   context?: AccessContext;
 }
 
+/**
+ * Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+ *
+ * @experimental
+ */
 export interface PermissionResult {
   granted: boolean;
   reason?: string;
@@ -98,6 +143,11 @@ export interface PermissionResult {
   deniedReasons: string[];
 }
 
+/**
+ * Checks role-based permissions on channel resources. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+ *
+ * @experimental
+ */
 export class PermissionManager extends EventEmitter {
   private users = new Map<string, User>();
   private roles = new Map<string, Role>();

@@ -5,7 +5,13 @@ prev: false
 title: "BusinessVerifier"
 ---
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:91](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L91)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L123)
+
+Scores business verification requests from local format checks; it calls no business registry or OCR service. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Extends
 
@@ -17,7 +23,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:91](ht
 
 > **new BusinessVerifier**(`options?`): `BusinessVerifier`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:107](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L107)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:139](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L139)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -39,9 +49,13 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:107](h
 
 > **addDocument**(`requestId`, `document`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:237](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L237)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:269](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L269)
 
 Update verification request with additional documents
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -64,6 +78,10 @@ Update verification request with additional documents
 > **addListener**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L16)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -89,9 +107,13 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:16](https://gi
 
 > **approveVerification**(`requestId`, `reviewerId`, `notes?`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:172](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L172)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:204](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L204)
 
 Manually approve verification
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -119,6 +141,10 @@ Manually approve verification
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:44](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L44)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -145,6 +171,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:44](https://gi
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:71](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L71)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Returns
 
 `string`[]
@@ -159,9 +189,13 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:71](https://gi
 
 > **getVerificationByChannelId**(`channelId`): [`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/) \| `null`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:160](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L160)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L192)
 
 Get verification request by channel ID
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -179,9 +213,13 @@ Get verification request by channel ID
 
 > **getVerificationRequest**(`requestId`): [`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/) \| `null`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:153](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L153)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:185](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L185)
 
 Get verification request by ID
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -199,9 +237,13 @@ Get verification request by ID
 
 > **getVerificationStats**(): `object`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:305](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L305)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:337](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L337)
 
 Get verification statistics
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Returns
 
@@ -231,6 +273,10 @@ Get verification statistics
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L67)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -251,9 +297,13 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:67](https://gi
 
 > **listVerificationRequests**(`filters?`): [`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)[]
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:272](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L272)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:304](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L304)
 
 List verification requests with filters
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -287,6 +337,10 @@ List verification requests with filters
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L20)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -312,6 +366,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:20](https://gi
 > **on**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:9](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L9)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -339,6 +397,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:9](https://git
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L35)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName
@@ -363,9 +425,13 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:35](https://gi
 
 > **rejectVerification**(`requestId`, `reviewerId`, `reason`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:203](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L203)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:235](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L235)
 
 Manually reject verification
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -393,6 +459,10 @@ Manually reject verification
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L57)
 
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
+
 #### Parameters
 
 ##### eventName?
@@ -414,6 +484,10 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:57](https://gi
 > **removeListener**(`eventName`, `listener`): `this`
 
 Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:31](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/shared/event-emitter.ts#L31)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 
@@ -439,9 +513,13 @@ Defined in: [packages/channel/src/toolkit/shared/event-emitter.ts:31](https://gi
 
 > **submitVerification**(`channelId`, `businessInfo`, `documents`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:116](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L116)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:148](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L148)
 
 Submit business verification request
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### Parameters
 

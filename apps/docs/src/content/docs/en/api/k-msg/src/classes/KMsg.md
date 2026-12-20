@@ -5,7 +5,7 @@ prev: false
 title: "KMsg"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:292](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L292)
+Defined in: [packages/messaging/src/k-msg.ts:337](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L337)
 
 High-level messaging facade for sending messages through configured providers.
 
@@ -83,7 +83,7 @@ await kmsg.send({
 
 > **new KMsg**(`config`): `KMsg`
 
-Defined in: [packages/messaging/src/k-msg.ts:320](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L320)
+Defined in: [packages/messaging/src/k-msg.ts:366](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L366)
 
 Creates a new KMsg instance with the specified configuration.
 
@@ -119,7 +119,7 @@ const kmsg = new KMsg({
 
 > **healthCheck**(): `Promise`\<\{ `healthy`: `boolean`; `issues`: `string`[]; `providers`: `Record`\<`string`, [`ProviderHealthStatus`](/en/api/core/src/interfaces/providerhealthstatus/)\>; \}\>
 
-Defined in: [packages/messaging/src/k-msg.ts:418](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L418)
+Defined in: [packages/messaging/src/k-msg.ts:468](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L468)
 
 Performs a health check on all configured providers.
 
@@ -152,7 +152,7 @@ if (!health.healthy) {
 
 > **send**(`input`, `request?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<[`SendResult`](/en/api/core/src/interfaces/sendresult/), [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/messaging/src/k-msg.ts:512](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L512)
+Defined in: [packages/messaging/src/k-msg.ts:568](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L568)
 
 Sends a single message and returns a Result.
 
@@ -172,12 +172,15 @@ The message to send. Can be a single `SendInput` or an array.
 
 ###### request?
 
-[`ProviderRequestContext`](/en/api/core/src/interfaces/providerrequestcontext/)
+[`KMsgSendRequest`](/en/api/k-msg/src/interfaces/kmsgsendrequest/)
 
-Transport options forwarded to the provider for this
-  call: a `signal` to cancel it and a `fetch` to make the request with.
-  A batch shares them. Providers that do not support one ignore it; see
-  `provider.transportCapabilities`.
+Options for this call: a `signal` to cancel it and a
+  `fetch` to make the request with, both forwarded to the provider, and a
+  `timeoutMs` that overrides `KMsgConfig.timeoutMs` (30 seconds by
+  default) for each provider call. A batch shares them. Providers that do
+  not support `signal` or `fetch` ignore it; see
+  `provider.transportCapabilities`. `KMsg` still stops waiting at the
+  timeout, or soon after `signal` aborts while a timeout is set.
 
 ##### Returns
 
@@ -218,19 +221,22 @@ const batchResult = await kmsg.send([
 console.log(`Total: ${batchResult.total}, Results: ${batchResult.results.length}`);
 ```
 
-Give up on the provider after five seconds:
+Give up on the provider after five seconds instead of the default 30:
 ```ts
 const result = await kmsg.send(
   { to: '01012345678', text: 'Hello!' },
-  { signal: AbortSignal.timeout(5000) },
+  { timeoutMs: 5000 },
 );
+if (result.isFailure && result.error.code === 'NETWORK_TIMEOUT') {
+  // The provider may still deliver it; check before sending again.
+}
 ```
 
 #### Call Signature
 
 > **send**(`input`, `request?`): `Promise`\<[`BatchSendResult`](/en/api/messaging/src/interfaces/batchsendresult/)\>
 
-Defined in: [packages/messaging/src/k-msg.ts:516](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L516)
+Defined in: [packages/messaging/src/k-msg.ts:572](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L572)
 
 Sends a single message and returns a Result.
 
@@ -250,12 +256,15 @@ The message to send. Can be a single `SendInput` or an array.
 
 ###### request?
 
-[`ProviderRequestContext`](/en/api/core/src/interfaces/providerrequestcontext/)
+[`KMsgSendRequest`](/en/api/k-msg/src/interfaces/kmsgsendrequest/)
 
-Transport options forwarded to the provider for this
-  call: a `signal` to cancel it and a `fetch` to make the request with.
-  A batch shares them. Providers that do not support one ignore it; see
-  `provider.transportCapabilities`.
+Options for this call: a `signal` to cancel it and a
+  `fetch` to make the request with, both forwarded to the provider, and a
+  `timeoutMs` that overrides `KMsgConfig.timeoutMs` (30 seconds by
+  default) for each provider call. A batch shares them. Providers that do
+  not support `signal` or `fetch` ignore it; see
+  `provider.transportCapabilities`. `KMsg` still stops waiting at the
+  timeout, or soon after `signal` aborts while a timeout is set.
 
 ##### Returns
 
@@ -296,12 +305,15 @@ const batchResult = await kmsg.send([
 console.log(`Total: ${batchResult.total}, Results: ${batchResult.results.length}`);
 ```
 
-Give up on the provider after five seconds:
+Give up on the provider after five seconds instead of the default 30:
 ```ts
 const result = await kmsg.send(
   { to: '01012345678', text: 'Hello!' },
-  { signal: AbortSignal.timeout(5000) },
+  { timeoutMs: 5000 },
 );
+if (result.isFailure && result.error.code === 'NETWORK_TIMEOUT') {
+  // The provider may still deliver it; check before sending again.
+}
 ```
 
 ***
@@ -310,7 +322,7 @@ const result = await kmsg.send(
 
 > **sendOrThrow**(`input`, `request?`): `Promise`\<[`SendResult`](/en/api/core/src/interfaces/sendresult/)\>
 
-Defined in: [packages/messaging/src/k-msg.ts:557](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L557)
+Defined in: [packages/messaging/src/k-msg.ts:614](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L614)
 
 Sends a single message and throws on failure.
 
@@ -329,9 +341,9 @@ The message to send (single message only, not an array)
 
 ##### request?
 
-[`ProviderRequestContext`](/en/api/core/src/interfaces/providerrequestcontext/)
+[`KMsgSendRequest`](/en/api/k-msg/src/interfaces/kmsgsendrequest/)
 
-Transport options forwarded to the provider, as for `send`
+`signal`, `fetch` and `timeoutMs` for this call, as for `send`
 
 #### Returns
 
@@ -363,7 +375,7 @@ try {
 
 > `static` **builder**(): [`KMsgBuilder`](/en/api/messaging/src/classes/kmsgbuilder/)
 
-Defined in: [packages/messaging/src/k-msg.ts:395](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L395)
+Defined in: [packages/messaging/src/k-msg.ts:445](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L445)
 
 Creates a new fluent builder for constructing KMsg instances.
 
@@ -392,7 +404,7 @@ const kmsg = KMsg.builder()
 
 > `static` **create**(`config`): `KMsg`
 
-Defined in: [packages/messaging/src/k-msg.ts:374](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L374)
+Defined in: [packages/messaging/src/k-msg.ts:424](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L424)
 
 Creates a KMsg instance with the specified configuration.
 

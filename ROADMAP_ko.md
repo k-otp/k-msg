@@ -25,6 +25,7 @@
 - [x] Bun / Node / Cloudflare 런타임 어댑터(`k-msg/adapters/*`)
 - [x] provider 온보딩 스펙 + `k-msg providers doctor`
 - [x] 멱등 발송: `idempotencyKey`, `KMsgConfig.idempotency`, `IdempotencyStore` 계약, `InMemoryIdempotencyStore`
+- [x] provider 호출 타임아웃: `KMsgConfig.timeoutMs`(기본 30초)와 호출별 `timeoutMs`
 
 ### 부분 구현 / 보강 필요
 
@@ -32,7 +33,7 @@
 - [ ] 동적 라우팅 정책(품질/비용/헬스 기반)
 - [ ] 공통 템플릿 라이프사이클(`draft/review/publish`) — 부분: `TemplateLifecycleService`가 생성/수정/삭제/목록/provider 검수 요청을 제공, draft/publish 상태는 없음
 - [ ] 운영 KPI/리포팅 시나리오 표준화 — 부분: `DeliveryTrackingAnalyticsService`가 tracking 레코드 기반 리포트 제공
-- [ ] 공유 idempotency 저장소(D1/SQL/KV)와 잡 큐 경로의 키 적용 — 부분: 메모리 저장소만, `KMsg.send` 경로만
+- [ ] 공유 idempotency 저장소(D1/SQL/KV)와 잡 큐 경로의 키 적용 — 부분: 프로세스 로컬 `InMemoryIdempotencyStore`만 제공(공유 저장소는 `IdempotencyStore` 계약을 구현), `KMsg.send` 경로만
 
 ### 미구현
 

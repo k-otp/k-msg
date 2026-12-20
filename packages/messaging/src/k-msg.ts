@@ -34,6 +34,11 @@ import {
   normalizeSendPhoneNumbers,
 } from "./phone-input.js";
 import { logFallbackFailure } from "./shared/log-fallback.js";
+import {
+  callProviderWithTimeout,
+  DEFAULT_SEND_TIMEOUT_MS,
+  resolveSendTimeoutMs,
+} from "./shared/send-timeout.js";
 import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "./sms-bytes.js";
 import type { BatchSendResult } from "./types/message.types.js";
 
@@ -207,9 +212,49 @@ export interface KMsgConfig {
    * the first send ended without proof that it was not sent. A key whose send
    * was refused (an invalid request, authentication, balance, template or
    * rate limit) is freed. Answers from the store fire no hooks: nothing is
-   * sent. Use a store shared by every instance that sends.
+   * sent. Use a store shared by every instance that sends:
+   * `InMemoryIdempotencyStore` is process-local and loses its keys on restart.
    */
   idempotency?: KMsgIdempotencyConfig;
+
+  /**
+   * How long, in milliseconds, each provider call may take before the send
+   * fails with `NETWORK_TIMEOUT`. Defaults to 30 000 (30 seconds); `0` or
+   * `Infinity` disables it. Override it per call with the `timeoutMs` of
+   * `send()`'s second argument.
+   *
+   * It applies to each provider call, so in a batch to each message, not to
+   * the whole batch; hooks and persistence are not counted. `KMsg` passes the
+   * provider a signal that aborts at the timeout (combined with the caller's
+   * `signal`), and stops waiting for a provider that ignores it. A timed-out
+   * request may still have reached the provider and be delivered, so with
+   * idempotency its key is held as an unknown outcome. The job queue
+   * processor calls providers directly and does not apply it.
+   *
+   * @default 30000
+   */
+  timeoutMs?: number;
+}
+
+/**
+ * Per-call options for `send()` and `sendOrThrow()`: the provider transport
+ * options (`signal`, `fetch`) plus a `timeoutMs` that `KMsg` applies itself.
+ * A batch shares them, and the timeout applies to each provider call in it.
+ */
+export interface KMsgSendRequest extends ProviderRequestContext {
+  /**
+   * Overrides `KMsgConfig.timeoutMs` for this call: how long, in
+   * milliseconds, each provider call may take before it fails with
+   * `NETWORK_TIMEOUT`. `0` or `Infinity` disables the timeout for this call.
+   * `KMsg` uses it and does not pass it to the provider.
+   */
+  timeoutMs?: number;
+}
+
+/** A call's provider context and timeout, resolved once per `send`. */
+interface ResolvedRequest {
+  context?: ProviderRequestContext;
+  timeoutMs?: number;
 }
 
 interface ResolvedInput {
@@ -301,6 +346,7 @@ export class KMsg {
     repo: MessageRepository;
   };
   private readonly idempotency?: ResolvedIdempotency;
+  private readonly timeoutMs?: number;
 
   /**
    * Creates a new KMsg instance with the specified configuration.
@@ -343,6 +389,10 @@ export class KMsg {
     this.rrIndexByKey = new Map();
     this.persistence = config.persistence;
     this.idempotency = resolveIdempotencyConfig(config.idempotency);
+    this.timeoutMs =
+      config.timeoutMs === undefined
+        ? DEFAULT_SEND_TIMEOUT_MS
+        : resolveSendTimeoutMs(config.timeoutMs, "KMsg `timeoutMs`");
   }
 
   /**
@@ -460,10 +510,13 @@ export class KMsg {
    * @param input - The message to send. Can be a single `SendInput` or an array.
    *   When `type` is omitted, the message is treated as SMS and may be upgraded
    *   to LMS based on content length and `defaults.sms.autoLmsBytes`.
-   * @param request - Transport options forwarded to the provider for this
-   *   call: a `signal` to cancel it and a `fetch` to make the request with.
-   *   A batch shares them. Providers that do not support one ignore it; see
-   *   `provider.transportCapabilities`.
+   * @param request - Options for this call: a `signal` to cancel it and a
+   *   `fetch` to make the request with, both forwarded to the provider, and a
+   *   `timeoutMs` that overrides `KMsgConfig.timeoutMs` (30 seconds by
+   *   default) for each provider call. A batch shares them. Providers that do
+   *   not support `signal` or `fetch` ignore it; see
+   *   `provider.transportCapabilities`. `KMsg` still stops waiting at the
+   *   timeout, or soon after `signal` aborts while a timeout is set.
    * @returns A promise resolving to:
    *   - For single input: `Result<SendResult, KMsgError>`
    *   - For array input: `BatchSendResult` with individual results
@@ -501,31 +554,35 @@ export class KMsg {
    * ```
    *
    * @example
-   * Give up on the provider after five seconds:
+   * Give up on the provider after five seconds instead of the default 30:
    * ```ts
    * const result = await kmsg.send(
    *   { to: '01012345678', text: 'Hello!' },
-   *   { signal: AbortSignal.timeout(5000) },
+   *   { timeoutMs: 5000 },
    * );
+   * if (result.isFailure && result.error.code === 'NETWORK_TIMEOUT') {
+   *   // The provider may still deliver it; check before sending again.
+   * }
    * ```
    */
   async send(
     input: SendInput,
-    request?: ProviderRequestContext,
+    request?: KMsgSendRequest,
   ): Promise<Result<SendResult, KMsgError>>;
   async send(
     input: SendInput[],
-    request?: ProviderRequestContext,
+    request?: KMsgSendRequest,
   ): Promise<BatchSendResult>;
   async send(
     input: SendInput | SendInput[],
-    request?: ProviderRequestContext,
+    request?: KMsgSendRequest,
   ): Promise<Result<SendResult, KMsgError> | BatchSendResult> {
+    const resolved = this.resolveRequest(request);
     if (Array.isArray(input)) {
-      return this.handleBatch(input, request);
+      return this.handleBatch(input, resolved);
     }
 
-    return this.sendSingle(input, request);
+    return this.sendSingle(input, resolved);
   }
 
   /**
@@ -537,7 +594,7 @@ export class KMsg {
    * checking `result.isSuccess`.
    *
    * @param input - The message to send (single message only, not an array)
-   * @param request - Transport options forwarded to the provider, as for `send`
+   * @param request - `signal`, `fetch` and `timeoutMs` for this call, as for `send`
    * @returns A promise resolving to `SendResult` on success
    * @throws KMsgError if the message fails to send
    *
@@ -556,18 +613,36 @@ export class KMsg {
    */
   async sendOrThrow(
     input: SendInput,
-    request?: ProviderRequestContext,
+    request?: KMsgSendRequest,
   ): Promise<SendResult> {
-    const result = await this.sendSingle(input, request);
+    const result = await this.sendSingle(input, this.resolveRequest(request));
     if (result.isFailure) {
       throw result.error;
     }
     return result.value;
   }
 
+  /**
+   * Splits a call's options into what the provider gets and the timeout
+   * `KMsg` applies. A request without `timeoutMs` is passed on as it is.
+   */
+  private resolveRequest(request?: KMsgSendRequest): ResolvedRequest {
+    if (!request || !("timeoutMs" in request)) {
+      return { context: request, timeoutMs: this.timeoutMs };
+    }
+    const { timeoutMs, ...context } = request;
+    return {
+      context,
+      timeoutMs:
+        timeoutMs === undefined
+          ? this.timeoutMs
+          : resolveSendTimeoutMs(timeoutMs, "send `timeoutMs`"),
+    };
+  }
+
   private async sendSingle(
     input: SendInput,
-    request?: ProviderRequestContext,
+    request: ResolvedRequest,
   ): Promise<Result<SendResult, KMsgError>> {
     const normalized = this.normalizeInput(input);
     return this.withIdempotency(normalized, async (context) => {
@@ -661,7 +736,7 @@ export class KMsg {
     provider: Provider,
     normalized: SendOptions & { messageId: string },
     context: HookContext,
-    request?: ProviderRequestContext,
+    request: ResolvedRequest,
   ): Promise<Result<SendResult, KMsgError>> {
     const messageId = normalized.messageId;
     const strategy = this.persistence?.strategy || "none";
@@ -719,12 +794,18 @@ export class KMsg {
         persistedRecordId = saveResult.value;
       }
 
-      // Without a request, call send with one argument as before: a mocked
-      // provider asserted with toHaveBeenCalledWith(options) would not match
-      // a trailing undefined.
-      const result = request
-        ? await provider.send(normalized, request)
-        : await provider.send(normalized);
+      // Without a context (no request and no timeout), call send with one
+      // argument as before: a mocked provider asserted with
+      // toHaveBeenCalledWith(options) would not match a trailing undefined.
+      const result = await callProviderWithTimeout(
+        (providerContext) =>
+          providerContext
+            ? provider.send(normalized, providerContext)
+            : provider.send(normalized),
+        request.context,
+        request.timeoutMs,
+        provider.id,
+      );
 
       if (result.isSuccess) {
         const value: SendResult = {
@@ -830,7 +911,7 @@ export class KMsg {
 
   private async handleBatch(
     inputs: SendInput[],
-    request?: ProviderRequestContext,
+    request: ResolvedRequest,
   ): Promise<BatchSendResult> {
     const resolved = this.resolveProviders(inputs);
     const groupedByProvider = this.groupInputsByProvider(resolved);
@@ -888,7 +969,7 @@ export class KMsg {
 
   private async sendResolved(
     item: ResolvedInput,
-    request?: ProviderRequestContext,
+    request: ResolvedRequest,
   ): Promise<{
     index: number;
     result: Result<SendResult, KMsgError>;
@@ -1703,6 +1784,18 @@ export class KMsgBuilder {
   }
 
   /**
+   * Sets how long each provider call may take, in milliseconds; see
+   * `KMsgConfig.timeoutMs`. `0` or `Infinity` disables the timeout.
+   *
+   * @param timeoutMs - Milliseconds per provider call (30 000 by default)
+   * @returns this builder for method chaining
+   */
+  withTimeout(timeoutMs: number): this {
+    this.config.timeoutMs = timeoutMs;
+    return this;
+  }
+
+  /**
    * Builds and returns a new KMsg instance with the configured settings.
    *
    * @returns A new KMsg instance
@@ -1723,6 +1816,7 @@ export class KMsgBuilder {
       hooks: this.config.hooks,
       persistence: this.config.persistence,
       idempotency: this.config.idempotency,
+      timeoutMs: this.config.timeoutMs,
     });
   }
 }

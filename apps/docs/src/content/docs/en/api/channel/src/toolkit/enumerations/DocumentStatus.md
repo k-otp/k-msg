@@ -5,7 +5,13 @@ prev: false
 title: "DocumentStatus"
 ---
 
-Defined in: [packages/channel/src/types/channel.types.ts:122](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L122)
+Defined in: [packages/channel/src/types/channel.types.ts:177](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L177)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Enumeration Members
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:122](https://github.com
 
 > **REJECTED**: `"REJECTED"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:125](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L125)
+Defined in: [packages/channel/src/types/channel.types.ts:180](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L180)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -21,7 +31,11 @@ Defined in: [packages/channel/src/types/channel.types.ts:125](https://github.com
 
 > **UPLOADED**: `"UPLOADED"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L123)
+Defined in: [packages/channel/src/types/channel.types.ts:178](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L178)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -29,4 +43,8 @@ Defined in: [packages/channel/src/types/channel.types.ts:123](https://github.com
 
 > **VERIFIED**: `"VERIFIED"`
 
-Defined in: [packages/channel/src/types/channel.types.ts:124](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L124)
+Defined in: [packages/channel/src/types/channel.types.ts:179](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/types/channel.types.ts#L179)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::

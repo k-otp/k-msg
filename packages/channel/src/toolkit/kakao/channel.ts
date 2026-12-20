@@ -5,6 +5,11 @@ import {
   ChannelType,
 } from "../../types/channel.types.js";
 
+/**
+ * Manages Kakao channel records. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
+ *
+ * @experimental
+ */
 export class KakaoChannelManager {
   private channels: Map<string, Channel> = new Map();
 
@@ -146,7 +151,8 @@ export class KakaoChannelManager {
     channel.status = ChannelStatus.SUSPENDED;
     channel.updatedAt = new Date();
 
-    // In a real implementation, persist to an audit log (do not console.log in library code).
+    // The reason is not recorded: this in-memory manager keeps no audit log.
+    // Record it in your own store if you need it.
     void reason;
   }
 

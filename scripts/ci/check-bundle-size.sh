@@ -18,7 +18,7 @@ declare -a CHECKS=(
   "packages/core/dist/index.mjs|50000|16000"
   "packages/template/dist/send/index.mjs|15000|5000"
   "packages/template/dist/lifecycle/index.mjs|15000|5500"
-  "packages/messaging/dist/index.mjs|30000|8000"
+  "packages/messaging/dist/index.mjs|30000|9000"
   "packages/messaging/dist/tracking/index.mjs|35000|9000"
   "packages/messaging/dist/sender/index.mjs|15000|5000"
   "packages/messaging/dist/queue/index.mjs|5000|2000"

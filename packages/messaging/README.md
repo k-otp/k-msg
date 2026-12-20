@@ -242,16 +242,26 @@ for (const result of batch.results) {
 
 ## Timeouts and Cancellation
 
-`send()` and `sendOrThrow()` take a second argument that is passed to the provider for that call: an `AbortSignal`, and optionally a `fetch` implementation. A batch shares them.
+Each provider call is limited to 30 seconds by default. Change it with `timeoutMs` in the config, or for one call in the second argument of `send()` and `sendOrThrow()`; `0` or `Infinity` turns it off.
 
 ```ts
+const kmsg = new KMsg({ providers: [provider], timeoutMs: 10_000 });
+
 const result = await kmsg.send(
   { to: "01012345678", text: "hello" },
-  { signal: AbortSignal.timeout(5_000) },
+  { timeoutMs: 5_000 }, // this call only
 );
+if (result.isFailure && result.error.code === "NETWORK_TIMEOUT") {
+  // The provider may still deliver it: check its status before resending.
+}
 ```
 
-Providers declare what they honor in `provider.transportCapabilities` (`abortSignal`, `injectableFetch`); one that does not support an option ignores it.
+The second argument also takes an `AbortSignal` and a `fetch` implementation, which are passed to the provider. `KMsg` gives the provider a signal that aborts when your signal aborts or the timeout passes. A timeout fails the send with `NETWORK_TIMEOUT` (`details.timeoutMs`), which is retryable; your own abort fails it with `REQUEST_ABORTED`. KMsg goes by which of the two fired. SOLAPI is the exception: once its SDK has sent the request, an abort or timeout is `REQUEST_ABORTED` with `details.requestSent: true`, because the SDK may still send the message.
+
+- The timeout applies to each provider call: in a batch, to each message, not to the whole batch. A batch shares the options. Hooks and persistence are not counted.
+- A timed-out request may still have reached the provider and be delivered. With [idempotency](#idempotent-sends), its key is held as an unknown outcome (with the default `onUnknownOutcome: "hold"`), so a retry with the same key is not sent again.
+- Providers declare what they honor in `provider.transportCapabilities` (`abortSignal`, `injectableFetch`). If a provider ignores the signal, `KMsg` stops waiting for it at the timeout (or when your signal aborts, while a timeout is set) and drops its later result. The request keeps running and may still deliver the message.
+- The job queue processor (`JobProcessor`) calls providers directly, so `KMsg`'s timeout does not apply to it. `BulkSender` sends through `KMsg` and gets it.
 
 ## Idempotent Sends
 
@@ -286,11 +296,17 @@ A second send with the same key within `ttlMs`:
 Without a store the key is ignored. Keys apply to `send()` and `send([...])`;
 the job queue processor sends without them.
 
-`InMemoryIdempotencyStore` serves one process. When several instances send,
-implement `IdempotencyStore` on shared storage: `claim` must be atomic (an
-insert that does nothing on conflict and replaces only an expired row, or a
-single-writer object such as a Durable Object), and records are plain JSON
-with epoch-millisecond times. A store that cannot claim fails the send with
+`InMemoryIdempotencyStore` is process-local: its keys are lost when the
+process restarts and are not shared with other processes or instances, so a
+retry that reaches another instance, or comes after a restart, is sent again.
+It suits tests and a single long-running process. When several instances send,
+or keys must survive a restart, implement `IdempotencyStore` on shared storage
+(no persistent store ships yet): `claim` must be atomic (an insert that does
+nothing on conflict and replaces only an expired row, or a single-writer object
+such as a Durable Object), and records are plain JSON with epoch-millisecond
+times. Check your store against the contract tests in
+[`idempotency-store-contract.ts`](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/test-utils/idempotency-store-contract.ts)
+(`describeIdempotencyStoreContract`). A store that cannot claim fails the send with
 `UNKNOWN_ERROR` (`details.reason: "IDEMPOTENCY_STORE_UNAVAILABLE"`) before
 anything is sent; a store that cannot settle is logged and the send result
 stands.
@@ -870,13 +886,11 @@ const tracking = new DeliveryTrackingService({
     // Re-send fallback SMS/LMS through the same KMsg pipeline. The poll's
     // signal lets close() cancel the send, and the timeout keeps a stalled
     // send from holding a poll.
-    sender: (input, { signal }) => {
-      const timeout = AbortSignal.timeout(10_000);
-      return kmsg.send(
+    sender: (input, { signal }) =>
+      kmsg.send(
         { ...input, from: "01000000000" },
-        { signal: signal ? AbortSignal.any([signal, timeout]) : timeout },
-      );
-    },
+        { signal, timeoutMs: 10_000 },
+      ),
   },
 });
 

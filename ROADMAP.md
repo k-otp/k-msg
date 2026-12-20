@@ -25,6 +25,7 @@
 - [x] Runtime adapters for Bun, Node, and Cloudflare (`k-msg/adapters/*`)
 - [x] Provider onboarding specs and `k-msg providers doctor`
 - [x] Idempotent sends: `idempotencyKey`, `KMsgConfig.idempotency`, the `IdempotencyStore` contract and `InMemoryIdempotencyStore`
+- [x] Provider-call timeouts: `KMsgConfig.timeoutMs` (30 seconds by default) and a per-call `timeoutMs`
 
 ### Partial / Needs Hardening
 
@@ -32,7 +33,7 @@
 - [ ] Dynamic routing policy (quality/cost/health-aware)
 - [ ] Common template lifecycle (`draft/review/publish`) — partial: `TemplateLifecycleService` covers create/update/delete/list and provider inspection; no draft/publish states
 - [ ] Operations KPI/reporting scenarios are standardized — partial: `DeliveryTrackingAnalyticsService` reports from tracking records
-- [ ] Shared idempotency stores (D1/SQL/KV) and keys on the job queue path — partial: in-memory store only; `KMsg.send` paths only
+- [ ] Shared idempotency stores (D1/SQL/KV) and keys on the job queue path — partial: only the process-local `InMemoryIdempotencyStore` ships (shared stores implement the `IdempotencyStore` contract); `KMsg.send` paths only
 
 ### Not Implemented Yet
 

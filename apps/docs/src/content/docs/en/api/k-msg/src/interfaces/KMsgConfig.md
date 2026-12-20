@@ -5,7 +5,7 @@ prev: false
 title: "KMsgConfig"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:166](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L166)
+Defined in: [packages/messaging/src/k-msg.ts:171](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L171)
 
 Configuration object for initializing a KMsg instance.
 
@@ -35,7 +35,7 @@ const config: KMsgConfig = {
 
 > `optional` **defaults?**: [`KMsgDefaultsConfig`](/en/api/k-msg/src/interfaces/kmsgdefaultsconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:181](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L181)
+Defined in: [packages/messaging/src/k-msg.ts:186](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L186)
 
 Optional defaults applied to outgoing messages.
 
@@ -45,7 +45,7 @@ Optional defaults applied to outgoing messages.
 
 > `optional` **hooks?**: [`KMsgHooks`](/en/api/messaging/src/interfaces/kmsghooks/)
 
-Defined in: [packages/messaging/src/k-msg.ts:187](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L187)
+Defined in: [packages/messaging/src/k-msg.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L192)
 
 Optional lifecycle hooks for send operations.
 Hooks are called at various stages: before send, on success, on error, and on completion.
@@ -56,7 +56,7 @@ Hooks are called at various stages: before send, on success, on error, and on co
 
 > `optional` **idempotency?**: [`KMsgIdempotencyConfig`](/en/api/messaging/src/interfaces/kmsgidempotencyconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:212](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L212)
+Defined in: [packages/messaging/src/k-msg.ts:218](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L218)
 
 Makes sends with an `idempotencyKey` idempotent. A second send with the
 same key within `ttlMs` (24 hours by default) returns the first send's
@@ -66,7 +66,8 @@ request differs, or, with `onUnknownOutcome: "hold"` (the default), after
 the first send ended without proof that it was not sent. A key whose send
 was refused (an invalid request, authentication, balance, template or
 rate limit) is freed. Answers from the store fire no hooks: nothing is
-sent. Use a store shared by every instance that sends.
+sent. Use a store shared by every instance that sends:
+`InMemoryIdempotencyStore` is process-local and loses its keys on restart.
 
 ***
 
@@ -74,7 +75,7 @@ sent. Use a store shared by every instance that sends.
 
 > `optional` **persistence?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:196](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L196)
+Defined in: [packages/messaging/src/k-msg.ts:201](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L201)
 
 Optional persistence configuration for message storage.
 - `none`: No persistence (default)
@@ -96,7 +97,7 @@ Optional persistence configuration for message storage.
 
 > **providers**: [`Provider`](/en/api/core/src/interfaces/provider/)[]
 
-Defined in: [packages/messaging/src/k-msg.ts:171](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L171)
+Defined in: [packages/messaging/src/k-msg.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L176)
 
 Array of provider instances to use for sending messages.
 At least one provider is required.
@@ -107,6 +108,33 @@ At least one provider is required.
 
 > `optional` **routing?**: [`KMsgRoutingConfig`](/en/api/k-msg/src/interfaces/kmsgroutingconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L176)
+Defined in: [packages/messaging/src/k-msg.ts:181](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L181)
 
 Optional routing configuration for provider selection.
+
+***
+
+### timeoutMs?
+
+> `optional` **timeoutMs?**: `number`
+
+Defined in: [packages/messaging/src/k-msg.ts:236](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L236)
+
+How long, in milliseconds, each provider call may take before the send
+fails with `NETWORK_TIMEOUT`. Defaults to 30 000 (30 seconds); `0` or
+`Infinity` disables it. Override it per call with the `timeoutMs` of
+`send()`'s second argument.
+
+It applies to each provider call, so in a batch to each message, not to
+the whole batch; hooks and persistence are not counted. `KMsg` passes the
+provider a signal that aborts at the timeout (combined with the caller's
+`signal`), and stops waiting for a provider that ignores it. A timed-out
+request may still have reached the provider and be delivered, so with
+idempotency its key is held as an unknown outcome. The job queue
+processor calls providers directly and does not apply it.
+
+#### Default
+
+```ts
+30000
+```

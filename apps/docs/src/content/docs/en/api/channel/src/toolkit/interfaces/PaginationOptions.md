@@ -5,7 +5,13 @@ prev: false
 title: "PaginationOptions"
 ---
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L19)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:24](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L24)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Properties
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:19](https://github.
 
 > **limit**: `number`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L21)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L26)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -21,7 +31,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:21](https://github.
 
 > **page**: `number`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L20)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L25)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -29,7 +43,11 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:20](https://github.
 
 > `optional` **sortBy?**: `string`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L22)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:27](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L27)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -37,4 +55,8 @@ Defined in: [packages/channel/src/toolkit/management/crud.ts:22](https://github.
 
 > `optional` **sortOrder?**: `"asc"` \| `"desc"`
 
-Defined in: [packages/channel/src/toolkit/management/crud.ts:23](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L23)
+Defined in: [packages/channel/src/toolkit/management/crud.ts:28](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/management/crud.ts#L28)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::

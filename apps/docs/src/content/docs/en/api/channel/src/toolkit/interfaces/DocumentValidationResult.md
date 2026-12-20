@@ -5,7 +5,13 @@ prev: false
 title: "DocumentValidationResult"
 ---
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:66](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L66)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:86](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L86)
+
+Part of the experimental `@k-msg/channel/toolkit` reference implementation.
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ## Properties
 
@@ -13,7 +19,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:66](ht
 
 > **confidence**: `number`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:68](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L68)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:88](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L88)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -21,7 +31,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:68](ht
 
 > `optional` **extractedData?**: `Record`\<`string`, `any`\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:69](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L69)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:89](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L89)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 ***
 
@@ -29,7 +43,11 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:69](ht
 
 > **issues**: `object`[]
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:70](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L70)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:90](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L90)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
 
 #### message
 
@@ -49,4 +67,8 @@ Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:70](ht
 
 > **isValid**: `boolean`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L67)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:87](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L87)
+
+:::caution[Experimental]
+This API should not be used in production and may be trimmed from a public release.
+:::
