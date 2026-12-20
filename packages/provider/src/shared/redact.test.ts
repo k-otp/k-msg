@@ -3,9 +3,9 @@ import {
   PROVIDER_TEXT_MAX_LENGTH,
   REDACTED,
   redactPhoneNumbers,
-  redactProviderData,
   sanitizeProviderText,
 } from "./redact.js";
+import { redactProviderData } from "./redact-data.js";
 
 const PHONE_NUMBER_FORMATS = [
   "01012345678",
@@ -104,12 +104,11 @@ describe("redactProviderData", () => {
     });
   });
 
-  test("stops at cycles", () => {
+  test("stops at deep nesting and cycles", () => {
     const input: Record<string, unknown> = { to: "01012345678" };
     input.self = input;
-    expect(redactProviderData(input)).toEqual({
-      to: REDACTED,
-      self: "[omitted]",
-    });
+    const serialized = JSON.stringify(redactProviderData(input));
+    expect(serialized).toContain('"[omitted]"');
+    expect(serialized).not.toContain("5678");
   });
 });

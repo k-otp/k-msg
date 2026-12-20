@@ -9,10 +9,10 @@ import {
   ServerError,
 } from "solapi";
 import {
-  redactProviderData,
   sanitizeProviderMessage,
   sanitizeProviderText,
 } from "../shared/redact.js";
+import { redactProviderData } from "../shared/redact-data.js";
 import { isObjectRecord } from "../shared/type-guards.js";
 
 // SOLAPI's error text and its lists of failed messages echo the numbers a send

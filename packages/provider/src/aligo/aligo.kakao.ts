@@ -8,7 +8,7 @@ import {
   ok,
   type Result,
 } from "@k-msg/core";
-import { redactProviderData } from "../shared/redact.js";
+import { redactProviderData } from "../shared/redact-data.js";
 import { isObjectRecord } from "../shared/type-guards.js";
 import { mapAligoKakaoError } from "./aligo.error.js";
 import { ensureAligoKakaoOk, requestAligo } from "./aligo.http.js";

@@ -10,7 +10,8 @@ import {
   fetchWithProviderContext,
   toProviderTransportError,
 } from "../shared/provider-transport.js";
-import { redactProviderData, sanitizeProviderText } from "../shared/redact.js";
+import { sanitizeProviderText } from "../shared/redact.js";
+import { redactProviderData } from "../shared/redact-data.js";
 import { isObjectRecord } from "../shared/type-guards.js";
 import { normalizeAligoCode } from "./aligo.shared.helpers.js";
 
