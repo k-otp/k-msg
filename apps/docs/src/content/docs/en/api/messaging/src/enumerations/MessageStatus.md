@@ -5,7 +5,7 @@ prev: false
 title: "MessageStatus"
 ---
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:32](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L32)
+Defined in: [packages/messaging/src/types/message.runtime.ts:33](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L33)
 
 ## Enumeration Members
 
@@ -13,7 +13,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:32](https://github.
 
 > **CANCELLED**: `"CANCELLED"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:39](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L39)
+Defined in: [packages/messaging/src/types/message.runtime.ts:40](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L40)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:39](https://github.
 
 > **CLICKED**: `"CLICKED"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:38](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L38)
+Defined in: [packages/messaging/src/types/message.runtime.ts:39](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L39)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:38](https://github.
 
 > **DELIVERED**: `"DELIVERED"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:36](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L36)
+Defined in: [packages/messaging/src/types/message.runtime.ts:37](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L37)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:36](https://github.
 
 > **FAILED**: `"FAILED"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:37](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L37)
+Defined in: [packages/messaging/src/types/message.runtime.ts:38](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L38)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:37](https://github.
 
 > **QUEUED**: `"QUEUED"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:33](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L33)
+Defined in: [packages/messaging/src/types/message.runtime.ts:34](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L34)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:33](https://github.
 
 > **SENDING**: `"SENDING"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:34](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L34)
+Defined in: [packages/messaging/src/types/message.runtime.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L35)
 
 ***
 
@@ -61,4 +61,4 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:34](https://github.
 
 > **SENT**: `"SENT"`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L35)
+Defined in: [packages/messaging/src/types/message.runtime.ts:36](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L36)

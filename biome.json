@@ -28,5 +28,20 @@
       "!.sampo/changesets",
       "!docs/architecture/typescript-graph.md"
     ]
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/*/src/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useImportExtensions": {
+              "level": "error",
+              "options": { "forceJsExtensions": true }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

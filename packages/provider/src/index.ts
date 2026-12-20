@@ -13,8 +13,8 @@ export {
   createAligoProvider,
   createDefaultAligoProvider,
   initializeAligo,
-} from "./aligo/provider";
-export type { AligoConfig } from "./aligo/types/aligo";
+} from "./aligo/provider.js";
+export type { AligoConfig } from "./aligo/types/aligo.js";
 export {
   type ProviderConfigFieldMap,
   type ProviderConfigFieldSpec,
@@ -22,30 +22,30 @@ export {
   type ProviderTypeWithConfig,
   providerConfigFieldSpecs,
   providerConfigKeyAlternatives,
-} from "./config-fields";
-export { getIWINVSendErrorReason } from "./iwinv/iwinv.send-error";
+} from "./config-fields.js";
+export { getIWINVSendErrorReason } from "./iwinv/iwinv.send-error.js";
 export {
   createDefaultIWINVProvider,
   createIWINVProvider,
   IWINVProvider,
   IWINVProviderFactory,
   initializeIWINV,
-} from "./iwinv/provider";
+} from "./iwinv/provider.js";
 export {
   IWINV_SEND_ERROR_REASONS,
   type IWINVConfig,
   type IWINVSendErrorReason,
-} from "./iwinv/types/iwinv";
+} from "./iwinv/types/iwinv.js";
 export {
   getProviderOnboardingSpec,
   listProviderOnboardingSpecs,
   providerOnboardingSpecs,
-} from "./onboarding/specs";
+} from "./onboarding/specs.js";
 export {
   type ProviderCliMetadata,
   providerCliMetadata,
-} from "./provider-cli-metadata";
+} from "./provider-cli-metadata.js";
 export {
   MockProvider,
   type MockProviderOptions,
-} from "./providers/mock/mock.provider";
+} from "./providers/mock/mock.provider.js";

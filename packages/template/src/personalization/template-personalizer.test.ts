@@ -3,7 +3,7 @@ import {
   defaultTemplatePersonalizer,
   TemplatePersonalizer,
   TemplateVariableUtils,
-} from "../index";
+} from "../index.js";
 
 describe("TemplatePersonalizer", () => {
   test("replaces simple variables", () => {

@@ -4,7 +4,7 @@ import {
   type ProviderFetch,
   type SendOptions,
 } from "@k-msg/core";
-import { AligoProvider } from "./provider";
+import { AligoProvider } from "./provider.js";
 
 type RecordedCall = { url: string; body: Record<string, string> };
 

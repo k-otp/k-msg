@@ -1,10 +1,10 @@
-import { FieldCryptoError } from "./errors";
+import { FieldCryptoError } from "./errors.js";
 import type {
   FieldCryptoConfig,
   FieldCryptoFailMode,
   FieldCryptoOpenFallback,
   FieldMode,
-} from "./types";
+} from "./types.js";
 
 export interface FieldCryptoPolicyValidationIssue {
   message: string;

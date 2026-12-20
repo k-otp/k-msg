@@ -10,4 +10,4 @@ export type {
   TemplateProvider,
   TemplateUpdateInput,
 } from "@k-msg/core";
-export { TemplateLifecycleService } from "../runtime/template-lifecycle.service";
+export { TemplateLifecycleService } from "../runtime/template-lifecycle.service.js";

@@ -5,12 +5,12 @@ import {
   type RcsTemplateSendOptions,
   type SendOptions,
 } from "@k-msg/core";
-import { iwinvOnboardingSpec } from "../onboarding/iwinv";
-import { resolveIwinvMessageTypes } from "./iwinv.capabilities";
-import { mapIwinvRcsHistoryStatus } from "./iwinv.rcs";
-import { getIWINVSendErrorReason } from "./iwinv.send-error";
-import { IWINVSendProvider } from "./provider.send";
-import type { IWINVConfig } from "./types/iwinv";
+import { iwinvOnboardingSpec } from "../onboarding/iwinv.js";
+import { resolveIwinvMessageTypes } from "./iwinv.capabilities.js";
+import { mapIwinvRcsHistoryStatus } from "./iwinv.rcs.js";
+import { getIWINVSendErrorReason } from "./iwinv.send-error.js";
+import { IWINVSendProvider } from "./provider.send.js";
+import type { IWINVConfig } from "./types/iwinv.js";
 
 const RCS_KEY = "rcs-api-key";
 const SEND_URL = "https://rcs.bizservice.iwinv.kr/api/v1/send/";

@@ -4,8 +4,8 @@ import type {
   DeliveryTrackingListOptions,
   DeliveryTrackingRecordFilter,
   DeliveryTrackingStore,
-} from "../store.interface";
-import { isTerminalDeliveryStatus, type TrackingRecord } from "../types";
+} from "../store.interface.js";
+import { isTerminalDeliveryStatus, type TrackingRecord } from "../types.js";
 
 function cloneRecord(record: TrackingRecord): TrackingRecord {
   return {

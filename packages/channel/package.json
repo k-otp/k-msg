@@ -9,14 +9,24 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./toolkit": {
-      "types": "./dist/toolkit/index.d.ts",
-      "import": "./dist/toolkit/index.mjs",
-      "require": "./dist/toolkit/index.cjs"
+      "import": {
+        "types": "./dist/toolkit/index.d.ts",
+        "default": "./dist/toolkit/index.mjs"
+      },
+      "require": {
+        "types": "./dist/toolkit/index.d.cts",
+        "default": "./dist/toolkit/index.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -26,7 +36,7 @@
     "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
     "build:esm": "bun build ./src/index.ts ./src/toolkit/index.ts --outdir ./dist --format esm --minify --sourcemap --entry-naming '[dir]/[name].mjs' --external 'bun:test'",
     "build:cjs": "bun build ./src/index.ts ./src/toolkit/index.ts --outdir ./dist --format cjs --minify --sourcemap --entry-naming '[dir]/[name].cjs' --external 'bun:test'",
-    "build:types": "tsc",
+    "build:types": "tsc && bun ../../scripts/toolchain/emit-cjs-declarations.ts dist",
     "dev": "tsc --watch",
     "test": "bun test",
     "test:unit": "bun test",
@@ -55,6 +65,7 @@
     "dist/**/*.cjs",
     "dist/**/*.mjs",
     "dist/**/*.d.ts",
+    "dist/**/*.d.cts",
     "README.md"
   ],
   "repository": {

@@ -6,12 +6,12 @@ import {
   revealDelivery,
   revealEndpoint,
   validateWebhookFieldCryptoOptions,
-} from "../crypto/field-crypto";
+} from "../crypto/field-crypto.js";
 import type {
   WebhookDelivery,
   WebhookEndpoint,
   WebhookEventType,
-} from "../types/webhook.types";
+} from "../types/webhook.types.js";
 
 export interface WebhookRegistryCryptoOptions {
   tenantId?: string;

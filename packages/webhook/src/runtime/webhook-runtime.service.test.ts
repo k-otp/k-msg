@@ -6,18 +6,18 @@ import {
   setSystemTime,
   test,
 } from "bun:test";
-import type { HttpClient } from "../services/webhook.dispatcher";
+import type { HttpClient } from "../services/webhook.dispatcher.js";
 import {
   type WebhookConfig,
   type WebhookEvent,
   WebhookEventType,
-} from "../types/webhook.types";
+} from "../types/webhook.types.js";
 import {
   WebhookEndpointConflictError,
   WebhookHostNotAllowedError,
-} from "./errors";
-import { createInMemoryWebhookPersistence } from "./persistence";
-import { WebhookRuntimeService } from "./webhook-runtime.service";
+} from "./errors.js";
+import { createInMemoryWebhookPersistence } from "./persistence.js";
+import { WebhookRuntimeService } from "./webhook-runtime.service.js";
 
 class RecordingHttpClient implements HttpClient {
   readonly calls: Array<{ url: string; options: RequestInit }> = [];

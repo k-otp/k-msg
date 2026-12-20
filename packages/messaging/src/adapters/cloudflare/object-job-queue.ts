@@ -3,7 +3,7 @@ import {
   releaseExpiredLease,
   resolveCleanupOptions,
   resolveLeaseMs,
-} from "../../queue/job-lease";
+} from "../../queue/job-lease.js";
 import type {
   Job,
   JobDequeueOptions,
@@ -12,18 +12,18 @@ import type {
   JobQueueCleanupOptions,
   JobRetryDirective,
   JobSettleOptions,
-} from "../../queue/job-queue.interface";
+} from "../../queue/job-queue.interface.js";
 import {
   JobCheckpointLostError,
   JobStatus,
-} from "../../queue/job-queue.interface";
-import { logFallbackFailure } from "../../shared/log-fallback";
+} from "../../queue/job-queue.interface.js";
+import { logFallbackFailure } from "../../shared/log-fallback.js";
 import {
   type CloudflareObjectStorage,
   readObjectEntries,
-} from "./object-storage";
+} from "./object-storage.js";
 
-export { JOB_LEASE_EXPIRED } from "../../queue/job-queue.interface";
+export { JOB_LEASE_EXPIRED } from "../../queue/job-queue.interface.js";
 
 /** A job in a KV, R2 or Durable Object queue. */
 export interface CloudflareObjectJob<T> extends Job<T> {

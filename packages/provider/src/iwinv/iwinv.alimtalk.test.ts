@@ -4,7 +4,7 @@ import {
   type ProviderFetch,
   type SendOptions,
 } from "@k-msg/core";
-import { IWINVProvider } from "./provider";
+import { IWINVProvider } from "./provider.js";
 
 type RecordedCall = { url: string; body: Record<string, unknown> };
 

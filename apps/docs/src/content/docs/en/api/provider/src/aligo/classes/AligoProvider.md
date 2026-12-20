@@ -5,7 +5,7 @@ prev: false
 title: "AligoProvider"
 ---
 
-Defined in: [packages/provider/src/aligo/provider.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L22)
+Defined in: [packages/provider/src/aligo/provider.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L25)
 
 Aligo Provider package entrypoint
 
@@ -163,7 +163,7 @@ Add a Kakao channel after authentication.
 
 > **createTemplate**(`input`, `ctx?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<[`Template`](/en/api/core/src/interfaces/template/), [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/provider/src/aligo/provider.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L26)
+Defined in: [packages/provider/src/aligo/provider.ts:29](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L29)
 
 Create a new template.
 
@@ -191,7 +191,7 @@ Create a new template.
 
 > **deleteTemplate**(`code`, `ctx?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<`void`, [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/provider/src/aligo/provider.ts:48](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L48)
+Defined in: [packages/provider/src/aligo/provider.ts:51](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L51)
 
 Delete a template by code.
 
@@ -238,7 +238,7 @@ Used by tooling to guide provider configuration.
 
 > **getTemplate**(`code`, `ctx?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<[`Template`](/en/api/core/src/interfaces/template/), [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/provider/src/aligo/provider.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L57)
+Defined in: [packages/provider/src/aligo/provider.ts:60](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L60)
 
 Get a template by code.
 
@@ -333,7 +333,7 @@ List registered Kakao channels.
 
 > **listTemplates**(`params?`, `ctx?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<[`Template`](/en/api/core/src/interfaces/template/)[], [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/provider/src/aligo/provider.ts:64](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L64)
+Defined in: [packages/provider/src/aligo/provider.ts:67](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L67)
 
 List templates with optional filtering and pagination.
 
@@ -401,7 +401,7 @@ Request authentication SMS for channel registration.
 
 > **requestTemplateInspection**(`code`, `ctx?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<`void`, [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/provider/src/aligo/provider.ts:71](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L71)
+Defined in: [packages/provider/src/aligo/provider.ts:74](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L74)
 
 Request inspection for a template (submits for approval review).
 
@@ -459,7 +459,7 @@ Result with SendResult on success, KMsgError on failure.
 
 > **updateTemplate**(`code`, `patch`, `ctx?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<[`Template`](/en/api/core/src/interfaces/template/), [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/provider/src/aligo/provider.ts:33](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L33)
+Defined in: [packages/provider/src/aligo/provider.ts:36](https://github.com/k-otp/k-msg/blob/main/packages/provider/src/aligo/provider.ts#L36)
 
 Update an existing template by code.
 

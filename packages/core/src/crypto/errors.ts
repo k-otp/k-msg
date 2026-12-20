@@ -1,5 +1,5 @@
-import { KMsgError, KMsgErrorCode, type KMsgErrorMetadata } from "../errors";
-import type { FieldCryptoFailMode, FieldCryptoOpenFallback } from "./types";
+import { KMsgError, KMsgErrorCode, type KMsgErrorMetadata } from "../errors.js";
+import type { FieldCryptoFailMode, FieldCryptoOpenFallback } from "./types.js";
 
 export type FieldCryptoErrorKind =
   | "config"

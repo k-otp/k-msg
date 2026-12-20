@@ -7,7 +7,7 @@ title: "createRollingKeyResolver"
 
 > **createRollingKeyResolver**(`baseResolver`, `policy`): [`KeyResolver`](/en/api/core/src/interfaces/keyresolver/)
 
-Defined in: [packages/core/src/crypto/key-resolver.ts:133](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L133)
+Defined in: [packages/core/src/crypto/key-resolver.ts:137](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L137)
 
 ## Parameters
 

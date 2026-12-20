@@ -21,17 +21,17 @@ import type {
   KMsgHookErrorContext,
   KMsgHooks,
   KMsgObserverHook,
-} from "./hooks";
+} from "./hooks.js";
 import {
   beginIdempotentSend,
   type ResolvedIdempotency,
   readIdempotencyKey,
   resolveIdempotencyConfig,
-} from "./idempotency/guard";
-import type { KMsgIdempotencyConfig } from "./idempotency/types";
-import { logFallbackFailure } from "./shared/log-fallback";
-import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "./sms-bytes";
-import type { BatchSendResult } from "./types/message.types";
+} from "./idempotency/guard.js";
+import type { KMsgIdempotencyConfig } from "./idempotency/types.js";
+import { logFallbackFailure } from "./shared/log-fallback.js";
+import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "./sms-bytes.js";
+import type { BatchSendResult } from "./types/message.types.js";
 
 function interpolateTemplate(
   text: string,

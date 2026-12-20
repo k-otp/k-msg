@@ -2,8 +2,8 @@
  * Bulk operation handler with error recovery
  */
 
-import { KMsgError, KMsgErrorCode } from "../errors";
-import { RetryHandler, type RetryOptions } from "./retry-handler";
+import { KMsgError, KMsgErrorCode } from "../errors.js";
+import { RetryHandler, type RetryOptions } from "./retry-handler.js";
 
 export interface BulkOperationOptions {
   concurrency: number;

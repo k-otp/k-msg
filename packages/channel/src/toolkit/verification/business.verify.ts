@@ -9,8 +9,8 @@ import {
   DocumentType,
   type VerificationDocument,
   VerificationStatus,
-} from "../../types/channel.types";
-import { EventEmitter } from "../shared/event-emitter";
+} from "../../types/channel.types.js";
+import { EventEmitter } from "../shared/event-emitter.js";
 
 export interface BusinessInfo {
   businessName: string;

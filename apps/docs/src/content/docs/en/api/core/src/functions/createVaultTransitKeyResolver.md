@@ -7,7 +7,7 @@ title: "createVaultTransitKeyResolver"
 
 > **createVaultTransitKeyResolver**(`options`): [`KeyResolver`](/en/api/core/src/interfaces/keyresolver/)
 
-Defined in: [packages/core/src/crypto/key-adapters/vault-transit.ts:27](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/vault-transit.ts#L27)
+Defined in: [packages/core/src/crypto/key-adapters/vault-transit.ts:31](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/vault-transit.ts#L31)
 
 ## Parameters
 

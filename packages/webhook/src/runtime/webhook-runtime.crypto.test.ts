@@ -3,17 +3,17 @@ import {
   createAesGcmFieldCryptoProvider,
   type FieldCryptoConfig,
 } from "@k-msg/core";
-import { verifyWebhookRequest } from "../security/verify-webhook-request";
-import type { HttpClient } from "../services/webhook.dispatcher";
+import { verifyWebhookRequest } from "../security/verify-webhook-request.js";
+import type { HttpClient } from "../services/webhook.dispatcher.js";
 import {
   type WebhookConfig,
   type WebhookDelivery,
   type WebhookEndpoint,
   type WebhookEvent,
   WebhookEventType,
-} from "../types/webhook.types";
-import type { WebhookDeliveryStore, WebhookEndpointStore } from "./types";
-import { WebhookRuntimeService } from "./webhook-runtime.service";
+} from "../types/webhook.types.js";
+import type { WebhookDeliveryStore, WebhookEndpointStore } from "./types.js";
+import { WebhookRuntimeService } from "./webhook-runtime.service.js";
 
 class RecordingHttpClient implements HttpClient {
   readonly calls: RequestInit[] = [];

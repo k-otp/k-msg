@@ -4,11 +4,11 @@ import {
   normalizeTrackingFilterWithHashes,
   restoreTrackingCryptoOnRead,
   type TrackingCryptoMode,
-} from "../../delivery-tracking/field-crypto";
+} from "../../delivery-tracking/field-crypto.js";
 import {
   resolveRetentionDays,
   toRetentionBucketYm,
-} from "../../delivery-tracking/retention";
+} from "../../delivery-tracking/retention.js";
 import type {
   DeliveryTrackingCountByField,
   DeliveryTrackingCountByRow,
@@ -17,15 +17,15 @@ import type {
   DeliveryTrackingRecordFilter,
   DeliveryTrackingRetentionConfig,
   DeliveryTrackingStore,
-} from "../../delivery-tracking/store.interface";
+} from "../../delivery-tracking/store.interface.js";
 import {
   isTerminalDeliveryStatus,
   type TrackingRecord,
-} from "../../delivery-tracking/types";
+} from "../../delivery-tracking/types.js";
 import {
   type CloudflareObjectStorage,
   readObjectEntries,
-} from "./object-storage";
+} from "./object-storage.js";
 
 interface StoredTrackingRecord {
   messageId: string;

@@ -1,6 +1,6 @@
-import { TemplateValidator } from "../parser/validator";
-import { VariableParser } from "../parser/variable.parser";
-import type { AlimTalkTemplate } from "../types/template.types";
+import { TemplateValidator } from "../parser/validator.js";
+import { VariableParser } from "../parser/variable.parser.js";
+import type { AlimTalkTemplate } from "../types/template.types.js";
 
 export class InMemoryTemplateStore {
   private templates: Map<string, AlimTalkTemplate> = new Map();

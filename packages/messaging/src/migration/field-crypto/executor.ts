@@ -1,21 +1,21 @@
 import {
   type DeliveryTrackingSchemaSpec,
   getDeliveryTrackingSchemaSpec,
-} from "../../adapters/cloudflare/delivery-tracking-schema";
+} from "../../adapters/cloudflare/delivery-tracking-schema.js";
 import type {
   CloudflareSqlClient,
   SqlDialect,
-} from "../../adapters/cloudflare/sql-client";
+} from "../../adapters/cloudflare/sql-client.js";
 import {
   jsonParameterSql,
   readJsonObjectColumn,
   toJsonText,
-} from "../../adapters/cloudflare/sql-json";
+} from "../../adapters/cloudflare/sql-json.js";
 import {
   applyTrackingCryptoOnWrite,
   type TrackingCryptoWriteInput,
-} from "../../delivery-tracking/field-crypto";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
+} from "../../delivery-tracking/field-crypto.js";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
 import {
   ensureFieldCryptoMigrationStateTables,
   getFieldCryptoMigrationRun,
@@ -23,7 +23,7 @@ import {
   listFailedFieldCryptoMigrationChunks,
   upsertFieldCryptoMigrationChunk,
   upsertFieldCryptoMigrationRun,
-} from "./state";
+} from "./state.js";
 import type {
   FieldCryptoMigrationApplyInput,
   FieldCryptoMigrationApplyResult,
@@ -32,7 +32,7 @@ import type {
   FieldCryptoMigrationRunRecord,
   FieldCryptoMigrationStateTables,
   FieldCryptoMigrationStatus,
-} from "./types";
+} from "./types.js";
 
 interface MigrationCursor {
   requestedAt?: number;

@@ -10,21 +10,21 @@ import {
   JobProcessor,
   MessageJobProcessor,
   MessageRetryHandler,
-} from "./adapters/node/index";
-import type { KMsg } from "./k-msg";
+} from "./adapters/node/index.js";
+import type { KMsg } from "./k-msg.js";
 import {
   type Job,
   type JobQueue,
   type JobRetryDirective,
   JobStatus,
-} from "./queue/job-queue.interface";
-import { BulkMessageSender } from "./sender/index";
+} from "./queue/job-queue.interface.js";
+import { BulkMessageSender } from "./sender/index.js";
 import {
   type DeliveryReport,
   MessageEventType,
   type MessageRequest,
   MessageStatus,
-} from "./types/message.types";
+} from "./types/message.types.js";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

@@ -5,7 +5,7 @@ prev: false
 title: "VerifyWebhookRequestOptions"
 ---
 
-Defined in: [packages/webhook/src/security/verify-webhook-request.ts:29](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/security/verify-webhook-request.ts#L29)
+Defined in: [packages/webhook/src/security/verify-webhook-request.ts:32](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/security/verify-webhook-request.ts#L32)
 
 Options for [verifyWebhookRequest](/en/api/webhook/src/functions/verifywebhookrequest/). `algorithm`, `signatureHeader`,
 and `signaturePrefix` must match the sender's `WebhookConfig`, so the same
@@ -57,7 +57,7 @@ Defined in: [packages/webhook/src/types/webhook.types.ts:40](https://github.com/
 
 > `optional` **toleranceMs?**: `number`
 
-Defined in: [packages/webhook/src/security/verify-webhook-request.ts:40](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/security/verify-webhook-request.ts#L40)
+Defined in: [packages/webhook/src/security/verify-webhook-request.ts:43](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/security/verify-webhook-request.ts#L43)
 
 How far the signed time may be from the receiver's clock, in either
 direction, in milliseconds: a finite number of 0 or more. Defaults to

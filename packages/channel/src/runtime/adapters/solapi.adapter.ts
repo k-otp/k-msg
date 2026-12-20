@@ -1,7 +1,7 @@
 import type {
   KakaoChannelApiOperation,
   KakaoChannelRuntimeProvider,
-} from "../types";
+} from "../types.js";
 
 export class SolapiChannelAdapter {
   readonly mode = "none" as const;

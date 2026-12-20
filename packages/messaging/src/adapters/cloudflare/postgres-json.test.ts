@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { TrackingRecord } from "../../delivery-tracking/types";
-import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store";
-import { HyperdriveJobQueue } from "./hyperdrive-job-queue";
-import type { CloudflareSqlClient } from "./sql-client";
+import type { TrackingRecord } from "../../delivery-tracking/types.js";
+import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store.js";
+import { HyperdriveJobQueue } from "./hyperdrive-job-queue.js";
+import type { CloudflareSqlClient } from "./sql-client.js";
 
 type Row = Map<string, unknown>;
 

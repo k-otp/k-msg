@@ -1,13 +1,13 @@
 import { Database, type SQLQueryBindings } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { KMSG_TERMINAL_STATUSES } from "@k-msg/core";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
-import { JobStatus } from "../../queue/job-queue.interface";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
+import { JobStatus } from "../../queue/job-queue.interface.js";
 import {
   HyperdriveDeliveryTrackingStore,
   type HyperdriveDeliveryTrackingStoreConfig,
-} from "./hyperdrive-delivery-tracking.store";
-import { HyperdriveJobQueue } from "./hyperdrive-job-queue";
+} from "./hyperdrive-delivery-tracking.store.js";
+import { HyperdriveJobQueue } from "./hyperdrive-job-queue.js";
 import {
   CloudflareObjectDeliveryTrackingStore,
   CloudflareObjectJobQueue,
@@ -21,18 +21,18 @@ import {
   createKvJobQueue,
   createR2DeliveryTrackingStore,
   createR2JobQueue,
-} from "./index";
-import { createDurableObjectStorage } from "./object-storage";
+} from "./index.js";
+import { createDurableObjectStorage } from "./object-storage.js";
 import type {
   CloudflareSqlClient,
   D1DatabaseLike,
   D1PreparedStatementLike,
-} from "./sql-client";
+} from "./sql-client.js";
 import {
   createD1SqlClient,
   createDrizzleSqlClient,
   runCloudflareSqlTransaction,
-} from "./sql-client";
+} from "./sql-client.js";
 
 type CapturedQuery = { sql: string; params: readonly unknown[] };
 

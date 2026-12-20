@@ -11,32 +11,32 @@ import {
   type Result,
   resolveFailedPrimaryDeliveryStatus,
 } from "@k-msg/core";
-import { safeParseJson, toRecordOrFallback } from "../shared/http-json";
+import { safeParseJson, toRecordOrFallback } from "../shared/http-json.js";
 import {
   fetchWithProviderContext,
   toProviderTransportError,
-} from "../shared/provider-transport";
-import { isObjectRecord } from "../shared/type-guards";
+} from "../shared/provider-transport.js";
+import { isObjectRecord } from "../shared/type-guards.js";
 import {
   getAlimTalkHeaders,
   mapIwinvCodeToKMsgErrorCode,
   normalizeIwinvCode,
   requireAlimTalkApiKey,
-} from "./iwinv.alimtalk.helpers";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
+} from "./iwinv.alimtalk.helpers.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 import {
   buildSmsSecretHeader,
   canSendSmsV2,
   mapSmsV2HistoryStatus,
   normalizePhoneNumber,
   resolveSmsBaseUrl,
-} from "./iwinv.sms.helpers";
+} from "./iwinv.sms.helpers.js";
 import {
   addDays,
   formatIwinvDate,
   formatSmsHistoryDate,
   parseIwinvDateTime,
-} from "./iwinv.time";
+} from "./iwinv.time.js";
 
 const parseIwinvResend = (
   item: Record<string, unknown>,

@@ -7,10 +7,10 @@ export {
   type EventCollectorConfig,
   type EventData,
   type EventProcessor,
-} from "./event.collector";
+} from "./event.collector.js";
 
 export {
   WebhookCollector,
   type WebhookCollectorConfig,
   type WebhookData,
-} from "./webhook.collector";
+} from "./webhook.collector.js";

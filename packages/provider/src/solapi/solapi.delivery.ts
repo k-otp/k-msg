@@ -10,11 +10,11 @@ import {
 import {
   raceProviderAbort,
   toProviderAbortError,
-} from "../shared/provider-transport";
-import { isObjectRecord } from "../shared/type-guards";
-import { mapSolapiError } from "./solapi.error";
-import { mapSolapiStatusCode, parseDate } from "./solapi.helpers";
-import type { SolapiSdkClient } from "./solapi.internal.types";
+} from "../shared/provider-transport.js";
+import { isObjectRecord } from "../shared/type-guards.js";
+import { mapSolapiError } from "./solapi.error.js";
+import { mapSolapiStatusCode, parseDate } from "./solapi.helpers.js";
+import type { SolapiSdkClient } from "./solapi.internal.types.js";
 
 /**
  * Delivery status of one SOLAPI message. SOLAPI sends a fallback (replacement)

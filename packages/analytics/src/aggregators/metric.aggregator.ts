@@ -4,8 +4,8 @@
  */
 
 import { logger } from "@k-msg/core";
-import type { AggregatedMetric, MetricData } from "../types/analytics.types";
-import { MetricType } from "../types/analytics.types";
+import type { AggregatedMetric, MetricData } from "../types/analytics.types.js";
+import { MetricType } from "../types/analytics.types.js";
 
 export interface AggregationRule {
   metricType: MetricType;

@@ -7,19 +7,19 @@ import {
   FieldCryptoError,
   type FieldCryptoProvider,
 } from "@k-msg/core";
-import { HyperdriveDeliveryTrackingStore } from "../adapters/cloudflare/hyperdrive-delivery-tracking.store";
-import { CloudflareObjectDeliveryTrackingStore } from "../adapters/cloudflare/object-delivery-tracking.store";
-import type { CloudflareSqlClient } from "../adapters/cloudflare/sql-client";
+import { HyperdriveDeliveryTrackingStore } from "../adapters/cloudflare/hyperdrive-delivery-tracking.store.js";
+import { CloudflareObjectDeliveryTrackingStore } from "../adapters/cloudflare/object-delivery-tracking.store.js";
+import type { CloudflareSqlClient } from "../adapters/cloudflare/sql-client.js";
 import {
   applyTrackingCryptoOnWrite,
   normalizeTrackingFilterWithHashes,
-} from "./field-crypto";
+} from "./field-crypto.js";
 import type {
   DeliveryTrackingFieldCryptoOptions,
   DeliveryTrackingRecordFilter,
   DeliveryTrackingStore,
-} from "./store.interface";
-import type { TrackingRecord } from "./types";
+} from "./store.interface.js";
+import type { TrackingRecord } from "./types.js";
 
 function createConfig(
   patch: Partial<FieldCryptoConfig> = {},

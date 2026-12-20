@@ -2,14 +2,14 @@
  * Retry handler for failed message deliveries
  */
 
-import { EventEmitter } from "../shared/event-emitter";
-import { logBackgroundFailure } from "../shared/log-background-failure";
+import { EventEmitter } from "../shared/event-emitter.js";
+import { logBackgroundFailure } from "../shared/log-background-failure.js";
 import {
   type DeliveryReport,
   type MessageEvent,
   MessageEventType,
   MessageStatus,
-} from "../types/message.types";
+} from "../types/message.types.js";
 
 function isObjectRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

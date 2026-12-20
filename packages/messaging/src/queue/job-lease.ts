@@ -1,11 +1,11 @@
-import { logFallbackFailure } from "../shared/log-fallback";
+import { logFallbackFailure } from "../shared/log-fallback.js";
 import {
   JOB_LEASE_EXPIRED,
   type Job,
   type JobLeaseOptions,
   type JobQueueCleanupOptions,
   JobStatus,
-} from "./job-queue.interface";
+} from "./job-queue.interface.js";
 
 // Longer leases are as good as none; Infinity turns them off.
 const MAX_LEASE_MS = 365 * 24 * 60 * 60_000;

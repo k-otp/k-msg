@@ -3,7 +3,7 @@ import type {
   AnalyticsConfig,
   MetricData,
   MetricType,
-} from "../types/analytics.types";
+} from "../types/analytics.types.js";
 
 export class MetricsCollector {
   private config: AnalyticsConfig;

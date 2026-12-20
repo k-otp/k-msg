@@ -1,6 +1,6 @@
 import type { KMsgError, SendResult } from "@k-msg/core";
-import type { HookContext, KMsgHooks } from "../hooks";
-import type { DeliveryTrackingService } from "./service";
+import type { HookContext, KMsgHooks } from "../hooks.js";
+import type { DeliveryTrackingService } from "./service.js";
 
 export interface DeliveryTrackingHooksOptions {
   /**

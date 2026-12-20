@@ -6,10 +6,10 @@ import type {
   WebhookEvent,
   WebhookStats,
   WebhookTestResult,
-} from "../types/webhook.types";
-import { WebhookEventType } from "../types/webhook.types";
-import { type HttpClient, WebhookDispatcher } from "./webhook.dispatcher";
-import { WebhookRegistry } from "./webhook.registry";
+} from "../types/webhook.types.js";
+import { WebhookEventType } from "../types/webhook.types.js";
+import { type HttpClient, WebhookDispatcher } from "./webhook.dispatcher.js";
+import { WebhookRegistry } from "./webhook.registry.js";
 
 export class WebhookService {
   private config: WebhookConfig;

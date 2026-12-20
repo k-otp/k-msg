@@ -3,18 +3,21 @@
  * 웹훅 전달 기록 저장 및 관리
  */
 
-import { EventEmitter } from "../shared/event-emitter";
+import { EventEmitter } from "../shared/event-emitter.js";
 import {
   isFileNotFoundError,
   requireFileStorageAdapter,
-} from "../shared/file-storage";
-import type { WebhookDelivery, WebhookEventType } from "../types/webhook.types";
+} from "../shared/file-storage.js";
+import type {
+  WebhookDelivery,
+  WebhookEventType,
+} from "../types/webhook.types.js";
 import type {
   DeliveryFilter,
   PaginationOptions,
   SearchResult,
   StorageConfig,
-} from "./types";
+} from "./types.js";
 
 export class DeliveryStore extends EventEmitter {
   private config: StorageConfig;

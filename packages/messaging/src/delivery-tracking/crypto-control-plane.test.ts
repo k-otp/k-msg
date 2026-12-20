@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { CryptoCircuitController } from "./crypto-control-plane";
+import { CryptoCircuitController } from "./crypto-control-plane.js";
 
 describe("CryptoCircuitController", () => {
   test("opens only for key-related failures", async () => {

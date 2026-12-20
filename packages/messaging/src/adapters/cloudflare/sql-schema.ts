@@ -1,4 +1,4 @@
-import { buildFieldCryptoMigrationStateStatements } from "../../migration/field-crypto/state";
+import { buildFieldCryptoMigrationStateStatements } from "../../migration/field-crypto/state.js";
 import {
   DEFAULT_DELIVERY_TRACKING_TABLE as DEFAULT_DELIVERY_TRACKING_TABLE_NAME,
   type DeliveryTrackingColumnMap,
@@ -8,12 +8,12 @@ import {
   type DeliveryTrackingTypeStrategy,
   getDeliveryTrackingSchemaSpec,
   resolveDeliveryTrackingSqlType,
-} from "./delivery-tracking-schema";
+} from "./delivery-tracking-schema.js";
 import {
   type CloudflareSqlClient,
   isDuplicateOrExistsSchemaError,
   type SqlDialect,
-} from "./sql-client";
+} from "./sql-client.js";
 
 export const DEFAULT_DELIVERY_TRACKING_TABLE =
   DEFAULT_DELIVERY_TRACKING_TABLE_NAME;

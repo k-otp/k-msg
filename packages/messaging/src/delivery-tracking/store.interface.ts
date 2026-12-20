@@ -5,7 +5,7 @@ import type {
   FieldCryptoMetricEvent,
   MaybePromise,
 } from "@k-msg/core";
-import type { TrackingRecord } from "./types";
+import type { TrackingRecord } from "./types.js";
 
 export type DeliveryTrackingRecordOrderBy = "requestedAt" | "statusUpdatedAt";
 export type DeliveryTrackingRecordOrderDirection = "asc" | "desc";

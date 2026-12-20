@@ -1,6 +1,6 @@
 import type { MessageType } from "@k-msg/core";
-import type { ProviderTypeWithConfig } from "./config-fields";
-import { resolveIwinvMessageTypes } from "./iwinv/iwinv.capabilities";
+import type { ProviderTypeWithConfig } from "./config-fields.js";
+import { resolveIwinvMessageTypes } from "./iwinv/iwinv.capabilities.js";
 
 export interface ProviderCliMetadata {
   label: string;

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 describe("provider export boundaries", () => {
   test("root export is runtime-neutral", async () => {
-    const root = await import("./index");
+    const root = await import("./index.js");
 
     expect("SolapiProvider" in root).toBe(false);
     expect(typeof root.AligoProvider).toBe("function");
@@ -12,13 +12,13 @@ describe("provider export boundaries", () => {
   });
 
   test("solapi subpath exports solapi symbols", async () => {
-    const solapi = await import("./solapi/index");
+    const solapi = await import("./solapi/index.js");
 
     expect(typeof solapi.SolapiProvider).toBe("function");
   });
 
   test("aligo subpath exports aligo symbols", async () => {
-    const aligo = await import("./aligo/index");
+    const aligo = await import("./aligo/index.js");
 
     expect(typeof aligo.AligoProvider).toBe("function");
   });

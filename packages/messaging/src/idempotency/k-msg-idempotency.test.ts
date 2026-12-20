@@ -10,9 +10,9 @@ import {
   type SendOptions,
   type SendResult,
 } from "@k-msg/core";
-import { KMsg, type KMsgConfig } from "../k-msg";
-import { InMemoryIdempotencyStore } from "./memory-store";
-import type { IdempotencyStore } from "./types";
+import { KMsg, type KMsgConfig } from "../k-msg.js";
+import { InMemoryIdempotencyStore } from "./memory-store.js";
+import type { IdempotencyStore } from "./types.js";
 
 type Outcome = Result<SendResult, KMsgError> | (() => never);
 

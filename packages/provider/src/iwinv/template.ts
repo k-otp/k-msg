@@ -8,17 +8,17 @@ import {
   type TemplateProvider,
   type TemplateUpdateInput,
 } from "@k-msg/core";
-import { IWINV_ALIMTALK_BASE_URL } from "./iwinv.constants";
-import { resolveDefaultIWINVConfig } from "./iwinv.default-config";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
+import { IWINV_ALIMTALK_BASE_URL } from "./iwinv.constants.js";
+import { resolveDefaultIWINVConfig } from "./iwinv.default-config.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 import {
   createTemplate,
   deleteTemplate,
   getTemplate,
   listTemplates,
   updateTemplate,
-} from "./iwinv.template";
-import type { IWINVConfig } from "./types/iwinv";
+} from "./iwinv.template.js";
+import type { IWINVConfig } from "./types/iwinv.js";
 
 function normalizeTemplateConfig(config: IWINVConfig): NormalizedIwinvConfig {
   return {
@@ -134,5 +134,5 @@ export {
   getTemplate,
   listTemplates,
   updateTemplate,
-} from "./iwinv.template";
-export type { IWINVConfig } from "./types/iwinv";
+} from "./iwinv.template.js";
+export type { IWINVConfig } from "./types/iwinv.js";

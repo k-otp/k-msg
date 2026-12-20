@@ -8,7 +8,7 @@ import type {
   TemplateProvider,
   TemplateUpdateInput,
 } from "@k-msg/core";
-import type { AligoRuntimeContext } from "./aligo.internal.types";
+import type { AligoRuntimeContext } from "./aligo.internal.types.js";
 import {
   createTemplate,
   deleteTemplate,
@@ -16,9 +16,9 @@ import {
   listTemplates,
   requestTemplateInspection,
   updateTemplate,
-} from "./aligo.template";
-import { resolveDefaultAligoConfig } from "./provider.send";
-import type { AligoConfig } from "./types/aligo";
+} from "./aligo.template.js";
+import { resolveDefaultAligoConfig } from "./provider.send.js";
+import type { AligoConfig } from "./types/aligo.js";
 
 export class AligoTemplateProvider
   implements TemplateProvider, TemplateInspectionProvider

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ensureAligoKakaoOk } from "./aligo.http";
+import { ensureAligoKakaoOk } from "./aligo.http.js";
 
 describe("ensureAligoKakaoOk", () => {
   test.each([

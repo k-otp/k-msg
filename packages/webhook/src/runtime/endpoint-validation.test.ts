@@ -3,7 +3,7 @@ import {
   DEFAULT_ENDPOINT_VALIDATION_OPTIONS,
   resolveEndpointValidationOptions,
   validateEndpointUrl,
-} from "./endpoint-validation";
+} from "./endpoint-validation.js";
 
 describe("validateEndpointUrl", () => {
   test("rejects private hosts by default", () => {

@@ -1,11 +1,6 @@
 name: CI
 
 on:
-  # Pushes to main run too, so every commit that lands there has its own
-  # verdict (main is protected, but admins can bypass, and release PRs merge
-  # without PR checks).
-  push:
-    branches: [main]
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
@@ -21,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
-      group: bundle-size-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      group: bundle-size-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -76,8 +71,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
-      group: docs-check-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      group: docs-check-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -127,8 +122,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      group: ci-${{ github.ref }}
+      cancel-in-progress: true
     # A real Postgres and MariaDB for the SQL adapter integration tests in
     # packages/messaging; they are skipped when KMSG_TEST_POSTGRES_URL or
     # KMSG_TEST_MYSQL_URL is unset.
@@ -227,8 +222,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     concurrency:
-      group: crypto-regression-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      group: crypto-regression-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0

@@ -2,15 +2,15 @@
  * Template Builder - Fluent API for creating AlimTalk templates
  */
 
-import { TemplateValidator } from "../parser/validator";
-import { VariableParser } from "../parser/variable.parser";
+import { TemplateValidator } from "../parser/validator.js";
+import { VariableParser } from "../parser/variable.parser.js";
 import {
   type AlimTalkTemplate,
   type TemplateButton,
   TemplateCategory,
   TemplateStatus,
   type TemplateVariable,
-} from "../types/template.types";
+} from "../types/template.types.js";
 
 export class TemplateBuilder {
   private template: Partial<AlimTalkTemplate> = {

@@ -7,7 +7,7 @@ title: "WebhookRequestBody"
 
 > **WebhookRequestBody** = `string` \| `Uint8Array` \| `ArrayBuffer`
 
-Defined in: [packages/webhook/src/security/verify-webhook-request.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/security/verify-webhook-request.ts#L22)
+Defined in: [packages/webhook/src/security/verify-webhook-request.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/webhook/src/security/verify-webhook-request.ts#L25)
 
 The raw request body, exactly as received: prefer the bytes, such as
 `await request.arrayBuffer()`. Bytes are checked exactly, so they must be

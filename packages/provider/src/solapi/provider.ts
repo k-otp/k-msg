@@ -19,13 +19,13 @@ import {
   type SendResult,
 } from "@k-msg/core";
 import { SolapiMessageService } from "solapi";
-import { getProviderOnboardingSpec } from "../onboarding/specs";
-import { toProviderAbortError } from "../shared/provider-transport";
-import { getSolapiDeliveryStatus } from "./solapi.delivery";
-import { mapSolapiError } from "./solapi.error";
-import type { SolapiSdkClient } from "./solapi.internal.types";
-import { sendWithSolapi } from "./solapi.send";
-import type { SolapiConfig } from "./types/solapi";
+import { getProviderOnboardingSpec } from "../onboarding/specs.js";
+import { toProviderAbortError } from "../shared/provider-transport.js";
+import { getSolapiDeliveryStatus } from "./solapi.delivery.js";
+import { mapSolapiError } from "./solapi.error.js";
+import type { SolapiSdkClient } from "./solapi.internal.types.js";
+import { sendWithSolapi } from "./solapi.send.js";
+import type { SolapiConfig } from "./types/solapi.js";
 
 export class SolapiProvider implements Provider, BalanceProvider {
   readonly id = "solapi";

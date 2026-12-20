@@ -8,18 +8,18 @@ export type {
   AggregationRule,
   AggregatorConfig,
   TimeWindow,
-} from "./aggregators/index";
+} from "./aggregators/index.js";
 // 집계 컴포넌트
-export { MetricAggregator, TimeSeriesAggregator } from "./aggregators/index";
+export { MetricAggregator, TimeSeriesAggregator } from "./aggregators/index.js";
 export type {
   EventCollectorConfig,
   EventData,
   EventProcessor,
   WebhookCollectorConfig,
   WebhookData,
-} from "./collectors/index";
+} from "./collectors/index.js";
 // 수집 컴포넌트
-export { EventCollector, WebhookCollector } from "./collectors/index";
+export { EventCollector, WebhookCollector } from "./collectors/index.js";
 export type {
   Anomaly,
   AnomalyAlgorithm,
@@ -27,9 +27,9 @@ export type {
   Recommendation,
   RecommendationConfig,
   RecommendationRule,
-} from "./insights/index";
+} from "./insights/index.js";
 // 인사이트 컴포넌트
-export { AnomalyDetector, RecommendationEngine } from "./insights/index";
+export { AnomalyDetector, RecommendationEngine } from "./insights/index.js";
 export type {
   DashboardConfig,
   DashboardData,
@@ -39,15 +39,15 @@ export type {
   ExportResult,
   KPIData,
   WidgetData,
-} from "./reports/index";
+} from "./reports/index.js";
 // 보고서 컴포넌트
-export { DashboardGenerator, ExportManager } from "./reports/index";
+export { DashboardGenerator, ExportManager } from "./reports/index.js";
 // 핵심 서비스
-export { AnalyticsService } from "./services/analytics.service";
-export { DeliveryTrackingAnalyticsService } from "./services/delivery-tracking.analytics";
-export { InsightEngine } from "./services/insight.engine";
-export { MetricsCollector } from "./services/metrics.collector";
-export { ReportGenerator } from "./services/report.generator";
+export { AnalyticsService } from "./services/analytics.service.js";
+export { DeliveryTrackingAnalyticsService } from "./services/delivery-tracking.analytics.js";
+export { InsightEngine } from "./services/insight.engine.js";
+export { MetricsCollector } from "./services/metrics.collector.js";
+export { ReportGenerator } from "./services/report.generator.js";
 
 // 타입 정의
 export type {
@@ -59,7 +59,7 @@ export type {
   InsightData,
   MetricData,
   ReportMetric,
-} from "./types/analytics.types";
+} from "./types/analytics.types.js";
 
 // Enum 정의
-export { MetricType } from "./types/analytics.types";
+export { MetricType } from "./types/analytics.types.js";

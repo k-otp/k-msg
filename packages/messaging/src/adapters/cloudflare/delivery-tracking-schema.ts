@@ -1,4 +1,4 @@
-import type { SqlDialect } from "./sql-client";
+import type { SqlDialect } from "./sql-client.js";
 
 export const DEFAULT_DELIVERY_TRACKING_TABLE = "kmsg_delivery_tracking";
 

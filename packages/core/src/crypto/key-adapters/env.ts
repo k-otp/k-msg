@@ -1,5 +1,5 @@
-import { createStaticKeyResolver } from "../key-resolver";
-import type { KeyResolver } from "../types";
+import { createStaticKeyResolver } from "../key-resolver.js";
+import type { KeyResolver } from "../types.js";
 
 export interface EnvKeyResolverOptions {
   env?: Record<string, string | undefined>;

@@ -1,9 +1,9 @@
 import {
   type AlimTalkTemplate,
   TemplateCategory,
-} from "../types/template.types";
-import { ButtonParser } from "./button.parser";
-import { VariableParser } from "./variable.parser";
+} from "../types/template.types.js";
+import { ButtonParser } from "./button.parser.js";
+import { VariableParser } from "./variable.parser.js";
 
 export interface ValidationResult {
   isValid: boolean;

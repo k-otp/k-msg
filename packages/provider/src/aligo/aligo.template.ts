@@ -10,16 +10,16 @@ import {
   type TemplateUpdateInput,
 } from "@k-msg/core";
 import { validateTemplatePayload } from "@k-msg/template/send";
-import { isObjectRecord } from "../shared/type-guards";
-import { mapAligoKakaoError } from "./aligo.error";
-import { ensureAligoKakaoOk, requestAligo } from "./aligo.http";
-import type { AligoRuntimeContext } from "./aligo.internal.types";
+import { isObjectRecord } from "../shared/type-guards.js";
+import { mapAligoKakaoError } from "./aligo.error.js";
+import { ensureAligoKakaoOk, requestAligo } from "./aligo.http.js";
+import type { AligoRuntimeContext } from "./aligo.internal.types.js";
 import {
   mapAligoTemplateStatus,
   parseAligoDateTime,
   resolveKakaoSenderKey,
-} from "./aligo.shared.helpers";
-import { toAligoTplButton } from "./aligo.template.helpers";
+} from "./aligo.shared.helpers.js";
+import { toAligoTplButton } from "./aligo.template.helpers.js";
 
 function withProviderContext(error: KMsgError, providerId: string): KMsgError {
   return new KMsgError(error.code, error.message, {

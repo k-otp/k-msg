@@ -5,7 +5,7 @@ prev: false
 title: "StaticKeyResolverOptions"
 ---
 
-Defined in: [packages/core/src/crypto/key-resolver.ts:8](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L8)
+Defined in: [packages/core/src/crypto/key-resolver.ts:12](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L12)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/crypto/key-resolver.ts:8](https://github.com/k-ot
 
 > **activeKid**: `string`
 
-Defined in: [packages/core/src/crypto/key-resolver.ts:9](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L9)
+Defined in: [packages/core/src/crypto/key-resolver.ts:13](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L13)
 
 ***
 
@@ -21,4 +21,4 @@ Defined in: [packages/core/src/crypto/key-resolver.ts:9](https://github.com/k-ot
 
 > `optional` **decryptKids?**: readonly `string`[]
 
-Defined in: [packages/core/src/crypto/key-resolver.ts:10](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L10)
+Defined in: [packages/core/src/crypto/key-resolver.ts:14](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-resolver.ts#L14)

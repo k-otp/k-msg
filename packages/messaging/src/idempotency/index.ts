@@ -1,9 +1,9 @@
-export type { IdempotencyConflictReason } from "./guard";
-export { DEFAULT_IDEMPOTENCY_TTL_MS } from "./guard";
+export type { IdempotencyConflictReason } from "./guard.js";
+export { DEFAULT_IDEMPOTENCY_TTL_MS } from "./guard.js";
 export {
   InMemoryIdempotencyStore,
   type InMemoryIdempotencyStoreOptions,
-} from "./memory-store";
+} from "./memory-store.js";
 export type {
   IdempotencyRecord,
   IdempotencySettlement,
@@ -11,4 +11,4 @@ export type {
   IdempotencyStore,
   IdempotencyUnknownOutcomePolicy,
   KMsgIdempotencyConfig,
-} from "./types";
+} from "./types.js";

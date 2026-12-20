@@ -1,5 +1,5 @@
 import { z } from "zod/mini";
-import { MessageStatus } from "./message.runtime";
+import { MessageStatus } from "./message.runtime.js";
 
 export const VariableMapSchema = z.record(
   z.string(),

@@ -5,7 +5,7 @@ prev: false
 title: "MessageEvent"
 ---
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:139](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L139)
+Defined in: [packages/messaging/src/types/message.runtime.ts:140](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L140)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:139](https://github
 
 > **data**: `T`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:143](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L143)
+Defined in: [packages/messaging/src/types/message.runtime.ts:144](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L144)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:143](https://github
 
 > **id**: `string`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:140](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L140)
+Defined in: [packages/messaging/src/types/message.runtime.ts:141](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L141)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:140](https://github
 
 > **metadata**: `object`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:144](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L144)
+Defined in: [packages/messaging/src/types/message.runtime.ts:145](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L145)
 
 #### correlationId?
 
@@ -59,7 +59,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:144](https://github
 
 > **timestamp**: `Date`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L142)
+Defined in: [packages/messaging/src/types/message.runtime.ts:143](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L143)
 
 ***
 
@@ -67,4 +67,4 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:142](https://github
 
 > **type**: [`MessageEventType`](/en/api/messaging/src/enumerations/messageeventtype/)
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:141](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L141)
+Defined in: [packages/messaging/src/types/message.runtime.ts:142](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L142)

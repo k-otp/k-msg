@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { ProviderOnboardingSpec } from "@k-msg/core";
-import { KakaoChannelCapabilityService } from "./kakao-channel-capability.service";
-import type { KakaoChannelRuntimeProvider } from "./types";
+import { KakaoChannelCapabilityService } from "./kakao-channel-capability.service.js";
+import type { KakaoChannelRuntimeProvider } from "./types.js";
 
 function createSpec(input: {
   providerId: string;

@@ -3,7 +3,7 @@ import type {
   KakaoChannelCapability,
   KakaoChannelCapabilityMode,
   KakaoChannelRuntimeProvider,
-} from "./types";
+} from "./types.js";
 
 function hasFunction(value: unknown): value is (...args: unknown[]) => unknown {
   return typeof value === "function";

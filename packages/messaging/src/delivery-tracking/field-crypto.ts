@@ -17,14 +17,14 @@ import {
   resolveFieldMode,
   toCiphertextEnvelopeString,
 } from "@k-msg/core";
-import { createCryptoCircuitController } from "./crypto-control-plane";
+import { createCryptoCircuitController } from "./crypto-control-plane.js";
 import type {
   DeliveryTrackingCryptoController,
   DeliveryTrackingCryptoOperationContext,
   DeliveryTrackingFieldCryptoOptions,
   DeliveryTrackingRecordFilter,
-} from "./store.interface";
-import type { TrackingRecord } from "./types";
+} from "./store.interface.js";
+import type { TrackingRecord } from "./types.js";
 
 export interface TrackingCryptoColumns {
   toEnc?: string;

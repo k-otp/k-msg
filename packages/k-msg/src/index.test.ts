@@ -6,7 +6,7 @@ import {
   type KMsgConfig,
   type KMsgDefaultsConfig,
   type KMsgRoutingConfig,
-} from "./index";
+} from "./index.js";
 
 describe("k-msg package exports", () => {
   test("exports KMsg client class", () => {
@@ -14,7 +14,7 @@ describe("k-msg package exports", () => {
   });
 
   test("root facade excludes provider/tracking exports and includes selected core exports", async () => {
-    const facade = await import("./index");
+    const facade = await import("./index.js");
 
     expect("IWINVProvider" in facade).toBe(false);
     expect("createDeliveryTrackingHooks" in facade).toBe(false);
@@ -40,7 +40,7 @@ describe("k-msg package exports", () => {
   });
 
   test("root facade exports the KMsg config types, DeliveryStatus, and estimateSmsBytes", async () => {
-    const facade = await import("./index");
+    const facade = await import("./index.js");
     const routing: KMsgRoutingConfig = { byType: { ALIMTALK: "iwinv" } };
     const defaults: KMsgDefaultsConfig = { sms: { autoLmsBytes: 90 } };
     const config: KMsgConfig = { providers: [], routing, defaults };
@@ -52,7 +52,7 @@ describe("k-msg package exports", () => {
   });
 
   test("core subpath exposes lightweight core-only exports", async () => {
-    const coreFacade = await import("./core/index");
+    const coreFacade = await import("./core/index.js");
 
     expect(typeof coreFacade.parseErrorRetryPolicyFromJson).toBe("function");
     expect(typeof coreFacade.normalizeProviderError).toBe("function");
@@ -60,7 +60,7 @@ describe("k-msg package exports", () => {
   });
 
   test("core subpath exposes the field-crypto helpers", async () => {
-    const coreFacade = await import("./core/index");
+    const coreFacade = await import("./core/index.js");
 
     expect(typeof coreFacade.createAesGcmFieldCryptoProvider).toBe("function");
     expect(typeof coreFacade.createAwsKmsKeyResolver).toBe("function");
@@ -69,11 +69,11 @@ describe("k-msg package exports", () => {
   });
 
   test("root keeps deprecated field-crypto aliases that match k-msg/core", async () => {
-    const facade = await import("./index");
-    const coreFacade = await import("./core/index");
+    const facade = await import("./index.js");
+    const coreFacade = await import("./core/index.js");
 
     const aliases: [string, unknown][] = Object.entries(
-      await import("./deprecated-crypto"),
+      await import("./deprecated-crypto.js"),
     );
     const root: Record<string, unknown> = facade;
     const core: Record<string, unknown> = coreFacade;

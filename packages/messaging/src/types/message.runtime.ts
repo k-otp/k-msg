@@ -1,19 +1,20 @@
 import type { KMsgError, Result, RetryOptions, SendResult } from "@k-msg/core";
 import type * as zt from "zod/mini";
 
-type VariableMapSchema = typeof import("./message.schema").VariableMapSchema;
-type RecipientSchema = typeof import("./message.schema").RecipientSchema;
+type VariableMapSchema = typeof import("./message.schema.js").VariableMapSchema;
+type RecipientSchema = typeof import("./message.schema.js").RecipientSchema;
 type SchedulingOptionsSchema =
-  typeof import("./message.schema").SchedulingOptionsSchema;
+  typeof import("./message.schema.js").SchedulingOptionsSchema;
 type SendingOptionsSchema =
-  typeof import("./message.schema").SendingOptionsSchema;
+  typeof import("./message.schema.js").SendingOptionsSchema;
 type MessageRequestSchema =
-  typeof import("./message.schema").MessageRequestSchema;
-type MessageErrorSchema = typeof import("./message.schema").MessageErrorSchema;
+  typeof import("./message.schema.js").MessageRequestSchema;
+type MessageErrorSchema =
+  typeof import("./message.schema.js").MessageErrorSchema;
 type RecipientResultSchema =
-  typeof import("./message.schema").RecipientResultSchema;
+  typeof import("./message.schema.js").RecipientResultSchema;
 type MessageResultSchema =
-  typeof import("./message.schema").MessageResultSchema;
+  typeof import("./message.schema.js").MessageResultSchema;
 
 export interface BatchSendResult {
   total: number;

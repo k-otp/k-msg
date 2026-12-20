@@ -5,8 +5,8 @@ import {
   type Template,
   type TemplateContext,
 } from "@k-msg/core";
-import { parseKstDateTime, toKst } from "../shared/kst";
-import type { AligoConfig } from "./types/aligo";
+import { parseKstDateTime, toKst } from "../shared/kst.js";
+import type { AligoConfig } from "./types/aligo.js";
 
 export function resolveImageRef(options: {
   imageUrl?: string;

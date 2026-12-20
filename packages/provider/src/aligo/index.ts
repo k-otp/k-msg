@@ -8,5 +8,5 @@ export {
   createAligoProvider,
   createDefaultAligoProvider,
   initializeAligo,
-} from "./provider";
-export type { AligoConfig } from "./types/aligo";
+} from "./provider.js";
+export type { AligoConfig } from "./types/aligo.js";

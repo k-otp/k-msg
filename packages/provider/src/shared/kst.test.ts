@@ -4,7 +4,7 @@ import {
   formatKstDateTime,
   parseKstDateTime,
   toKst,
-} from "./kst";
+} from "./kst.js";
 
 const originalTimeZone = process.env.TZ;
 

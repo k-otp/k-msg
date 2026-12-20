@@ -2,8 +2,12 @@ import {
   type ActiveKidRolloutPolicy,
   getRolloutKnownKids,
   selectActiveKidByRollout,
-} from "./rollout-policy";
-import type { FieldCryptoKeyContext, KeyResolver, KeySetState } from "./types";
+} from "./rollout-policy.js";
+import type {
+  FieldCryptoKeyContext,
+  KeyResolver,
+  KeySetState,
+} from "./types.js";
 
 export interface StaticKeyResolverOptions {
   activeKid: string;

@@ -3,13 +3,13 @@
  */
 
 import { describe, expect, test } from "bun:test";
-import { KMsgError, KMsgErrorCode } from "./errors";
+import { KMsgError, KMsgErrorCode } from "./errors.js";
 import {
   BulkOperationHandler,
   CircuitBreaker,
   RateLimiter,
   RetryHandler,
-} from "./resilience/index";
+} from "./resilience/index.js";
 
 describe("RetryHandler", () => {
   test("should retry failed operations", async () => {

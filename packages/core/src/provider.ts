@@ -1,5 +1,5 @@
-import type { KMsgError } from "./errors";
-import type { Result } from "./result";
+import type { KMsgError } from "./errors.js";
+import type { Result } from "./result.js";
 import type {
   BalanceQuery,
   BalanceResult,
@@ -11,7 +11,7 @@ import type {
   ProviderOnboardingSpec,
   SendOptions,
   SendResult,
-} from "./types/index";
+} from "./types/index.js";
 
 /**
  * Fetch implementation used for a single provider operation.

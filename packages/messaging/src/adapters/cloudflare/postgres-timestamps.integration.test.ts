@@ -1,17 +1,17 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import postgres from "postgres";
-import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store";
-import type { TrackingRecord } from "../../delivery-tracking/types";
-import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store";
-import { HyperdriveJobQueue } from "./hyperdrive-job-queue";
+import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store.js";
+import type { TrackingRecord } from "../../delivery-tracking/types.js";
+import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store.js";
+import { HyperdriveJobQueue } from "./hyperdrive-job-queue.js";
 import {
   type CloudflareSqlClient,
   createCloudflareSqlClient,
-} from "./sql-client";
+} from "./sql-client.js";
 import {
   buildDeliveryTrackingSchemaSql,
   buildJobQueueSchemaSql,
-} from "./sql-schema";
+} from "./sql-schema.js";
 
 // Runs against a real Postgres when KMSG_TEST_POSTGRES_URL names one. The
 // tests create, and then drop, their own schema.

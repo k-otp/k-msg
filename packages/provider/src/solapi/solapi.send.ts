@@ -10,8 +10,8 @@ import {
 import {
   raceProviderAbort,
   toProviderAbortError,
-} from "../shared/provider-transport";
-import { isObjectRecord } from "../shared/type-guards";
+} from "../shared/provider-transport.js";
+import { isObjectRecord } from "../shared/type-guards.js";
 import {
   extractFileId,
   normalizePhoneNumber,
@@ -19,13 +19,13 @@ import {
   stringifyVariables,
   toKakaoButtons,
   toSolapiMessageType,
-} from "./solapi.helpers";
+} from "./solapi.helpers.js";
 import type {
   SolapiSdkClient,
   SolapiSendOneMessage,
   SolapiSendRequestConfig,
-} from "./solapi.internal.types";
-import type { SolapiConfig } from "./types/solapi";
+} from "./solapi.internal.types.js";
+import type { SolapiConfig } from "./types/solapi.js";
 
 /**
  * FAILOVER_* warnings make a send eligible for DeliveryTrackingService's

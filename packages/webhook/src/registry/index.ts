@@ -6,11 +6,11 @@
 export type {
   WebhookRegistryCryptoOptions,
   WebhookRegistryOptions,
-} from "../services/webhook.registry";
-export { WebhookRegistry } from "../services/webhook.registry";
-export { DeliveryStore } from "./delivery.store";
-export { EndpointManager } from "./endpoint.manager";
-export { EventStore } from "./event.store";
+} from "../services/webhook.registry.js";
+export { WebhookRegistry } from "../services/webhook.registry.js";
+export { DeliveryStore } from "./delivery.store.js";
+export { EndpointManager } from "./endpoint.manager.js";
+export { EventStore } from "./event.store.js";
 
 export type {
   DeliveryFilter,
@@ -19,4 +19,4 @@ export type {
   PaginationOptions,
   SearchResult,
   StorageConfig,
-} from "./types";
+} from "./types.js";

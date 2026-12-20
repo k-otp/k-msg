@@ -4,30 +4,30 @@ import {
   validateWebhookFieldCryptoOptions,
   wrapWebhookDeliveryStoreWithFieldCrypto,
   wrapWebhookEndpointStoreWithFieldCrypto,
-} from "../crypto/field-crypto";
+} from "../crypto/field-crypto.js";
 import {
   hasUndecryptableSecret,
   unmarkSecret,
-} from "../crypto/undecryptable-secret";
+} from "../crypto/undecryptable-secret.js";
 import {
   type HttpClient,
   resolveSigningSecret,
   WebhookDispatcher,
-} from "../services/webhook.dispatcher";
+} from "../services/webhook.dispatcher.js";
 import {
   type WebhookDelivery,
   type WebhookEndpoint,
   type WebhookEvent,
   WebhookEventType,
   type WebhookTestResult,
-} from "../types/webhook.types";
+} from "../types/webhook.types.js";
 import {
   resolveEndpointValidationOptions,
   validateEndpointUrl,
-} from "./endpoint-validation";
-import { WebhookEndpointConflictError } from "./errors";
-import { endpointMatchesEvent } from "./event-matcher";
-import { createInMemoryWebhookPersistence } from "./persistence";
+} from "./endpoint-validation.js";
+import { WebhookEndpointConflictError } from "./errors.js";
+import { endpointMatchesEvent } from "./event-matcher.js";
+import { createInMemoryWebhookPersistence } from "./persistence.js";
 import type {
   WebhookDeliveryListOptions,
   WebhookDeliveryStore,
@@ -39,7 +39,7 @@ import type {
   WebhookRuntimeSecurityOptions,
   WebhookRuntimeTestPayload,
   WebhookTenantMigrationResult,
-} from "./types";
+} from "./types.js";
 
 const DEFAULT_BATCH_SIZE = 10;
 const DEFAULT_BATCH_TIMEOUT_MS = 5_000;

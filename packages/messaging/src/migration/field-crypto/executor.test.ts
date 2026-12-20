@@ -5,16 +5,16 @@ import {
   createStaticKeyResolver,
   normalizePhoneForHash,
 } from "@k-msg/core";
-import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store";
-import type { CloudflareSqlClient } from "../../adapters/cloudflare/sql-client";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
-import type { TrackingRecord } from "../../delivery-tracking/types";
+import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store.js";
+import type { CloudflareSqlClient } from "../../adapters/cloudflare/sql-client.js";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
+import type { TrackingRecord } from "../../delivery-tracking/types.js";
 import {
   applyFieldCryptoMigration,
   retryFieldCryptoMigration,
   statusFieldCryptoMigration,
-} from "./executor";
-import { planFieldCryptoMigration } from "./planner";
+} from "./executor.js";
+import { planFieldCryptoMigration } from "./planner.js";
 
 const TABLE = "kmsg_delivery_tracking";
 const AES_KEY = Buffer.alloc(32, 7).toString("base64url");

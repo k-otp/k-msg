@@ -5,9 +5,9 @@ import {
   resolveFieldCryptoOpenFallback,
   resolveFieldMode,
   validateFieldCryptoConfig,
-} from "./policy";
-import type { FieldCryptoConfig } from "./types";
-import { normalizePhoneForHash } from "./types";
+} from "./policy.js";
+import type { FieldCryptoConfig } from "./types.js";
+import { normalizePhoneForHash } from "./types.js";
 
 function createConfig(
   patch: Partial<FieldCryptoConfig> = {},

@@ -9,8 +9,8 @@ import {
   RateLimiter,
   type SendOptions,
 } from "@k-msg/core";
-import { EventEmitter } from "../shared/event-emitter";
-import { logBackgroundFailure } from "../shared/log-background-failure";
+import { EventEmitter } from "../shared/event-emitter.js";
+import { logBackgroundFailure } from "../shared/log-background-failure.js";
 import {
   type DeliveryReport,
   type MessageEvent,
@@ -19,14 +19,14 @@ import {
   type MessageResult,
   MessageStatus,
   type RecipientResult,
-} from "../types/message.types";
+} from "../types/message.types.js";
 import {
   type Job,
   JobCheckpointLostError,
   type JobQueue,
   type JobRetryDirective,
-} from "./job-queue.interface";
-import { buildSendInputFromJob } from "./send-input.builder";
+} from "./job-queue.interface.js";
+import { buildSendInputFromJob } from "./send-input.builder.js";
 
 export interface JobProcessorOptions {
   concurrency: number;

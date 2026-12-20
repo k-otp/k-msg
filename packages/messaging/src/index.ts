@@ -1,5 +1,5 @@
-export * from "./hooks";
-export * from "./idempotency";
+export * from "./hooks.js";
+export * from "./idempotency/index.js";
 export {
   KMsg,
   KMsgBuilder,
@@ -7,7 +7,7 @@ export {
   type KMsgDefaultsConfig,
   type KMsgRoutingConfig,
   type RoutingStrategy,
-} from "./k-msg";
-export { estimateSmsBytes } from "./sms-bytes";
+} from "./k-msg.js";
+export { estimateSmsBytes } from "./sms-bytes.js";
 // Types
-export * from "./types/message.types";
+export * from "./types/message.types.js";

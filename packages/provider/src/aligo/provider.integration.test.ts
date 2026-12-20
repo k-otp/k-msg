@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { AligoProvider } from "./provider";
+import { AligoProvider } from "./provider.js";
 
 function isEnabled(): boolean {
   return Bun.env.KMSG_LIVE_ALIGO_ENABLED === "true";

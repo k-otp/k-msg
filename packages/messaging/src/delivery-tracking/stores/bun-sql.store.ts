@@ -1,11 +1,11 @@
 import type { SQL } from "bun";
-import type { DeliveryTrackingSchemaOptions } from "../../adapters/cloudflare/delivery-tracking-schema";
-import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store";
+import type { DeliveryTrackingSchemaOptions } from "../../adapters/cloudflare/delivery-tracking-schema.js";
+import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store.js";
 import {
   type CloudflareSqlClient,
   createCloudflareSqlClient,
   type SqlDialect,
-} from "../../adapters/cloudflare/sql-client";
+} from "../../adapters/cloudflare/sql-client.js";
 import type {
   DeliveryTrackingCountByField,
   DeliveryTrackingCountByRow,
@@ -14,8 +14,8 @@ import type {
   DeliveryTrackingRecordFilter,
   DeliveryTrackingRetentionConfig,
   DeliveryTrackingStore,
-} from "../store.interface";
-import type { TrackingRecord } from "../types";
+} from "../store.interface.js";
+import type { TrackingRecord } from "../types.js";
 
 export interface BunSqlDeliveryTrackingStoreOptions
   extends DeliveryTrackingSchemaOptions {

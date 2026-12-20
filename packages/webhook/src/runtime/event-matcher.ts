@@ -1,4 +1,4 @@
-import type { WebhookEndpoint, WebhookEvent } from "../types/webhook.types";
+import type { WebhookEndpoint, WebhookEvent } from "../types/webhook.types.js";
 
 function matchesFilterValue(
   accepted: readonly string[] | undefined,

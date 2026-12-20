@@ -18,6 +18,7 @@ PACKAGE_DIRS=(
 echo "Building workspace packages for npm pack smoke..."
 bun run build:all
 bun run check:package-artifacts
+bun run check:package-types
 
 for dir in "${PACKAGE_DIRS[@]}"; do
   if [[ ! -d "$dir" ]]; then

@@ -1,8 +1,12 @@
 import {
   createRefreshableKeyResolver,
   type KeySetStateProvider,
-} from "../key-resolver";
-import type { FieldCryptoKeyContext, KeyResolver, KeySetState } from "../types";
+} from "../key-resolver.js";
+import type {
+  FieldCryptoKeyContext,
+  KeyResolver,
+  KeySetState,
+} from "../types.js";
 
 export interface VaultTransitKeyResolverClient {
   getKeyState(

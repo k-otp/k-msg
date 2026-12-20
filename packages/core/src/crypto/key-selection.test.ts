@@ -4,8 +4,8 @@ import {
   normalizeKidList,
   resolveFieldDecryptKids,
   resolveFieldEncryptKid,
-} from "./key-selection";
-import type { FieldCryptoConfig, KeyResolver } from "./types";
+} from "./key-selection.js";
+import type { FieldCryptoConfig, KeyResolver } from "./types.js";
 
 function configWith(keyResolver?: KeyResolver): FieldCryptoConfig {
   return {

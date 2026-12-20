@@ -7,7 +7,7 @@ import {
   normalizeProviderError,
   parseErrorRetryPolicyFromJson,
   validateErrorRetryPolicy,
-} from "./errors";
+} from "./errors.js";
 
 describe("KMsgError", () => {
   test("should create error with correct properties", () => {

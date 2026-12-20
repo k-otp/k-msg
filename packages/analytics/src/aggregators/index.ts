@@ -6,9 +6,9 @@ export {
   type AggregationRule,
   type AggregatorConfig,
   MetricAggregator,
-} from "./metric.aggregator";
+} from "./metric.aggregator.js";
 export {
   type AggregationOptions,
   TimeSeriesAggregator,
   type TimeWindow,
-} from "./time-series.aggregator";
+} from "./time-series.aggregator.js";

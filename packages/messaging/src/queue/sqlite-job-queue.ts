@@ -4,7 +4,7 @@ import {
   releaseExpiredLease,
   resolveCleanupOptions,
   resolveLeaseMs,
-} from "./job-lease";
+} from "./job-lease.js";
 import {
   JOB_LEASE_EXPIRED,
   type Job,
@@ -16,7 +16,7 @@ import {
   type JobRetryDirective,
   type JobSettleOptions,
   JobStatus,
-} from "./job-queue.interface";
+} from "./job-queue.interface.js";
 
 export interface SQLiteJobQueueOptions<T = unknown>
   extends JobLeaseOptions<Job<T>> {

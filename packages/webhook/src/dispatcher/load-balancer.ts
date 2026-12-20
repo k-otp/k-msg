@@ -4,9 +4,9 @@
  */
 
 import { logger } from "@k-msg/core";
-import { EventEmitter } from "../shared/event-emitter";
-import type { WebhookEndpoint } from "../types/webhook.types";
-import type { CircuitBreakerState, LoadBalancerConfig } from "./types";
+import { EventEmitter } from "../shared/event-emitter.js";
+import type { WebhookEndpoint } from "../types/webhook.types.js";
+import type { CircuitBreakerState, LoadBalancerConfig } from "./types.js";
 
 interface EndpointHealth {
   endpointId: string;

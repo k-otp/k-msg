@@ -23,11 +23,11 @@ import {
   type TemplateProvider,
   type TemplateUpdateInput,
 } from "@k-msg/core";
-import { getProviderOnboardingSpec } from "../../onboarding/specs";
+import { getProviderOnboardingSpec } from "../../onboarding/specs.js";
 import {
   toProviderAbortError,
   toProviderTransportError,
-} from "../../shared/provider-transport";
+} from "../../shared/provider-transport.js";
 
 type MockSendScenarioStep = {
   outcome: "success" | "failure" | "timeout" | "delay";

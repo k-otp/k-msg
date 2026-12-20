@@ -7,13 +7,13 @@ import {
   type SendOptions,
   type SendResult,
 } from "@k-msg/core";
-import { fingerprintSendOptions } from "./fingerprint";
+import { fingerprintSendOptions } from "./fingerprint.js";
 import type {
   IdempotencyRecord,
   IdempotencyStore,
   IdempotencyUnknownOutcomePolicy,
   KMsgIdempotencyConfig,
-} from "./types";
+} from "./types.js";
 
 export const DEFAULT_IDEMPOTENCY_TTL_MS = 24 * 60 * 60 * 1000;
 

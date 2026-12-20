@@ -3,19 +3,19 @@
  * 웹훅 이벤트 저장 및 관리
  */
 
-import { EventEmitter } from "../shared/event-emitter";
+import { EventEmitter } from "../shared/event-emitter.js";
 import {
   isFileNotFoundError,
   requireFileStorageAdapter,
-} from "../shared/file-storage";
-import type { WebhookEvent } from "../types/webhook.types";
-import { WebhookEventType } from "../types/webhook.types";
+} from "../shared/file-storage.js";
+import type { WebhookEvent } from "../types/webhook.types.js";
+import { WebhookEventType } from "../types/webhook.types.js";
 import type {
   EventFilter,
   PaginationOptions,
   SearchResult,
   StorageConfig,
-} from "./types";
+} from "./types.js";
 
 export class EventStore extends EventEmitter {
   private config: StorageConfig;

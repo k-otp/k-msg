@@ -1,11 +1,14 @@
-import type { WebhookDelivery, WebhookEndpoint } from "../types/webhook.types";
-import { WebhookEndpointConflictError } from "./errors";
+import type {
+  WebhookDelivery,
+  WebhookEndpoint,
+} from "../types/webhook.types.js";
+import { WebhookEndpointConflictError } from "./errors.js";
 import type {
   WebhookDeliveryListOptions,
   WebhookDeliveryStore,
   WebhookEndpointStore,
   WebhookPersistence,
-} from "./types";
+} from "./types.js";
 
 function sortByUpdatedAtDesc(
   left: WebhookEndpoint,

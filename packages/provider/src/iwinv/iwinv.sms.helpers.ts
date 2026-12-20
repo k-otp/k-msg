@@ -1,7 +1,7 @@
 import { type DeliveryStatus, KMsgErrorCode } from "@k-msg/core";
-import { utf8ToBase64 } from "../shared/base64";
-import { IWINV_SMS_BASE_URL } from "./iwinv.constants";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
+import { utf8ToBase64 } from "../shared/base64.js";
+import { IWINV_SMS_BASE_URL } from "./iwinv.constants.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 
 export function normalizePhoneNumber(value: string): string {
   return value.replace(/[^0-9]/g, "");

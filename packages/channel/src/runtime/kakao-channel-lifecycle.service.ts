@@ -7,11 +7,11 @@ import {
   ok,
   type Result,
 } from "@k-msg/core";
-import { AligoChannelAdapter } from "./adapters/aligo.adapter";
-import { IwinvChannelAdapter } from "./adapters/iwinv.adapter";
-import { MockChannelAdapter } from "./adapters/mock.adapter";
-import { SolapiChannelAdapter } from "./adapters/solapi.adapter";
-import { KakaoChannelCapabilityService } from "./kakao-channel-capability.service";
+import { AligoChannelAdapter } from "./adapters/aligo.adapter.js";
+import { IwinvChannelAdapter } from "./adapters/iwinv.adapter.js";
+import { MockChannelAdapter } from "./adapters/mock.adapter.js";
+import { SolapiChannelAdapter } from "./adapters/solapi.adapter.js";
+import { KakaoChannelCapabilityService } from "./kakao-channel-capability.service.js";
 import type {
   KakaoChannelAddParams,
   KakaoChannelApiAdapter,
@@ -21,7 +21,7 @@ import type {
   KakaoChannelListItem,
   KakaoChannelListParams,
   KakaoChannelRuntimeProvider,
-} from "./types";
+} from "./types.js";
 
 function normalizeProviderType(value: string | undefined): string | undefined {
   if (typeof value !== "string") return undefined;

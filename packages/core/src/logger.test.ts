@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { Logger, redactLogText } from "./logger";
+import { Logger, redactLogText } from "./logger.js";
 
 describe("redactLogText", () => {
   test.each([

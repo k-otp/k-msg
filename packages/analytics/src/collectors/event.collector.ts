@@ -3,9 +3,9 @@
  * 실시간 이벤트 수집 및 메트릭 변환
  */
 
-import { EventEmitter } from "../shared/event-emitter";
-import type { MetricData } from "../types/analytics.types";
-import { MetricType } from "../types/analytics.types";
+import { EventEmitter } from "../shared/event-emitter.js";
+import type { MetricData } from "../types/analytics.types.js";
+import { MetricType } from "../types/analytics.types.js";
 
 export interface EventData {
   id: string;

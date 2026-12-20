@@ -1,4 +1,4 @@
-import type { WebhookEndpoint } from "../types/webhook.types";
+import type { WebhookEndpoint } from "../types/webhook.types.js";
 
 // An endpoint read while field crypto, failing open, could not decrypt its
 // stored secret carries `secretUndecryptable: true` instead of the secret. It

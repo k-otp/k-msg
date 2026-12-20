@@ -1,6 +1,6 @@
 import { fail, KMsgError, KMsgErrorCode, ok, type Result } from "@k-msg/core";
-import { ButtonParser } from "../parser/button.parser";
-import type { TemplateButton } from "../types/template.types";
+import { ButtonParser } from "../parser/button.parser.js";
+import type { TemplateButton } from "../types/template.types.js";
 
 const TEMPLATE_BUTTON_TYPES = new Set(["WL", "AL", "DS", "BK", "MD"]);
 

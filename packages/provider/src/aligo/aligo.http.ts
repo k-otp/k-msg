@@ -9,9 +9,9 @@ import {
 import {
   fetchWithProviderContext,
   toProviderTransportError,
-} from "../shared/provider-transport";
-import { isObjectRecord } from "../shared/type-guards";
-import { normalizeAligoCode } from "./aligo.shared.helpers";
+} from "../shared/provider-transport.js";
+import { isObjectRecord } from "../shared/type-guards.js";
+import { normalizeAligoCode } from "./aligo.shared.helpers.js";
 
 export async function requestAligo(params: {
   host: string;

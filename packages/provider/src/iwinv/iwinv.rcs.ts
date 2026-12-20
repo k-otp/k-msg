@@ -12,22 +12,22 @@ import {
   type Result,
   type SendResult,
 } from "@k-msg/core";
-import { utf8ToBase64 } from "../shared/base64";
-import { safeParseJson, toRecordOrFallback } from "../shared/http-json";
+import { utf8ToBase64 } from "../shared/base64.js";
+import { safeParseJson, toRecordOrFallback } from "../shared/http-json.js";
 import {
   fetchWithProviderContext,
   toProviderTransportError,
-} from "../shared/provider-transport";
-import { isObjectRecord } from "../shared/type-guards";
-import { IWINV_RCS_BASE_URL } from "./iwinv.constants";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
+} from "../shared/provider-transport.js";
+import { isObjectRecord } from "../shared/type-guards.js";
+import { IWINV_RCS_BASE_URL } from "./iwinv.constants.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 import {
   toIwinvProviderCode,
   toIwinvProviderText,
   toIwinvSendError,
-} from "./iwinv.send-error";
-import { normalizePhoneNumber } from "./iwinv.sms.helpers";
-import { formatIwinvDate, parseIwinvDateTime } from "./iwinv.time";
+} from "./iwinv.send-error.js";
+import { normalizePhoneNumber } from "./iwinv.sms.helpers.js";
+import { formatIwinvDate, parseIwinvDateTime } from "./iwinv.time.js";
 
 export type IwinvRcsSendOptions = RcsTemplateSendOptions & { type: "RCS_TPL" };
 

@@ -4,10 +4,10 @@ import {
   createStaticKeyResolver,
 } from "@k-msg/core";
 import { SQL } from "bun";
-import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store";
-import type { TrackingRecord } from "../../delivery-tracking/types";
-import type { DeliveryTrackingTypeStrategy } from "./delivery-tracking-schema";
-import { buildCloudflareSqlSchemaSql } from "./sql-schema";
+import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store.js";
+import type { TrackingRecord } from "../../delivery-tracking/types.js";
+import type { DeliveryTrackingTypeStrategy } from "./delivery-tracking-schema.js";
+import { buildCloudflareSqlSchemaSql } from "./sql-schema.js";
 
 // Runs against a real MySQL or MariaDB when KMSG_TEST_MYSQL_URL names one
 // (mysql://user:password@host:port/database), as a user that can create

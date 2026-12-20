@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { providerConfigFieldSpecs } from "./config-fields";
-import { providerOnboardingSpecs } from "./onboarding/specs";
-import { providerCliMetadata } from "./provider-cli-metadata";
+import { providerConfigFieldSpecs } from "./config-fields.js";
+import { providerOnboardingSpecs } from "./onboarding/specs.js";
+import { providerCliMetadata } from "./provider-cli-metadata.js";
 
 // Directories under src/ that are not vendor providers.
 const NON_VENDOR_DIRS = new Set(["shared", "onboarding", "providers"]);

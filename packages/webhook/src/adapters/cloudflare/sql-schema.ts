@@ -1,4 +1,4 @@
-import { type D1DatabaseLike, runStatements } from "./d1-client";
+import { type D1DatabaseLike, runStatements } from "./d1-client.js";
 
 export const DEFAULT_WEBHOOK_ENDPOINT_TABLE = "kmsg_webhook_endpoints";
 export const DEFAULT_WEBHOOK_DELIVERY_TABLE = "kmsg_webhook_deliveries";

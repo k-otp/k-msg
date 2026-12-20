@@ -1,9 +1,9 @@
 // Types
-export * from "../types/channel.types";
+export * from "../types/channel.types.js";
 
 // Kakao Channel Management
-export { KakaoChannelManager } from "./kakao/channel";
-export { KakaoSenderNumberManager } from "./kakao/sender-number";
+export { KakaoChannelManager } from "./kakao/channel.js";
+export { KakaoSenderNumberManager } from "./kakao/sender-number.js";
 
 // Channel Management
 export {
@@ -12,7 +12,7 @@ export {
   type ChannelCRUDOptions,
   type PaginatedResult,
   type PaginationOptions,
-} from "./management/crud";
+} from "./management/crud.js";
 export {
   type AccessContext,
   ActionType,
@@ -24,8 +24,8 @@ export {
   ResourceType,
   type Role,
   type User,
-} from "./management/permissions";
-export { ChannelService } from "./services/channel.service";
+} from "./management/permissions.js";
+export { ChannelService } from "./services/channel.service.js";
 
 // Verification Systems
 export {
@@ -35,4 +35,4 @@ export {
   type BusinessVerifierOptions,
   type DocumentValidationResult,
   type VerificationRequest,
-} from "./verification/business.verify";
+} from "./verification/business.verify.js";

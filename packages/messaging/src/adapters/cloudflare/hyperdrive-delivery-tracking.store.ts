@@ -9,11 +9,11 @@ import {
   restoreTrackingCryptoOnRead,
   type TrackingCryptoColumns,
   type TrackingCryptoMode,
-} from "../../delivery-tracking/field-crypto";
+} from "../../delivery-tracking/field-crypto.js";
 import {
   resolveRetentionDays,
   toRetentionBucketYm,
-} from "../../delivery-tracking/retention";
+} from "../../delivery-tracking/retention.js";
 import type {
   DeliveryTrackingCountByField,
   DeliveryTrackingCountByRow,
@@ -22,31 +22,31 @@ import type {
   DeliveryTrackingRecordFilter,
   DeliveryTrackingRetentionConfig,
   DeliveryTrackingStore,
-} from "../../delivery-tracking/store.interface";
+} from "../../delivery-tracking/store.interface.js";
 import {
   isTerminalDeliveryStatus,
   type TrackingRecord,
-} from "../../delivery-tracking/types";
+} from "../../delivery-tracking/types.js";
 import {
   type DeliveryTrackingColumnKey,
   type DeliveryTrackingSchemaOptions,
   type DeliveryTrackingSchemaSpec,
   getDeliveryTrackingColumnKeys,
   getDeliveryTrackingSchemaSpec,
-} from "./delivery-tracking-schema";
+} from "./delivery-tracking-schema.js";
 import {
   type CloudflareSqlClient,
   runCloudflareSqlTransaction,
   type SqlDialect,
-} from "./sql-client";
+} from "./sql-client.js";
 import {
   jsonParameterSql,
   readJsonColumn,
   readJsonObjectColumn,
   selectJsonAsTextSql,
   toJsonText,
-} from "./sql-json";
-import { initializeCloudflareSqlSchema } from "./sql-schema";
+} from "./sql-json.js";
+import { initializeCloudflareSqlSchema } from "./sql-schema.js";
 
 type TrackingRow = Record<string, unknown>;
 

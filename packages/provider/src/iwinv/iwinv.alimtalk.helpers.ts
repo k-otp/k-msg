@@ -1,6 +1,6 @@
 import { KMsgError, KMsgErrorCode, type Template } from "@k-msg/core";
-import { utf8ToBase64 } from "../shared/base64";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
+import { utf8ToBase64 } from "../shared/base64.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 
 export function getSendEndpoint(config: NormalizedIwinvConfig): string {
   const raw = config.sendEndpoint || "/api/v2/send/";

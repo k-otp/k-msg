@@ -1,18 +1,18 @@
-import { hasUndecryptableSecret } from "../crypto/undecryptable-secret";
-import { RetryManager } from "../retry/retry.manager";
-import { validateEndpointUrl } from "../runtime/endpoint-validation";
-import { WebhookHostNotAllowedError } from "../runtime/errors";
+import { hasUndecryptableSecret } from "../crypto/undecryptable-secret.js";
+import { RetryManager } from "../retry/retry.manager.js";
+import { validateEndpointUrl } from "../runtime/endpoint-validation.js";
+import { WebhookHostNotAllowedError } from "../runtime/errors.js";
 import {
   SecurityManager,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "../security/security.manager";
+} from "../security/security.manager.js";
 import type {
   WebhookAttempt,
   WebhookConfig,
   WebhookDelivery,
   WebhookEndpoint,
   WebhookEvent,
-} from "../types/webhook.types";
+} from "../types/webhook.types.js";
 
 /**
  * The secret that signs deliveries to an endpoint: its own, or else the

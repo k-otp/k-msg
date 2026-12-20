@@ -4,16 +4,16 @@ import {
   createStaticKeyResolver,
 } from "@k-msg/core";
 import { SQL } from "bun";
-import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store";
-import type { CloudflareSqlClient } from "../../adapters/cloudflare/sql-client";
-import { buildFieldCryptoMigrationMetaSchemaSql } from "../../adapters/cloudflare/sql-schema";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
+import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store.js";
+import type { CloudflareSqlClient } from "../../adapters/cloudflare/sql-client.js";
+import { buildFieldCryptoMigrationMetaSchemaSql } from "../../adapters/cloudflare/sql-schema.js";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
 import {
   applyFieldCryptoMigration,
   retryFieldCryptoMigration,
   statusFieldCryptoMigration,
-} from "./executor";
-import { planFieldCryptoMigration } from "./planner";
+} from "./executor.js";
+import { planFieldCryptoMigration } from "./planner.js";
 
 // Runs against a real MySQL or MariaDB when KMSG_TEST_MYSQL_URL names one
 // (mysql://user:password@host:port/database), as a user that can create

@@ -10,7 +10,7 @@ import {
   type TemplateProvider,
   type TemplateUpdateInput,
 } from "@k-msg/core";
-import { validateTemplatePayload } from "./template-input";
+import { validateTemplatePayload } from "./template-input.js";
 
 function resolveTemplateInspectionProvider(
   provider: TemplateProvider,

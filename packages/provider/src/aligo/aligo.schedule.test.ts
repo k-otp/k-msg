@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { AligoProvider } from "./provider";
+import { AligoProvider } from "./provider.js";
 
 // Bun's `typeof fetch` also declares `preconnect`, which this stub never uses.
 const fetchStub = globalThis as unknown as {

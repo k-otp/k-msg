@@ -3,7 +3,7 @@ import {
   type SenderNumberCategory,
   type SenderNumberCreateRequest,
   SenderNumberStatus,
-} from "../../types/channel.types";
+} from "../../types/channel.types.js";
 
 export class KakaoSenderNumberManager {
   private senderNumbers: Map<string, SenderNumber> = new Map();

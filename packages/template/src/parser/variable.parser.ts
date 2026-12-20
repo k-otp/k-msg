@@ -1,4 +1,4 @@
-import type { TemplateVariable } from "../types/template.types";
+import type { TemplateVariable } from "../types/template.types.js";
 
 export class VariableParser {
   private static readonly VARIABLE_PATTERN = /#{([^}]+)}/g;

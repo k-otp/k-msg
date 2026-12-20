@@ -7,10 +7,10 @@ import type {
   InsightData,
   MetricData,
   MetricType,
-} from "../types/analytics.types";
-import { InsightEngine } from "./insight.engine";
-import { MetricsCollector } from "./metrics.collector";
-import { ReportGenerator } from "./report.generator";
+} from "../types/analytics.types.js";
+import { InsightEngine } from "./insight.engine.js";
+import { MetricsCollector } from "./metrics.collector.js";
+import { ReportGenerator } from "./report.generator.js";
 
 export class AnalyticsService {
   private config: AnalyticsConfig;

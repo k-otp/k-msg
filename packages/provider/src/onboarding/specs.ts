@@ -1,5 +1,5 @@
 import type { ProviderOnboardingSpec } from "@k-msg/core";
-import { iwinvOnboardingSpec } from "./iwinv";
+import { iwinvOnboardingSpec } from "./iwinv.js";
 
 export const providerOnboardingSpecs: Readonly<
   Record<string, ProviderOnboardingSpec>

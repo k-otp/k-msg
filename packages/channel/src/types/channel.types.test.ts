@@ -4,7 +4,7 @@ import {
   ChannelType,
   SenderNumberCategory,
   SenderNumberCreateRequestSchema,
-} from "./channel.types";
+} from "./channel.types.js";
 
 describe("channel.types schema", () => {
   test("validates email/url/regex boundaries in channel create request", () => {

@@ -13,8 +13,8 @@ import {
   type SenderNumberCreateRequest,
   type SenderNumberFilters,
   SenderNumberStatus,
-} from "../../types/channel.types";
-import { EventEmitter } from "../shared/event-emitter";
+} from "../../types/channel.types.js";
+import { EventEmitter } from "../shared/event-emitter.js";
 
 export interface PaginationOptions {
   page: number;

@@ -5,7 +5,7 @@ prev: false
 title: "KMsgBuilder"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:1563](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1563)
+Defined in: [packages/messaging/src/k-msg.ts:1567](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1567)
 
 Fluent builder for creating KMsg instances.
 
@@ -40,7 +40,7 @@ const kmsg = KMsg.builder()
 
 > **addProvider**(`provider`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1578](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1578)
+Defined in: [packages/messaging/src/k-msg.ts:1582](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1582)
 
 Adds a single provider to the builder.
 
@@ -70,7 +70,7 @@ builder.addProvider(new SolapiProvider({ apiKey: '...', apiSecret: '...' }))
 
 > **addProviders**(...`providers`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1597](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1597)
+Defined in: [packages/messaging/src/k-msg.ts:1601](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1601)
 
 Adds multiple providers to the builder.
 
@@ -103,7 +103,7 @@ builder.addProviders(
 
 > **build**(): [`KMsg`](/en/api/k-msg/src/classes/kmsg/)
 
-Defined in: [packages/messaging/src/k-msg.ts:1695](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1695)
+Defined in: [packages/messaging/src/k-msg.ts:1699](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1699)
 
 Builds and returns a new KMsg instance with the configured settings.
 
@@ -131,7 +131,7 @@ const kmsg = KMsg.builder()
 
 > **withDefaults**(`defaults`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1636](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1636)
+Defined in: [packages/messaging/src/k-msg.ts:1640](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1640)
 
 Sets the defaults configuration.
 
@@ -164,7 +164,7 @@ builder.withDefaults({
 
 > **withHooks**(`hooks`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1655](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1655)
+Defined in: [packages/messaging/src/k-msg.ts:1659](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1659)
 
 Sets the lifecycle hooks.
 
@@ -197,7 +197,7 @@ builder.withHooks({
 
 > **withIdempotency**(`idempotency`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1677](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1677)
+Defined in: [packages/messaging/src/k-msg.ts:1681](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1681)
 
 Sets the idempotency store for sends with an `idempotencyKey`.
 
@@ -221,7 +221,7 @@ this builder for method chaining
 
 > **withPersistence**(`persistence`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1666](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1666)
+Defined in: [packages/messaging/src/k-msg.ts:1670](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1670)
 
 Sets the persistence configuration.
 
@@ -245,7 +245,7 @@ this builder for method chaining
 
 > **withRouting**(`routing`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1617](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1617)
+Defined in: [packages/messaging/src/k-msg.ts:1621](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1621)
 
 Sets the routing configuration.
 

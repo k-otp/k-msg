@@ -3,7 +3,7 @@ import {
   type ChannelCreateRequest,
   ChannelStatus,
   ChannelType,
-} from "../../types/channel.types";
+} from "../../types/channel.types.js";
 
 export class KakaoChannelManager {
   private channels: Map<string, Channel> = new Map();

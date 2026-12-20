@@ -4,10 +4,10 @@ import {
   type WebhookEndpoint,
   type WebhookEvent,
   WebhookEventType,
-} from "../types/webhook.types";
-import type { HttpClient } from "./webhook.dispatcher";
-import { WebhookDispatcher } from "./webhook.dispatcher";
-import { WebhookRegistry } from "./webhook.registry";
+} from "../types/webhook.types.js";
+import type { HttpClient } from "./webhook.dispatcher.js";
+import { WebhookDispatcher } from "./webhook.dispatcher.js";
+import { WebhookRegistry } from "./webhook.registry.js";
 
 function createConfig(
   patch: Partial<FieldCryptoConfig> = {},

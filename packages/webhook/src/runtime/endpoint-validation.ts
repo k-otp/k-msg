@@ -1,4 +1,4 @@
-import type { WebhookRuntimeSecurityOptions } from "./types";
+import type { WebhookRuntimeSecurityOptions } from "./types.js";
 
 export interface EndpointValidationOptions {
   allowPrivateHosts: boolean;

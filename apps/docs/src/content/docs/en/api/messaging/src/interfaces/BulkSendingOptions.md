@@ -5,7 +5,7 @@ prev: false
 title: "BulkSendingOptions"
 ---
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:84](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L84)
+Defined in: [packages/messaging/src/types/message.runtime.ts:85](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L85)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:84](https://github.
 
 > `optional` **batchDelay?**: `number`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:88](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L88)
+Defined in: [packages/messaging/src/types/message.runtime.ts:89](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L89)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:88](https://github.
 
 > `optional` **batchSize?**: `number`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:87](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L87)
+Defined in: [packages/messaging/src/types/message.runtime.ts:88](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L88)
 
 ***
 
@@ -81,7 +81,7 @@ Defined in: [packages/messaging/src/types/message.schema.ts:27](https://github.c
 
 > `optional` **from?**: `string`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:85](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L85)
+Defined in: [packages/messaging/src/types/message.runtime.ts:86](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L86)
 
 ***
 
@@ -89,7 +89,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:85](https://github.
 
 > `optional` **maxConcurrency?**: `number`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:89](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L89)
+Defined in: [packages/messaging/src/types/message.runtime.ts:90](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L90)
 
 ***
 
@@ -109,7 +109,7 @@ Defined in: [packages/messaging/src/types/message.schema.ts:25](https://github.c
 
 > `optional` **retryOptions?**: `Partial`\<[`RetryOptions`](/en/api/core/src/interfaces/retryoptions/)\>
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:90](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L90)
+Defined in: [packages/messaging/src/types/message.runtime.ts:91](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L91)
 
 ***
 
@@ -117,7 +117,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:90](https://github.
 
 > `optional` **senderNumber?**: `string`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:86](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L86)
+Defined in: [packages/messaging/src/types/message.runtime.ts:87](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L87)
 
 ***
 

@@ -7,7 +7,7 @@ title: "createAwsKmsKeyResolver"
 
 > **createAwsKmsKeyResolver**(`options`): [`KeyResolver`](/en/api/core/src/interfaces/keyresolver/)
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L25)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:29](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L29)
 
 ## Parameters
 
