@@ -66,13 +66,19 @@
     "dist/**/*.mjs",
     "dist/**/*.d.ts",
     "dist/**/*.d.cts",
-    "README.md"
+    "README.md",
+    "README_ko.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/k-otp/k-msg.git"
   },
-  "homepage": "https://github.com/k-otp/k-msg",
+  "homepage": "https://k-msg.and.guide",
   "bugs": {
     "url": "https://github.com/k-otp/k-msg/issues"
   },

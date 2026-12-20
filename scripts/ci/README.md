@@ -178,11 +178,40 @@ sources carry explicit `.js` extensions, which Biome's `useImportExtensions`
 rule enforces under `packages/*/src`, so the emitted declarations resolve
 under node16/nodenext.
 
+## `package-metadata.test.mjs`
+
+Checks the metadata that every published package shares. A package is
+published when its `package.json` under `packages/` or `apps/` is not
+`"private": true` (today the eight libraries and `@k-msg/cli`).
+
+- Script path: `scripts/ci/package-metadata.test.mjs` (`node --test`)
+- Canonical gate: `bun run check:package-artifacts` (included in `check:ci`)
+- Enforces:
+  - the root `LICENSE` is the MIT license, and every manifest declares
+    `"license": "MIT"`
+  - every published package directory holds a byte-identical copy of the
+    root `LICENSE`. npm and `bun pm pack` only ship a license file that sits in
+    the package directory, and committed copies keep the tarball independent
+    of pack-time lifecycle scripts, which `bun pm pack`, `npm pack` and
+    `npm publish <tarball>` do not all run the same way. After changing the
+    root `LICENSE`, copy it again:
+    `for d in packages/*/ apps/cli/; do cp LICENSE "$d"; done`
+  - `files` lists `README.md`, `CHANGELOG.md`, `LICENSE`, and `README_ko.md`
+    where it exists, and `npm pack --dry-run` (every package) and
+    `bun pm pack --dry-run` (the libraries, which `scripts/publish-oidc.sh`
+    packs with Bun) include them
+  - every published package declares the same `engines.node` range, which
+    `check-engines-floor.mjs` then tests
+  - `homepage` in the root and every published `package.json` is
+    `https://k-msg.and.guide`
+
 ## `check-engines-floor.mjs`
 
 Loads every `import` export of each publishable package that declares
-`engines.node` (currently `@k-msg/webhook`, `>=20.19.0`) on that floor
+`engines.node` (every package under `packages/`, `>=20.19.0`) on that floor
 version, since `check:package-artifacts` runs on the current Node only.
+`@k-msg/cli` declares the same range but has no exports; its `bin` launcher
+is not loaded here.
 
 - Script path: `scripts/ci/check-engines-floor.mjs`
 - CI steps: `Setup Node at the engines floor` and `Load ESM exports on the
