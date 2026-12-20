@@ -9,7 +9,7 @@
  * `--check` fails when the committed file is out of date (run by
  * `scripts/docs/run-generate.ts --check` in `docs:check`).
  */
-import { access, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { KMSG_MESSAGE_TYPES } from "../../packages/core/src/types/message";
 import { providerOnboardingSpecs } from "../../packages/provider/src/onboarding/specs";
@@ -61,30 +61,54 @@ function urlFor(locale: Locale, slug: string): string {
   return `${siteUrl}${locale === "ko" ? "" : "/en"}/${slug}/`;
 }
 
-async function exists(file: string): Promise<boolean> {
-  try {
-    await access(file);
-    return true;
-  } catch {
-    return false;
+/**
+ * Content files of a locale by slug, derived the way Starlight derives them:
+ * the path without extension, `index` dropped, lowercased (`api/README.md` is
+ * `/en/api/readme/`). Looking pages up here instead of probing file names
+ * keeps the result the same on case-sensitive and case-insensitive disks.
+ */
+const slugIndexes = new Map<Locale, Promise<Map<string, string>>>();
+
+async function walkMarkdown(dir: string, output: string[]): Promise<void> {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walkMarkdown(full, output);
+    else if (/\.mdx?$/i.test(entry.name)) output.push(full);
   }
 }
 
-async function resolvePageFile(locale: Locale, slug: string): Promise<string> {
-  const base = path.join(localeRoot(locale), slug);
-  const candidates = [
-    `${base}.md`,
-    `${base}.mdx`,
-    path.join(base, "index.md"),
-    path.join(base, "index.mdx"),
-  ];
-  for (const candidate of candidates) {
-    if (await exists(candidate)) return candidate;
+function slugIndex(locale: Locale): Promise<Map<string, string>> {
+  let index = slugIndexes.get(locale);
+  if (!index) {
+    index = (async () => {
+      const root = localeRoot(locale);
+      const files: string[] = [];
+      await walkMarkdown(root, files);
+      const slugs = new Map<string, string>();
+      for (const file of files) {
+        const relative = toPosix(path.relative(root, file));
+        // The Korean root locale holds the `en/` tree; skip it there.
+        if (locale === "ko" && relative.startsWith("en/")) continue;
+        const slug = relative
+          .replace(/\.mdx?$/i, "")
+          .replace(/(^|\/)index$/i, "")
+          .toLowerCase();
+        slugs.set(slug, file);
+      }
+      return slugs;
+    })();
+    slugIndexes.set(locale, index);
   }
+  return index;
+}
+
+async function resolvePageFile(locale: Locale, slug: string): Promise<string> {
+  const file = (await slugIndex(locale)).get(slug.toLowerCase());
+  if (file) return file;
   throw new Error(
-    `llms.txt links to /${locale === "ko" ? "" : "en/"}${slug}/, but none of these exist:\n${candidates
-      .map((candidate) => `- ${toPosix(path.relative(repoRoot, candidate))}`)
-      .join("\n")}`,
+    `llms.txt links to /${locale === "ko" ? "" : "en/"}${slug}/, but no content file under ${toPosix(
+      path.relative(repoRoot, localeRoot(locale)),
+    )} has that slug`,
   );
 }
 
