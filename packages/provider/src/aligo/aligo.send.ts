@@ -7,6 +7,7 @@ import {
   type SendOptions,
   type SendResult,
 } from "@k-msg/core";
+import { resolveRecipient, resolveSender } from "../shared/phone.js";
 import {
   fillTemplatePlaceholders,
   findMissingTemplateVariables,
@@ -66,8 +67,8 @@ async function sendSMS(
   ctx: AligoRuntimeContext,
   options: Extract<SendOptions, { type: "SMS" | "LMS" | "MMS" }>,
 ): Promise<Result<SendResult, KMsgError>> {
-  const sender = options.from || ctx.config.sender || "";
-  if (!sender) {
+  const senderInput = options.from || ctx.config.sender || "";
+  if (!senderInput) {
     return fail(
       new KMsgError(
         KMsgErrorCode.INVALID_REQUEST,
@@ -76,12 +77,19 @@ async function sendSMS(
       ),
     );
   }
+  const resolvedSender = resolveSender(senderInput, ctx.providerId);
+  if (resolvedSender.isFailure) return resolvedSender;
+  const sender = resolvedSender.value;
+  const recipient = resolveRecipient(options, ctx.providerId, {
+    domesticOnly: true,
+  });
+  if (recipient.isFailure) return recipient;
 
   const body: AligoSMSRequest = {
     key: ctx.config.apiKey,
     user_id: ctx.config.userId,
     sender,
-    receiver: options.to,
+    receiver: recipient.value,
     msg: options.text,
     msg_type: options.type,
     title: options.subject,
@@ -204,8 +212,8 @@ async function sendAlimTalk(
     );
   }
 
-  const sender = options.from || ctx.config.sender || "";
-  if (!sender) {
+  const senderInput = options.from || ctx.config.sender || "";
+  if (!senderInput) {
     return fail(
       new KMsgError(
         KMsgErrorCode.INVALID_REQUEST,
@@ -214,6 +222,13 @@ async function sendAlimTalk(
       ),
     );
   }
+  const resolvedSender = resolveSender(senderInput, ctx.providerId);
+  if (resolvedSender.isFailure) return resolvedSender;
+  const sender = resolvedSender.value;
+  const recipient = resolveRecipient(options, ctx.providerId, {
+    domesticOnly: true,
+  });
+  if (recipient.isFailure) return recipient;
 
   const templateId = options.templateId;
   if (!templateId || templateId.length === 0) {
@@ -235,7 +250,7 @@ async function sendAlimTalk(
     senderkey: senderKey,
     tpl_code: templateId,
     sender,
-    receiver_1: options.to,
+    receiver_1: recipient.value,
     subject_1: "알림톡",
     message_1: message.value,
     testMode: ctx.config.testMode ? "Y" : "N",
@@ -337,8 +352,8 @@ async function sendFriendTalk(
     );
   }
 
-  const sender = options.from || ctx.config.sender || "";
-  if (!sender) {
+  const senderInput = options.from || ctx.config.sender || "";
+  if (!senderInput) {
     return fail(
       new KMsgError(
         KMsgErrorCode.INVALID_REQUEST,
@@ -347,13 +362,20 @@ async function sendFriendTalk(
       ),
     );
   }
+  const resolvedSender = resolveSender(senderInput, ctx.providerId);
+  if (resolvedSender.isFailure) return resolvedSender;
+  const sender = resolvedSender.value;
+  const recipient = resolveRecipient(options, ctx.providerId, {
+    domesticOnly: true,
+  });
+  if (recipient.isFailure) return recipient;
 
   const body: Record<string, unknown> = {
     apikey: ctx.config.apiKey,
     userid: ctx.config.userId,
     senderkey: senderKey,
     sender,
-    receiver_1: options.to,
+    receiver_1: recipient.value,
     subject_1: "친구톡",
     message_1: options.text,
     testMode: ctx.config.testMode ? "Y" : "N",

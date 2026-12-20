@@ -117,6 +117,40 @@ if (estimateSmsBytes(text) > 2_000) {
 }
 ```
 
+## 전화번호
+
+`send()`는 provider를 고르기 전에 `to`와 (값이 있으면) `from`을 정규화하므로, 모든 provider가 같은 번호를 받습니다. 공백, 하이픈, 점, 괄호를 지우고, 전각 숫자를 바꾸고, 한국 국제 형식을 국내 형식으로 바꿉니다. `+82 10-1234-5678`, `82-10-1234-5678`, `+82 010 1234 5678`은 모두 `01012345678`이 됩니다. 빈 `from`은 지워지므로 provider에 설정된 발신번호가 쓰입니다.
+
+정규화 후 허용하는 번호:
+
+| 형식         | 패턴                                 | `to` | `from` |
+| ------------ | ------------------------------------ | ---- | ------ |
+| 휴대전화     | `01[016789]` + 7–8자리               | 허용 | 허용   |
+| 서울 유선    | `02` + 7–8자리                       | 허용 | 허용   |
+| 그 밖의 유선 | `0[3-6][1-5]` + 7–8자리              | 허용 | 허용   |
+| 대표번호     | `15XX`/`16XX`/`18XX` + 4자리 (8자리) | 불가 | 허용   |
+| 인터넷전화   | `070` + 7–8자리                      | 불가 | 허용   |
+| 평생번호     | `050X` + 7–8자리                     | 불가 | 허용   |
+
+팩스 번호는 050X나 070 번호인 경우가 많으므로 `FAX`의 수신번호는 `from` 열을 따릅니다.
+
+그 밖의 번호는 provider를 호출하기 전에 `send()`가 `KMsgError` `INVALID_REQUEST`로 실패합니다. `details.field`는 `"to"` 또는 `"from"`이고, `details.reason`은 `EMPTY`, `INVALID_CHARACTERS`, `INVALID_FORMAT`, `SENDER_ONLY_NUMBER`(대표번호, 070, 050X 번호를 `to`로 쓴 경우), `UNSUPPORTED_COUNTRY` 중 하나입니다. 메시지에는 번호가 들어가지 않습니다. 이 실패는 어느 provider도 받지 않는 발송과 같은 방식으로 알려집니다. `onBeforeSend`가 실행된 뒤 `onError`와 `onFinal`이 호출됩니다. 대량 발송에서는 그 항목만 실패합니다.
+
+국제 번호: 국가번호가 82가 아닌 `+` 번호는 `UNSUPPORTED_COUNTRY`로 실패합니다. SOLAPI는 해외로 보낼 수 있습니다. 타입을 지정한 발송에 `options.country`(예: `"1"`)를 주면 `to`는 4–14자리 숫자인지만 검사하고 국내 번호 부분만 보냅니다(`country: "1"`과 `+1 415-555-0100`은 `4155550100`이 됩니다). IWINV와 Aligo는 한국 번호로만 보내므로, 이런 발송은 요청 전에 `UNSUPPORTED_COUNTRY`로 거절합니다. SOLAPI의 `defaultCountry`가 82가 아니어도 `KMsg`는 이를 알 수 없으니, 발송마다 `options.country`를 지정하세요.
+
+`@k-msg/core`의 `normalizePhoneNumber()`도 같은 규칙을 적용하므로, 예를 들어 입력 폼을 검사할 때 쓸 수 있습니다:
+
+```ts
+import { normalizePhoneNumber } from "@k-msg/core";
+
+normalizePhoneNumber("+82 10-1234-5678");
+// { ok: true, value: "01012345678", type: "mobile", country: "82" }
+normalizePhoneNumber("1588-1234", { kind: "sender" });
+// { ok: true, value: "15881234", type: "representative", country: "82" }
+normalizePhoneNumber("1588-1234");
+// { ok: false, reason: "SENDER_ONLY_NUMBER", message: "..." }
+```
+
 ## 라우팅
 
 `routing.byType`으로 메시지 타입별 provider를 정할 수 있습니다. provider 자격 증명 없이 라우팅을 시험하려면 `MockProvider`마다 다른 id를 주세요:

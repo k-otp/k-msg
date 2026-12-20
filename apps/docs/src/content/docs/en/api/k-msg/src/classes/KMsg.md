@@ -5,7 +5,7 @@ prev: false
 title: "KMsg"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:288](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L288)
+Defined in: [packages/messaging/src/k-msg.ts:292](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L292)
 
 High-level messaging facade for sending messages through configured providers.
 
@@ -83,7 +83,7 @@ await kmsg.send({
 
 > **new KMsg**(`config`): `KMsg`
 
-Defined in: [packages/messaging/src/k-msg.ts:316](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L316)
+Defined in: [packages/messaging/src/k-msg.ts:320](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L320)
 
 Creates a new KMsg instance with the specified configuration.
 
@@ -119,7 +119,7 @@ const kmsg = new KMsg({
 
 > **healthCheck**(): `Promise`\<\{ `healthy`: `boolean`; `issues`: `string`[]; `providers`: `Record`\<`string`, [`ProviderHealthStatus`](/en/api/core/src/interfaces/providerhealthstatus/)\>; \}\>
 
-Defined in: [packages/messaging/src/k-msg.ts:414](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L414)
+Defined in: [packages/messaging/src/k-msg.ts:418](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L418)
 
 Performs a health check on all configured providers.
 
@@ -152,7 +152,7 @@ if (!health.healthy) {
 
 > **send**(`input`, `request?`): `Promise`\<[`Result`](/en/api/core/src/type-aliases/result/)\<[`SendResult`](/en/api/core/src/interfaces/sendresult/), [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>\>
 
-Defined in: [packages/messaging/src/k-msg.ts:508](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L508)
+Defined in: [packages/messaging/src/k-msg.ts:512](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L512)
 
 Sends a single message and returns a Result.
 
@@ -230,7 +230,7 @@ const result = await kmsg.send(
 
 > **send**(`input`, `request?`): `Promise`\<[`BatchSendResult`](/en/api/messaging/src/interfaces/batchsendresult/)\>
 
-Defined in: [packages/messaging/src/k-msg.ts:512](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L512)
+Defined in: [packages/messaging/src/k-msg.ts:516](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L516)
 
 Sends a single message and returns a Result.
 
@@ -310,7 +310,7 @@ const result = await kmsg.send(
 
 > **sendOrThrow**(`input`, `request?`): `Promise`\<[`SendResult`](/en/api/core/src/interfaces/sendresult/)\>
 
-Defined in: [packages/messaging/src/k-msg.ts:553](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L553)
+Defined in: [packages/messaging/src/k-msg.ts:557](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L557)
 
 Sends a single message and throws on failure.
 
@@ -363,7 +363,7 @@ try {
 
 > `static` **builder**(): [`KMsgBuilder`](/en/api/messaging/src/classes/kmsgbuilder/)
 
-Defined in: [packages/messaging/src/k-msg.ts:391](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L391)
+Defined in: [packages/messaging/src/k-msg.ts:395](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L395)
 
 Creates a new fluent builder for constructing KMsg instances.
 
@@ -392,7 +392,7 @@ const kmsg = KMsg.builder()
 
 > `static` **create**(`config`): `KMsg`
 
-Defined in: [packages/messaging/src/k-msg.ts:370](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L370)
+Defined in: [packages/messaging/src/k-msg.ts:374](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L374)
 
 Creates a KMsg instance with the specified configuration.
 

@@ -5,7 +5,7 @@ prev: false
 title: "KMsgConfig"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:162](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L162)
+Defined in: [packages/messaging/src/k-msg.ts:166](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L166)
 
 Configuration object for initializing a KMsg instance.
 
@@ -35,7 +35,7 @@ const config: KMsgConfig = {
 
 > `optional` **defaults?**: [`KMsgDefaultsConfig`](/en/api/k-msg/src/interfaces/kmsgdefaultsconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:177](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L177)
+Defined in: [packages/messaging/src/k-msg.ts:181](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L181)
 
 Optional defaults applied to outgoing messages.
 
@@ -45,7 +45,7 @@ Optional defaults applied to outgoing messages.
 
 > `optional` **hooks?**: [`KMsgHooks`](/en/api/messaging/src/interfaces/kmsghooks/)
 
-Defined in: [packages/messaging/src/k-msg.ts:183](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L183)
+Defined in: [packages/messaging/src/k-msg.ts:187](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L187)
 
 Optional lifecycle hooks for send operations.
 Hooks are called at various stages: before send, on success, on error, and on completion.
@@ -56,7 +56,7 @@ Hooks are called at various stages: before send, on success, on error, and on co
 
 > `optional` **idempotency?**: [`KMsgIdempotencyConfig`](/en/api/messaging/src/interfaces/kmsgidempotencyconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:208](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L208)
+Defined in: [packages/messaging/src/k-msg.ts:212](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L212)
 
 Makes sends with an `idempotencyKey` idempotent. A second send with the
 same key within `ttlMs` (24 hours by default) returns the first send's
@@ -74,7 +74,7 @@ sent. Use a store shared by every instance that sends.
 
 > `optional` **persistence?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L192)
+Defined in: [packages/messaging/src/k-msg.ts:196](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L196)
 
 Optional persistence configuration for message storage.
 - `none`: No persistence (default)
@@ -96,7 +96,7 @@ Optional persistence configuration for message storage.
 
 > **providers**: [`Provider`](/en/api/core/src/interfaces/provider/)[]
 
-Defined in: [packages/messaging/src/k-msg.ts:167](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L167)
+Defined in: [packages/messaging/src/k-msg.ts:171](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L171)
 
 Array of provider instances to use for sending messages.
 At least one provider is required.
@@ -107,6 +107,6 @@ At least one provider is required.
 
 > `optional` **routing?**: [`KMsgRoutingConfig`](/en/api/k-msg/src/interfaces/kmsgroutingconfig/)
 
-Defined in: [packages/messaging/src/k-msg.ts:172](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L172)
+Defined in: [packages/messaging/src/k-msg.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L176)
 
 Optional routing configuration for provider selection.

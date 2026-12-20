@@ -7,4 +7,4 @@ title: "MessageRequestType"
 
 > **MessageRequestType** = `z.infer`\<*typeof* [`MessageRequestSchema`](/en/api/messaging/src/variables/messagerequestschema/)\>
 
-Defined in: [packages/messaging/src/types/message.schema.ts:89](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L89)
+Defined in: [packages/messaging/src/types/message.schema.ts:103](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L103)

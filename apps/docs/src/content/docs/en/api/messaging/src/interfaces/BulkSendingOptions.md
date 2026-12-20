@@ -33,7 +33,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:88](https://github.
 
 > `optional` **deduplication?**: `object`
 
-Defined in: [packages/messaging/src/types/message.schema.ts:35](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L35)
+Defined in: [packages/messaging/src/types/message.schema.ts:49](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L49)
 
 #### enabled
 
@@ -53,7 +53,7 @@ Defined in: [packages/messaging/src/types/message.schema.ts:35](https://github.c
 
 > `optional` **failover?**: `object`
 
-Defined in: [packages/messaging/src/types/message.schema.ts:27](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L27)
+Defined in: [packages/messaging/src/types/message.schema.ts:41](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L41)
 
 #### enabled
 
@@ -97,7 +97,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:90](https://github.
 
 > `optional` **priority?**: `"high"` \| `"low"` \| `"normal"`
 
-Defined in: [packages/messaging/src/types/message.schema.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L25)
+Defined in: [packages/messaging/src/types/message.schema.ts:39](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L39)
 
 #### Inherited from
 
@@ -125,7 +125,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:87](https://github.
 
 > `optional` **tracking?**: `object`
 
-Defined in: [packages/messaging/src/types/message.schema.ts:41](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L41)
+Defined in: [packages/messaging/src/types/message.schema.ts:55](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L55)
 
 #### enabled
 
@@ -145,7 +145,7 @@ Defined in: [packages/messaging/src/types/message.schema.ts:41](https://github.c
 
 > `optional` **ttl?**: `number`
 
-Defined in: [packages/messaging/src/types/message.schema.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L26)
+Defined in: [packages/messaging/src/types/message.schema.ts:40](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.schema.ts#L40)
 
 #### Inherited from
 

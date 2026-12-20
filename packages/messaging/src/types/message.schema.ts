@@ -1,3 +1,4 @@
+import { normalizePhoneNumber } from "@k-msg/core";
 import { z } from "zod/mini";
 import { MessageStatus } from "./message.runtime.js";
 
@@ -6,8 +7,21 @@ export const VariableMapSchema = z.record(
   z.union([z.string(), z.number(), z.date()]),
 );
 
+/**
+ * `phoneNumber` follows the recipient rules `KMsg.send()` applies
+ * (`normalizePhoneNumber` from `@k-msg/core`): a Korean mobile or landline
+ * number, formatted or not. The value is not rewritten; `KMsg` normalizes it
+ * when it sends.
+ */
 export const RecipientSchema = z.object({
-  phoneNumber: z.string().check(z.regex(/^[0-9]{10,11}$/)),
+  phoneNumber: z
+    .string()
+    .check(
+      z.refine(
+        (value) => normalizePhoneNumber(value).ok,
+        "phoneNumber must be a Korean mobile or landline number",
+      ),
+    ),
   variables: z.optional(VariableMapSchema),
   metadata: z.optional(z.record(z.string(), z.unknown())),
 });

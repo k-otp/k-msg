@@ -415,7 +415,7 @@ describe("KMsg", () => {
 
     const batchInput: SendInput[] = Array.from({ length: 51 }, (_, index) => ({
       type: "SMS",
-      to: `0103333000${index}`,
+      to: `0103333${String(index).padStart(4, "0")}`,
       text: `Message ${index}`,
       messageId: `default-${index}`,
     }));

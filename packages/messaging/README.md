@@ -129,6 +129,40 @@ if (estimateSmsBytes(text) > 2_000) {
 }
 ```
 
+## Phone Numbers
+
+`send()` normalizes `to` and, when it is set, `from` before it picks a provider, so every provider gets the same number. It removes spaces, hyphens, dots and parentheses, converts full-width digits, and turns the Korean international form into the domestic one: `+82 10-1234-5678`, `82-10-1234-5678` and `+82 010 1234 5678` all become `01012345678`. A blank `from` is dropped so the provider's configured sender applies.
+
+Accepted numbers, after normalization:
+
+| Format          | Pattern                                    | `to` | `from` |
+| --------------- | ------------------------------------------ | ---- | ------ |
+| Mobile          | `01[016789]` + 7–8 digits                  | yes  | yes    |
+| Seoul landline  | `02` + 7–8 digits                          | yes  | yes    |
+| Other landline  | `0[3-6][1-5]` + 7–8 digits                 | yes  | yes    |
+| Representative  | `15XX`/`16XX`/`18XX` + 4 digits (8 digits) | no   | yes    |
+| Internet phone  | `070` + 7–8 digits                         | no   | yes    |
+| Personal number | `050X` + 7–8 digits                        | no   | yes    |
+
+A `FAX` recipient follows the `from` column, since fax numbers are often 050X or 070 numbers.
+
+Any other number fails `send()` with `KMsgError` `INVALID_REQUEST` before a provider is called. `details.field` is `"to"` or `"from"` and `details.reason` is one of `EMPTY`, `INVALID_CHARACTERS`, `INVALID_FORMAT`, `SENDER_ONLY_NUMBER` (a representative, 070 or 050X number as `to`) or `UNSUPPORTED_COUNTRY`; the message never contains the number. The failure is reported like a send no provider can take: `onBeforeSend` runs, then `onError` and `onFinal`. In a batch only that item fails.
+
+International numbers: a `+` number with a country code other than 82 fails with `UNSUPPORTED_COUNTRY`. SOLAPI can send abroad: set `options.country` (for example `"1"`) on a typed send, and `to` is then checked only for 4–14 digits and sent as the national number (`+1 415-555-0100` with `country: "1"` becomes `4155550100`). IWINV and Aligo send only to Korean numbers and refuse such a send with `UNSUPPORTED_COUNTRY` before any request. A SOLAPI `defaultCountry` other than 82 is not visible to `KMsg`; set `options.country` on each send instead.
+
+`normalizePhoneNumber()` from `@k-msg/core` applies the same rules, for example to check input in a form:
+
+```ts
+import { normalizePhoneNumber } from "@k-msg/core";
+
+normalizePhoneNumber("+82 10-1234-5678");
+// { ok: true, value: "01012345678", type: "mobile", country: "82" }
+normalizePhoneNumber("1588-1234", { kind: "sender" });
+// { ok: true, value: "15881234", type: "representative", country: "82" }
+normalizePhoneNumber("1588-1234");
+// { ok: false, reason: "SENDER_ONLY_NUMBER", message: "..." }
+```
+
 ## Routing
 
 ```ts

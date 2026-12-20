@@ -31,14 +31,6 @@ export function parseDate(value: unknown): Date | undefined {
   return date;
 }
 
-export function normalizePhoneNumber(phone: string): string {
-  const trimmed = phone.trim();
-  if (trimmed.startsWith("+")) {
-    return `+${trimmed.slice(1).replace(/\D/g, "")}`;
-  }
-  return trimmed.replace(/\D/g, "");
-}
-
 export function stringifyVariables(
   variables: MessageVariables | undefined,
 ): Record<string, string> {
