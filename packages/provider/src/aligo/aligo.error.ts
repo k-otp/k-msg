@@ -1,5 +1,10 @@
 import { KMsgError, KMsgErrorCode } from "@k-msg/core";
+import { sanitizeProviderMessage } from "../shared/redact.js";
 import { isObjectRecord } from "../shared/type-guards.js";
+
+// Aligo's error text can echo the receiver or sender number, and these errors
+// are commonly logged or serialized, so the text is redacted (phone-like digit
+// runs become `***`, control characters go, and it is cut to 500 characters).
 
 export function mapAligoKakaoError(
   error: unknown,
@@ -8,7 +13,10 @@ export function mapAligoKakaoError(
   if (error instanceof KMsgError) return error;
   return new KMsgError(
     KMsgErrorCode.PROVIDER_ERROR,
-    error instanceof Error ? error.message : String(error),
+    sanitizeProviderMessage(
+      error instanceof Error ? error.message : String(error),
+      "Unknown Aligo error",
+    ),
     { providerId },
   );
 }
@@ -23,14 +31,16 @@ export function mapAligoError(error: unknown, providerId: string): KMsgError {
       ? String(resultCodeRaw)
       : "UNKNOWN";
 
-  const message =
+  const message = sanitizeProviderMessage(
     typeof record.message === "string" && record.message.length > 0
       ? record.message
       : typeof record.msg === "string" && record.msg.length > 0
         ? record.msg
         : error instanceof Error
           ? error.message
-          : "Unknown Aligo error";
+          : undefined,
+    "Unknown Aligo error",
+  );
 
   let code: KMsgErrorCode = KMsgErrorCode.PROVIDER_ERROR;
 

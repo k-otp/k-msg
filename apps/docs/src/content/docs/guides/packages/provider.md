@@ -132,6 +132,16 @@ ALIMTALK의 `failover`는 `@k-msg/core`에서 표준화되어 있지만 provider
 | `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle` (`RCS_TPL`만) | none (native로 처리)            |
 | `solapi` | 매핑하지 않음, SOLAPI 자체 대체발송은 `rcs.disableSms`를 따름        | `FAILOVER_UNSUPPORTED_PROVIDER` |
 
+## Provider 에러의 전화번호
+
+`iwinv`, `solapi`, `aligo`는 provider 에러를 `KMsgError`로 옮기기 전에 전화번호를 가립니다. 애플리케이션은 이 에러를 로그로 남기거나 직렬화(`toJSON()`)하는 경우가 많기 때문입니다.
+
+- `message`, `providerErrorText`, `details`의 문자열 필드(SOLAPI `errorMessage`, `validationErrors`, 실패한 메시지의 `statusMessage`)에 담긴 provider 텍스트에서 9자리 이상 숫자열(`-`, `.`, 공백, 괄호로 구분되거나 `+`로 시작하는 경우 포함)은 `***`로 바뀝니다. 제어 문자는 공백이 되고, 텍스트는 500자로 잘립니다.
+- 구조화된 데이터의 전화번호 필드(SOLAPI `failedMessageList[].to`/`from`, `details.raw`의 Aligo `receiver_1`/`sender`)는 길이와 상관없이 `***`가 됩니다.
+- 코드, 개수, ID(`statusCode`, `totalCount`, `messageId`, `accountId`, Aligo `mid`)는 그대로 둡니다.
+
+provider 텍스트는 여전히 메시지의 다른 내용(예: 차단된 단어)을 담을 수 있으므로 민감한 정보로 다루세요.
+
 ## 사용 예시 (KMsg와 함께)
 
 ```ts
