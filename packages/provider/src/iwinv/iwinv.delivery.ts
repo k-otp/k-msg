@@ -28,8 +28,8 @@ import {
   buildSmsSecretHeader,
   canSendSmsV2,
   mapSmsV2HistoryStatus,
-  normalizePhoneNumber,
   resolveSmsBaseUrl,
+  toIwinvPhoneDigits,
 } from "./iwinv.sms.helpers.js";
 import {
   addDays,
@@ -76,7 +76,7 @@ export async function getAlimTalkDeliveryStatus(params: {
     );
   }
 
-  const to = normalizePhoneNumber(query.to);
+  const to = toIwinvPhoneDigits(query.to);
   if (!to) {
     return fail(
       new KMsgError(KMsgErrorCode.INVALID_REQUEST, "to is required", {
@@ -237,7 +237,7 @@ export async function getSmsV2DeliveryStatus(params: {
     );
   }
 
-  const to = normalizePhoneNumber(query.to);
+  const to = toIwinvPhoneDigits(query.to);
   if (!to) {
     return fail(
       new KMsgError(KMsgErrorCode.INVALID_REQUEST, "to is required", {

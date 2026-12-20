@@ -107,6 +107,7 @@
     "ttsc": "catalog:",
     "typescript": "catalog:",
     "@types/bun": "catalog:",
+    "@k-msg/provider": "workspace:*",
     "drizzle-orm": "0.45.4"
   },
   "peerDependencies": {

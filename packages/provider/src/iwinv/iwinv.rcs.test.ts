@@ -229,7 +229,7 @@ describe("IWINV RCS send", () => {
       { senderNumber: undefined },
       "from is required for RCS_TPL",
     ],
-    ["no recipient", rcs({ to: "" }), {}, "to is required"],
+    ["no recipient", rcs({ to: "" }), {}, "Invalid recipient (to)"],
   ] as const)(
     "refuses a send with %s before calling IWINV",
     async (_label, options, config, text) => {

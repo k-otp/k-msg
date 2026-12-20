@@ -842,7 +842,7 @@ describe("SolapiProvider (SendOptions-based)", () => {
     expect(international.isSuccess).toBe(true);
     expect(calls.sendOne[0]?.message?.to).toBe("01012345678");
     expect(calls.sendOne[0]?.message?.from).toBe("021234567");
-    expect(calls.sendOne[1]?.message?.to).toBe("+821012345678");
+    expect(calls.sendOne[1]?.message?.to).toBe("01012345678");
   });
 
   test("getBalance maps SOLAPI balance response", async () => {

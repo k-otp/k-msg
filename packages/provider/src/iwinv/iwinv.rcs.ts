@@ -14,6 +14,7 @@ import {
 } from "@k-msg/core";
 import { utf8ToBase64 } from "../shared/base64.js";
 import { safeParseJson, toRecordOrFallback } from "../shared/http-json.js";
+import { resolveRecipient, resolveSender } from "../shared/phone.js";
 import {
   fetchWithProviderContext,
   toProviderTransportError,
@@ -26,7 +27,7 @@ import {
   toIwinvProviderText,
   toIwinvSendError,
 } from "./iwinv.send-error.js";
-import { normalizePhoneNumber } from "./iwinv.sms.helpers.js";
+import { toIwinvPhoneDigits } from "./iwinv.sms.helpers.js";
 import { formatIwinvDate, parseIwinvDateTime } from "./iwinv.time.js";
 
 export type IwinvRcsSendOptions = RcsTemplateSendOptions & { type: "RCS_TPL" };
@@ -359,21 +360,25 @@ export async function sendRcs(params: {
     );
   }
 
-  const to = normalizePhoneNumber(options.to);
-  if (!to) return invalid(providerId, "to is required");
+  const recipient = resolveRecipient(options, providerId, {
+    domesticOnly: true,
+  });
+  if (recipient.isFailure) return recipient;
+  const to = recipient.value;
 
-  const callback = normalizePhoneNumber(
+  const callbackNumber =
     trimmedText(options.from) ??
-      trimmedText(config.rcsSenderNumber) ??
-      trimmedText(config.senderNumber) ??
-      "",
-  );
-  if (!callback) {
+    trimmedText(config.rcsSenderNumber) ??
+    trimmedText(config.senderNumber);
+  if (!callbackNumber) {
     return invalid(
       providerId,
       "from is required for RCS_TPL (options.from, config.rcsSenderNumber or config.senderNumber)",
     );
   }
+  const sender = resolveSender(callbackNumber, providerId);
+  if (sender.isFailure) return sender;
+  const callback = sender.value;
 
   const fallback = resolveRcsFallback(options, providerId);
   if (fallback.isFailure) return fallback;
@@ -623,7 +628,7 @@ export async function getRcsDeliveryStatus(params: {
   if (!providerMessageId) {
     return invalid(providerId, "providerMessageId is required");
   }
-  const to = normalizePhoneNumber(query.to);
+  const to = toIwinvPhoneDigits(query.to);
   if (!to) return invalid(providerId, "to is required");
 
   // A correlation id from `sendRcs`, or else IWINV's own `msgkey`.

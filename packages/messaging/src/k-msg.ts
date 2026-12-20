@@ -29,6 +29,10 @@ import {
   resolveIdempotencyConfig,
 } from "./idempotency/guard.js";
 import type { KMsgIdempotencyConfig } from "./idempotency/types.js";
+import {
+  findPhoneNumberError,
+  normalizeSendPhoneNumbers,
+} from "./phone-input.js";
 import { logFallbackFailure } from "./shared/log-fallback.js";
 import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "./sms-bytes.js";
 import type { BatchSendResult } from "./types/message.types.js";
@@ -567,6 +571,14 @@ export class KMsg {
   ): Promise<Result<SendResult, KMsgError>> {
     const normalized = this.normalizeInput(input);
     return this.withIdempotency(normalized, async (context) => {
+      // An invalid number fails like a send no provider can take: after
+      // onBeforeSend, reported through onError and onFinal.
+      const phoneNumberError = findPhoneNumberError(normalized);
+      if (phoneNumberError) {
+        await this.notifyFailure(context, phoneNumberError);
+        return fail(phoneNumberError);
+      }
+
       const providerResult = this.selectProvider(normalized);
       if (providerResult.isFailure) {
         await this.notifyFailure(context, providerResult.error);
@@ -1058,6 +1070,10 @@ export class KMsg {
 
     for (const [index, input] of inputs.entries()) {
       const normalized = this.normalizeInput(input);
+      // Left to sendSingle, which reports the failure for this item alone.
+      if (findPhoneNumberError(normalized)) {
+        continue;
+      }
       const providerResult = this.selectProvider(normalized);
       if (providerResult.isFailure) {
         continue;
@@ -1287,7 +1303,9 @@ export class KMsg {
         ...(idempotencyKey ? { idempotencyKey } : {}),
         messageId,
       };
-      return normalized as SendOptions & { messageId: string };
+      return normalizeSendPhoneNumbers(normalized) as SendOptions & {
+        messageId: string;
+      };
     }
 
     // Typed options path (SendOptions)
@@ -1302,9 +1320,10 @@ export class KMsg {
     // Interpolate for text-based types when variables exist.
     const interpolated = this.interpolateTextOptions(patched);
     const withFallback = this.prepareFailoverContent(interpolated);
-    return { ...withFallback, messageId } as SendOptions & {
-      messageId: string;
-    };
+    return normalizeSendPhoneNumbers({
+      ...withFallback,
+      messageId,
+    } as SendOptions & { messageId: string });
   }
 
   // Providers send the ALIMTALK and RCS template fallback text as given, so it

@@ -9,6 +9,7 @@ import {
   type SendResult,
 } from "@k-msg/core";
 import { safeParseJson } from "../shared/http-json.js";
+import { resolveRecipient, resolveSender } from "../shared/phone.js";
 import {
   fetchWithProviderContext,
   toProviderNetworkError,
@@ -50,8 +51,8 @@ import {
   mapSmsErrorCode,
   mapSmsResponseMessage,
   normalizeCode,
-  normalizePhoneNumber,
   resolveSmsBaseUrl,
+  toIwinvPhoneDigits,
 } from "./iwinv.sms.helpers.js";
 import { fetchIwinvTemplateContent } from "./iwinv.template-content.js";
 import { formatIwinvDate, formatSmsReserveDate } from "./iwinv.time.js";
@@ -173,14 +174,11 @@ export async function sendAlimTalk(params: {
     ? formatIwinvDate(scheduledAt as Date)
     : undefined;
 
-  const to = normalizePhoneNumber(options.to);
-  if (!to) {
-    return fail(
-      new KMsgError(KMsgErrorCode.INVALID_REQUEST, "to is required", {
-        providerId,
-      }),
-    );
-  }
+  const recipient = resolveRecipient(options, providerId, {
+    domesticOnly: true,
+  });
+  if (recipient.isFailure) return recipient;
+  const to = recipient.value;
 
   const failover = options.failover;
 
@@ -188,9 +186,12 @@ export async function sendAlimTalk(params: {
     (typeof options.from === "string" && options.from.length > 0
       ? options.from
       : config.senderNumber || config.smsSenderNumber) || "";
-  const normalizedSender = senderNumber
-    ? normalizePhoneNumber(senderNumber)
-    : "";
+  let normalizedSender = "";
+  if (senderNumber) {
+    const sender = resolveSender(senderNumber, providerId);
+    if (sender.isFailure) return sender;
+    normalizedSender = sender.value;
+  }
 
   const reSendOverrideRaw =
     typeof options.providerOptions?.reSend === "string"
@@ -211,7 +212,7 @@ export async function sendAlimTalk(params: {
 
   const resendCallbackOverride =
     typeof options.providerOptions?.resendCallback === "string"
-      ? normalizePhoneNumber(options.providerOptions.resendCallback)
+      ? toIwinvPhoneDigits(options.providerOptions.resendCallback)
       : "";
   const resendCallback = resendCallbackOverride || normalizedSender;
 
@@ -585,14 +586,11 @@ export async function sendSmsV2(params: {
     );
   }
 
-  const to = normalizePhoneNumber(options.to);
-  if (!to) {
-    return fail(
-      new KMsgError(KMsgErrorCode.INVALID_REQUEST, "to is required", {
-        providerId,
-      }),
-    );
-  }
+  const recipient = resolveRecipient(options, providerId, {
+    domesticOnly: true,
+  });
+  if (recipient.isFailure) return recipient;
+  const to = recipient.value;
 
   const text = options.text;
   if (!text || text.trim().length === 0) {
@@ -611,8 +609,7 @@ export async function sendSmsV2(params: {
     (typeof options.from === "string" && options.from.length > 0
       ? options.from
       : config.smsSenderNumber || config.senderNumber) || "";
-  const from = senderNumber ? normalizePhoneNumber(senderNumber) : "";
-  if (!from) {
+  if (!senderNumber.trim()) {
     return fail(
       new KMsgError(
         KMsgErrorCode.INVALID_REQUEST,
@@ -621,6 +618,9 @@ export async function sendSmsV2(params: {
       ),
     );
   }
+  const sender = resolveSender(senderNumber, providerId);
+  if (sender.isFailure) return sender;
+  const from = sender.value;
 
   const scheduledAt = options.options?.scheduledAt;
   const scheduledAtValid =

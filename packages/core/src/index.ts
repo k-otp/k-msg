@@ -10,6 +10,7 @@ export * from "./crypto/types.js";
 export * from "./errors.js";
 export * from "./logger.js";
 export * from "./persistence/repository.js";
+export * from "./phone.js";
 export * from "./provider.js";
 export * from "./resilience/index.js";
 export * from "./result.js";

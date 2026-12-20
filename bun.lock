@@ -131,6 +131,7 @@
         "zod": "catalog:",
       },
       "devDependencies": {
+        "@k-msg/provider": "workspace:*",
         "@types/bun": "catalog:",
         "drizzle-orm": "0.45.4",
         "ttsc": "catalog:",

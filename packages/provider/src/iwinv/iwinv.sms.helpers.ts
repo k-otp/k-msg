@@ -1,10 +1,21 @@
-import { type DeliveryStatus, KMsgErrorCode } from "@k-msg/core";
+import {
+  type DeliveryStatus,
+  KMsgErrorCode,
+  normalizePhoneNumber,
+} from "@k-msg/core";
 import { utf8ToBase64 } from "../shared/base64.js";
 import { IWINV_SMS_BASE_URL } from "./iwinv.constants.js";
 import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 
-export function normalizePhoneNumber(value: string): string {
-  return value.replace(/[^0-9]/g, "");
+/**
+ * The digits IWINV gets for a number outside the send's own `to`/`from` (a
+ * delivery lookup's `to`, `providerOptions.resendCallback`): its normalized
+ * form when `normalizePhoneNumber` from `@k-msg/core` accepts it, so it
+ * matches what was sent, and otherwise its digits as before.
+ */
+export function toIwinvPhoneDigits(value: string): string {
+  const normalized = normalizePhoneNumber(value, { kind: "sender" });
+  return normalized.ok ? normalized.value : value.replace(/[^0-9]/g, "");
 }
 
 export function resolveSmsBaseUrl(): string {

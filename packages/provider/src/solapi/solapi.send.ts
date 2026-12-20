@@ -7,6 +7,7 @@ import {
   type SendOptions,
   type SendResult,
 } from "@k-msg/core";
+import { resolveRecipient, resolveSender } from "../shared/phone.js";
 import {
   raceProviderAbort,
   toProviderAbortError,
@@ -14,7 +15,6 @@ import {
 import { isObjectRecord } from "../shared/type-guards.js";
 import {
   extractFileId,
-  normalizePhoneNumber,
   resolveImageRef,
   stringifyVariables,
   toKakaoButtons,
@@ -125,11 +125,6 @@ export async function buildSolapiSendOneMessage(params: {
       ? options.from
       : config.defaultFrom;
 
-  const base: Record<string, unknown> = {
-    to: normalizePhoneNumber(options.to),
-    type,
-  };
-
   const country =
     typeof options.options?.country === "string" &&
     options.options.country.length > 0
@@ -137,6 +132,18 @@ export async function buildSolapiSendOneMessage(params: {
       : typeof config.defaultCountry === "string"
         ? config.defaultCountry
         : undefined;
+
+  // SOLAPI sends abroad when `country` names another country; `to` is then
+  // the national number, which the shared rules leave as digits.
+  const recipient = resolveRecipient(options, providerId, {
+    ...(country ? { country } : {}),
+  });
+  if (recipient.isFailure) throw recipient.error;
+
+  const base: Record<string, unknown> = {
+    to: recipient.value,
+    type,
+  };
   if (country) {
     base.country = country;
   }
@@ -161,17 +168,17 @@ export async function buildSolapiSendOneMessage(params: {
     type === "FAX" ||
     String(type).startsWith("RCS_");
 
-  if (requiresFrom) {
-    if (!senderNumber || senderNumber.length === 0) {
-      throw new KMsgError(
-        KMsgErrorCode.INVALID_REQUEST,
-        "from is required (options.from or config.defaultFrom)",
-        { providerId, type: options.type as MessageType },
-      );
-    }
-    base.from = normalizePhoneNumber(senderNumber);
-  } else if (senderNumber) {
-    base.from = normalizePhoneNumber(senderNumber);
+  if (requiresFrom && (!senderNumber || senderNumber.length === 0)) {
+    throw new KMsgError(
+      KMsgErrorCode.INVALID_REQUEST,
+      "from is required (options.from or config.defaultFrom)",
+      { providerId, type: options.type as MessageType },
+    );
+  }
+  if (senderNumber) {
+    const sender = resolveSender(senderNumber, providerId);
+    if (sender.isFailure) throw sender.error;
+    base.from = sender.value;
   }
 
   if (type === "SMS" || type === "LMS" || type === "MMS") {
