@@ -9,6 +9,7 @@ const generators = [
   "scripts/docs/sync-tracking-schema-docs.ts",
   "scripts/docs/generate-schema-docs.ts",
   "scripts/docs/generate-guides.ts",
+  "scripts/docs/generate-llms-txt.ts",
 ];
 
 const selectedGenerators = checkMode

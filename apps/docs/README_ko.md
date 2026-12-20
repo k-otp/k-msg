@@ -36,6 +36,7 @@
 - `apps/docs/src/generated/cli/help.md`
 - `apps/docs/src/generated/cli/schema.md`
 - `apps/docs/typedoc.entrypoints.json`
+- `apps/docs/public/llms.txt`
 
 규칙:
 
@@ -66,6 +67,12 @@
 
 - 루트/패키지/예제 `README*.md` 기반 가이드 생성
 - 출력: `apps/docs/src/content/docs/guides/**`, `apps/docs/src/content/docs/en/guides/**`, `index.md`
+
+5. `scripts/docs/generate-llms-txt.ts`
+
+- 사이드바 순서, 페이지 제목과 설명, `KMSG_MESSAGE_TYPES`, provider onboarding spec으로 LLM 도구용 [llms.txt](https://llmstxt.org) 요약 생성
+- 링크한 페이지가 없거나, `providerOnboardingSpecs`의 provider에 대한 설명 줄이 생성기에 없으면 실패
+- 출력: `apps/docs/public/llms.txt` (`https://k-msg.and.guide/llms.txt`로 제공; `docs:check:site-shell`이 빌드 결과에 포함됐는지 확인)
 
 모든 생성기는 `--check` 모드를 지원합니다.
 

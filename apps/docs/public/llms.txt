@@ -1,0 +1,106 @@
+# k-msg
+
+> k-msg is a TypeScript toolkit for Korean multi-channel messaging. One `KMsg` API sends SMS, LMS, Kakao AlimTalk, FriendTalk and other message types through pluggable providers (SOLAPI, IWINV, Aligo), with routing, failover and delivery tracking.
+
+- Install: `npm install k-msg @k-msg/provider` or `bun add k-msg @k-msg/provider`. SOLAPI's SDK is an optional peer dependency of `@k-msg/provider`: to use SOLAPI, also install `solapi`.
+- Send: `new KMsg({ providers, routing, defaults })`, then `kmsg.send({ type, to, ... })`. Without `type` it sends SMS, and text longer than `defaults.sms.autoLmsBytes` (90 bytes by default) goes as LMS. `send()` returns a `Result` rather than throwing; check `result.isFailure` and `result.error.code`.
+- Message types (`type`): `ALIMTALK`, `FRIENDTALK`, `SMS`, `LMS`, `MMS`, `NSA`, `VOICE`, `FAX`, `RCS_SMS`, `RCS_LMS`, `RCS_MMS`, `RCS_TPL`, `RCS_ITPL`, `RCS_LTPL`. Which types work depends on the provider.
+- Providers:
+  - `IWINVProvider` (`@k-msg/provider`): AlimTalk; SMS, LMS and MMS with SMS v2 keys; RCS templates with an RCS key.
+  - `AligoProvider` (`@k-msg/provider`): AlimTalk, FriendTalk, SMS, LMS and MMS.
+  - `SolapiProvider` (`@k-msg/provider/solapi`, needs the `solapi` SDK installed): every message type k-msg defines.
+  - `MockProvider` (`@k-msg/provider`): no vendor calls, for tests and local runs without credentials.
+- The documentation is in Korean at the site root and in English under `/en/`. Both locales have the same pages.
+
+## Guides
+
+- [Overview](https://k-msg.and.guide/en/guides/overview/): Korean multi-channel messaging toolkit with pluggable providers.
+- [Getting Started](https://k-msg.and.guide/en/guides/getting-started/): Send your first message with K-Message step by step.
+- [Package Selection](https://k-msg.and.guide/en/guides/package-selection/): Choose the smallest k-msg package set for your project.
+- [Message Type Guide](https://k-msg.and.guide/en/guides/message-types/): Choose between SMS, LMS, AlimTalk, FriendTalk, and other supported message types.
+- [Troubleshooting](https://k-msg.and.guide/en/guides/troubleshooting/): Common K-Message failures and the fastest path to diagnosis.
+
+## Providers
+
+- [Provider Selection](https://k-msg.and.guide/en/guides/provider-selection/): Compare IWINV, SOLAPI, and Aligo for your K-Message deployment.
+- [@k-msg/provider](https://k-msg.and.guide/en/guides/packages/provider/): Provider implementations for `k-msg` (SendOptions + Result based).
+
+## Use cases
+
+- [Use Case Guides](https://k-msg.and.guide/en/guides/use-cases/): Scenario-based guidance for OTP, order notifications, and marketing messaging.
+- [OTP Verification](https://k-msg.and.guide/en/guides/use-cases/otp-verification/): Build SMS-first OTP delivery with K-Message.
+- [Order Notifications](https://k-msg.and.guide/en/guides/use-cases/order-notification/): Use AlimTalk-first order updates with optional SMS fallback.
+- [Marketing Messages](https://k-msg.and.guide/en/guides/use-cases/marketing-message/): Choose between FriendTalk and SMS for consent-based campaigns.
+- [Case Study: K-OTP](https://k-msg.and.guide/en/guides/use-cases/k-otp/): How K-OTP, a production phone-verification API, uses k-msg: AlimTalk first with SMS failover, safe handling of unknown outcomes, delivery tracking, and WebOTP-friendly SMS.
+
+## Packages
+
+- [Package Guides](https://k-msg.and.guide/en/guides/packages/): Quickly choose the right k-msg package entry point for your project.
+- [k-msg](https://k-msg.and.guide/en/guides/packages/k-msg/): Unified package that re-exports the main public API.
+- [@k-msg/analytics](https://k-msg.and.guide/en/guides/packages/analytics/): Analytics and reporting for `k-msg`, built on top of delivery-tracking records.
+- [@k-msg/channel](https://k-msg.and.guide/en/guides/packages/channel/): Runtime-first Kakao channel orchestration for `k-msg`.
+- [@k-msg/core](https://k-msg.and.guide/en/guides/packages/core/): Core types and utilities for the `k-msg` ecosystem.
+- [@k-msg/messaging](https://k-msg.and.guide/en/guides/packages/messaging/): High-level messaging facade for `k-msg`.
+- [@k-msg/template](https://k-msg.and.guide/en/guides/packages/template/): Single source of truth for K-Message template runtime lifecycle, payload validation, and personalization.
+- [@k-msg/webhook](https://k-msg.and.guide/en/guides/packages/webhook/): Runtime-first webhook package for message events.
+
+## Examples
+
+- [Example Guides](https://k-msg.and.guide/en/guides/examples/): Choose the starter example that matches your runtime and delivery goal.
+- [Phone verification (OTP) with Express on Node.js](https://k-msg.and.guide/en/guides/examples/node-express-otp/): A phone-number verification service: `POST /otp/request` texts a 6-digit code to a Korean mobile number and `POST /otp/verify` checks it.
+- [Order shipping notifications with Bun and Hono](https://k-msg.and.guide/en/guides/examples/bun-order-notifications/): An internal service that tells customers their order has shipped.
+- [Cloudflare Worker with D1: send, track, notify](https://k-msg.and.guide/en/guides/examples/cloudflare-worker-d1/): A Cloudflare Worker (Hono) that sends text messages through k-msg, records each send in D1, polls delivery status from a Cron Trigger, and reports every status change to your systems as a signed webhook.
+- [Cloudflare Worker: send queue on a Durable Object](https://k-msg.and.guide/en/guides/examples/cloudflare-worker-queue-do/): A Hono Worker that accepts SMS/LMS send requests and queues them in a Durable Object.
+- [Cloudflare Worker: delivery tracking with Hyperdrive](https://k-msg.and.guide/en/guides/examples/cloudflare-worker-hyperdrive/): A Hono Worker that sends SMS/LMS with k-msg, records every accepted message in Postgres through Hyperdrive, and asks the provider for delivery status from a cron trigger.
+
+## API reference
+
+- [API reference](https://k-msg.and.guide/en/api/readme/): TypeDoc reference for every public export of the k-msg packages.
+- [CLI Reference](https://k-msg.and.guide/en/cli/): Commands, options and configuration of the `k-msg` CLI.
+- [API 레퍼런스](https://k-msg.and.guide/api/readme/): k-msg 패키지의 공개 export 전체에 대한 TypeDoc 레퍼런스.
+
+## 한국어 문서
+
+- [개요](https://k-msg.and.guide/guides/overview/): 한국형 멀티채널 메시징 툴킷(프로바이더 주입 + 단일 `send()` UX).
+- [시작하기](https://k-msg.and.guide/guides/getting-started/): K-Message로 첫 메시지를 보내는 단계별 가이드
+- [패키지 선택 가이드](https://k-msg.and.guide/guides/package-selection/): 프로젝트에 필요한 @k-msg 패키지를 선택하는 방법을 안내합니다.
+- [메시지 타입 비교 가이드](https://k-msg.and.guide/guides/message-types/): SMS, LMS, 알림톡, 친구톡, RCS 메시지 타입 비교 및 선택 가이드
+- [트러블슈팅 가이드](https://k-msg.and.guide/guides/troubleshooting/): K-Message 사용 중 발생할 수 있는 일반적인 문제와 해결 방법을 안내합니다.
+- [Provider 선택 가이드](https://k-msg.and.guide/guides/provider-selection/): IWINV, SOLAPI, Aligo 중 프로젝트에 맞는 Provider를 선택하는 방법
+- [@k-msg/provider](https://k-msg.and.guide/guides/packages/provider/): `k-msg`용 provider 구현 패키지입니다.
+- [사용 사례 가이드](https://k-msg.and.guide/guides/use-cases/): OTP 인증, 주문 알림, 마케팅 메시지 등 실제 비즈니스 시나리오별 구현 가이드
+- [OTP 인증 메시지](https://k-msg.and.guide/guides/use-cases/otp-verification/): SMS를 활용한 OTP 인증 메시지 발송 가이드입니다.
+- [주문 알림 메시지](https://k-msg.and.guide/guides/use-cases/order-notification/): 알림톡을 활용한 주문 접수, 배송 안내 메시지 발송 가이드입니다.
+- [마케팅 메시지](https://k-msg.and.guide/guides/use-cases/marketing-message/): 친구톡과 SMS를 활용한 마케팅 메시지 발송 가이드입니다.
+- [사례: K-OTP](https://k-msg.and.guide/guides/use-cases/k-otp/): 실서비스 휴대폰 인증 API인 K-OTP가 k-msg를 쓰는 방식: 알림톡 우선 발송과 SMS 대체 발송, 결과를 알 수 없는 발송의 안전한 처리, 전송 추적, WebOTP에 맞춘 SMS
+- [패키지 가이드](https://k-msg.and.guide/guides/packages/): 프로젝트 성격에 따라 어떤 k-msg 패키지부터 읽고 설치할지 빠르게 고릅니다.
+- [k-msg](https://k-msg.and.guide/guides/packages/k-msg/): 주요 공개 API를 재수출(re-export)하는 통합 패키지입니다.
+- [@k-msg/analytics](https://k-msg.and.guide/guides/packages/analytics/): `k-msg`용 분석/리포팅 패키지이며, delivery-tracking 레코드를 기반으로 동작합니다.
+- [@k-msg/channel](https://k-msg.and.guide/guides/packages/channel/): `k-msg`의 Kakao 채널 처리를 위한 런타임 중심 패키지입니다.
+- [@k-msg/core](https://k-msg.and.guide/guides/packages/core/): `k-msg` 생태계를 위한 핵심 타입/유틸리티 패키지입니다.
+- [@k-msg/messaging](https://k-msg.and.guide/guides/packages/messaging/): K-Message 플랫폼의 런타임 중립 메시징 코어 패키지입니다.
+- [@k-msg/template](https://k-msg.and.guide/guides/packages/template/): K-Message 템플릿 런타임 생명주기/검증/개인화 로직의 단일 패키지입니다.
+- [@k-msg/webhook](https://k-msg.and.guide/guides/packages/webhook/): 메시지 이벤트 웹훅 전송을 위한 runtime 중심 패키지입니다.
+
+## Optional
+
+- [Security Policy](https://k-msg.and.guide/en/guides/security/): k-msg field crypto(v1) security and compliance baseline
+- [Security Glossary (Plain Language)](https://k-msg.and.guide/en/guides/security/glossary/): Simple explanations of fieldCrypto terms for non-security engineers
+- [Field Crypto v1](https://k-msg.and.guide/en/guides/security/field-crypto-v1/): k-msg security-audit encryption policy (v1)
+- [Key Management and Rotation](https://k-msg.and.guide/en/guides/security/key-management-rotation/): How to run zero-downtime key rotation with KeyResolver and KMS/Vault/ENV adapters
+- [Migration Orchestrator](https://k-msg.and.guide/en/guides/security/migration-orchestrator/): How to migrate legacy -> secure with plan/apply/status/retry and recover safely
+- [Auto Mitigation (Control Signal)](https://k-msg.and.guide/en/guides/security/auto-mitigation/): How to promote crypto metrics into control signals and isolate failures by scope
+- [Security Recipes](https://k-msg.and.guide/en/guides/security/recipes/): Practical fieldCrypto setup patterns for non-security specialists
+- [KR B2B Retention Policy](https://k-msg.and.guide/en/guides/security/kr-b2b-retention/): KR B2B baseline retention windows and tenant-contract override rules
+- [Snippets](https://k-msg.and.guide/en/snippets/): Documentation examples are sourced from `apps/docs/snippets`.
+- [보안 정책](https://k-msg.and.guide/guides/security/): k-msg field crypto(v1) 보안 정책과 운영 기준
+- [보안 용어집 (쉬운 설명)](https://k-msg.and.guide/guides/security/glossary/): fieldCrypto에서 자주 보는 보안 용어를 쉬운 말로 정리
+- [Field Crypto v1](https://k-msg.and.guide/guides/security/field-crypto-v1/): k-msg 보안감사 대응 암호화 정책(v1) 요약
+- [키 관리와 로테이션](https://k-msg.and.guide/guides/security/key-management-rotation/): KeyResolver와 KMS/Vault/ENV 어댑터로 무중단 키 교체를 운영하는 방법
+- [마이그레이션 오케스트레이터](https://k-msg.and.guide/guides/security/migration-orchestrator/): legacy -> secure 전환을 plan/apply/status/retry로 안전하게 운영하는 방법
+- [자동 완화 (Control Signal)](https://k-msg.and.guide/guides/security/auto-mitigation/): crypto_fail_count를 제어 신호로 사용해 key 오류를 scope 단위로 자동 격리하는 방법
+- [보안 레시피](https://k-msg.and.guide/guides/security/recipes/): 비전문가도 바로 적용할 수 있는 fieldCrypto 설정 패턴
+- [KR B2B 보관 정책](https://k-msg.and.guide/guides/security/kr-b2b-retention/): KR B2B baseline 보관/폐기 정책과 계약 우선 규칙
+- [CLI Reference](https://k-msg.and.guide/cli/): `k-msg` CLI의 명령, 옵션, 설정 레퍼런스.
+- [스니펫](https://k-msg.and.guide/snippets/): 문서 예제는 `apps/docs/snippets`를 단일 원천으로 사용합니다.
+- [GitHub repository](https://github.com/k-otp/k-msg): source, issues and changelogs.

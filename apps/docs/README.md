@@ -38,6 +38,7 @@ Generated files:
 - `apps/docs/src/generated/cli/help.md`
 - `apps/docs/src/generated/cli/schema.md`
 - `apps/docs/typedoc.entrypoints.json`
+- `apps/docs/public/llms.txt`
 
 Rules:
 
@@ -68,6 +69,12 @@ Rules:
 
 - Generates guide pages from repo/package/example `README*.md`
 - Output: `apps/docs/src/content/docs/guides/**`, `apps/docs/src/content/docs/en/guides/**`, `index.md`
+
+5. `scripts/docs/generate-llms-txt.ts`
+
+- Generates the [llms.txt](https://llmstxt.org) summary for LLM tools from the sidebar order, page titles and descriptions, `KMSG_MESSAGE_TYPES`, and the provider onboarding specs
+- Fails when a linked page does not exist, or when a provider in `providerOnboardingSpecs` has no line in the generator
+- Output: `apps/docs/public/llms.txt` (served at `https://k-msg.and.guide/llms.txt`; `docs:check:site-shell` checks the build output has it)
 
 All generators support `--check`.
 

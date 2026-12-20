@@ -9,9 +9,17 @@ This package provides `KMsg`, which normalizes user input, routes to a provider,
 ## Installation
 
 ```bash
-npm install @k-msg/messaging @k-msg/core
+npm install @k-msg/messaging @k-msg/core @k-msg/provider
 # or
-bun add @k-msg/messaging @k-msg/core
+bun add @k-msg/messaging @k-msg/core @k-msg/provider
+```
+
+The Quick Start below uses SOLAPI, whose SDK is an optional peer dependency of `@k-msg/provider`. If you use SOLAPI, also install `solapi`:
+
+```bash
+npm install solapi
+# or
+bun add solapi
 ```
 
 ## Runtime Adapters

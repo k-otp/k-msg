@@ -59,12 +59,20 @@ To try the API without provider credentials, use `MockProvider` from `@k-msg/pro
 ## Installation
 
 ```bash
-npm install k-msg
+npm install k-msg @k-msg/provider
 # or
-bun add k-msg
+bun add k-msg @k-msg/provider
 ```
 
-If you use SOLAPI, also install `solapi` and import from `@k-msg/provider/solapi`.
+`k-msg` brings in `@k-msg/core` and `@k-msg/messaging`; providers such as `IWINVProvider` and `MockProvider` come from `@k-msg/provider`.
+
+SOLAPI's SDK is an optional peer dependency of `@k-msg/provider`. If you use SOLAPI, as the Quick Start below does, also install `solapi` and import the provider from `@k-msg/provider/solapi`:
+
+```bash
+npm install solapi
+# or
+bun add solapi
+```
 
 ### TypeScript module resolution
 

@@ -7,9 +7,17 @@ K-Message 플랫폼의 런타임 중립 메시징 코어 패키지입니다.
 ## 설치
 
 ```bash
-npm install @k-msg/messaging @k-msg/core
+npm install @k-msg/messaging @k-msg/core @k-msg/provider
 # or
-bun add @k-msg/messaging @k-msg/core
+bun add @k-msg/messaging @k-msg/core @k-msg/provider
+```
+
+아래 기본 사용 예제는 SOLAPI를 사용합니다. SOLAPI SDK는 `@k-msg/provider`의 선택적 peer dependency이므로, SOLAPI를 사용한다면 `solapi`도 설치하세요:
+
+```bash
+npm install solapi
+# or
+bun add solapi
 ```
 
 ## 런타임 어댑터 경로

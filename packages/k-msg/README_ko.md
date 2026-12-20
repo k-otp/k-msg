@@ -17,20 +17,28 @@
 
 필드 암호화 헬퍼(`createAesGcmFieldCryptoProvider`, 키 리졸버, `FieldCryptoConfig`, `createDefaultMasker`와 관련 타입)는 `k-msg/core`에서 import 합니다. `k-msg` 루트의 같은 이름 export는 deprecated이며 이후 minor 릴리즈에서 제거됩니다.
 
-번들 크기에 민감한 환경에서 core 유틸만 필요하면 `k-msg` 루트 대신 `k-msg/core`(또는 `@k-msg/core`) 경로를 권장합니다.
+번들 크기에 민감한 환경에서 core 유틸만 필요하면 `k-msg` 루트 대신 `k-msg/core` 경로를 권장합니다. `@k-msg/core`를 직접 설치했다면 같은 유틸을 `@k-msg/core`에서 import해도 됩니다.
 
 ```ts
 import { parseErrorRetryPolicyFromJson } from "k-msg/core";
-// 또는
-import { parseErrorRetryPolicyFromJson } from "@k-msg/core";
 ```
 
 ## 설치
 
 ```bash
-npm install k-msg
+npm install k-msg @k-msg/provider
 # or
-bun add k-msg
+bun add k-msg @k-msg/provider
+```
+
+`k-msg`는 `@k-msg/core`와 `@k-msg/messaging`을 함께 설치합니다. `IWINVProvider`, `MockProvider` 같은 provider는 `@k-msg/provider`에 있습니다.
+
+SOLAPI SDK는 `@k-msg/provider`의 선택적 peer dependency입니다. 아래 빠른 시작처럼 SOLAPI를 사용한다면 `solapi`도 설치하고 provider는 `@k-msg/provider/solapi`에서 import하세요:
+
+```bash
+npm install solapi
+# or
+bun add solapi
 ```
 
 ## 빠른 시작

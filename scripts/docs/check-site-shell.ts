@@ -24,6 +24,7 @@ async function main(): Promise<void> {
     "api/readme/index.html",
     "en/api/readme/index.html",
     "favicon.svg",
+    "llms.txt",
     "pagefind/pagefind.js",
   ];
 
