@@ -8,8 +8,8 @@ import type {
   AggregatedMetric,
   InsightData,
   MetricData,
-} from "../types/analytics.types";
-import { MetricType } from "../types/analytics.types";
+} from "../types/analytics.types.js";
+import { MetricType } from "../types/analytics.types.js";
 
 export interface AnomalyDetectionConfig {
   algorithms: AnomalyAlgorithm[];

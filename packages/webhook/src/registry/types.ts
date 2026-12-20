@@ -3,8 +3,8 @@
  */
 
 import type { FieldCryptoConfig } from "@k-msg/core";
-import type { FileStorageAdapter } from "../shared/file-storage";
-import type { WebhookEventType } from "../types/webhook.types";
+import type { FileStorageAdapter } from "../shared/file-storage.js";
+import type { WebhookEventType } from "../types/webhook.types.js";
 
 export interface EndpointFilter {
   status?: "active" | "inactive" | "error" | "suspended";

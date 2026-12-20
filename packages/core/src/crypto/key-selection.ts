@@ -2,7 +2,7 @@ import {
   type FieldCryptoConfig,
   type FieldCryptoKeyContext,
   isCryptoEnvelope,
-} from "./types";
+} from "./types.js";
 
 /** Keeps the non-empty string kids of a resolver answer, trimmed. */
 export function normalizeKidList(kids: unknown): string[] {

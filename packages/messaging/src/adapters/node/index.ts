@@ -1,4 +1,4 @@
-export { DeliveryTracker } from "../../delivery/tracker";
+export { DeliveryTracker } from "../../delivery/tracker.js";
 export {
   type JobHandler,
   JobProcessor,
@@ -6,13 +6,13 @@ export {
   type JobProcessorOptions,
   MessageJobProcessor,
   MessageJobTooLargeError,
-} from "../../queue/job.processor";
+} from "../../queue/job.processor.js";
 export type {
   Job,
   JobQueue,
   JobSettleOptions,
-} from "../../queue/job-queue.interface";
-export { JobCheckpointLostError } from "../../queue/job-queue.interface";
+} from "../../queue/job-queue.interface.js";
+export { JobCheckpointLostError } from "../../queue/job-queue.interface.js";
 export {
   MessageRetryHandler,
   type RetryAttempt,
@@ -20,4 +20,4 @@ export {
   type RetryHandlerOptions,
   type RetryPolicy,
   type RetryQueueItem,
-} from "../../queue/retry.handler";
+} from "../../queue/retry.handler.js";

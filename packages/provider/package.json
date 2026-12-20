@@ -10,44 +10,84 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./aligo": {
-      "types": "./dist/aligo/index.d.ts",
-      "import": "./dist/aligo/index.mjs",
-      "require": "./dist/aligo/index.cjs"
+      "import": {
+        "types": "./dist/aligo/index.d.ts",
+        "default": "./dist/aligo/index.mjs"
+      },
+      "require": {
+        "types": "./dist/aligo/index.d.cts",
+        "default": "./dist/aligo/index.cjs"
+      }
     },
     "./aligo/send": {
-      "types": "./dist/aligo/send.d.ts",
-      "import": "./dist/aligo/send.mjs",
-      "require": "./dist/aligo/send.cjs"
+      "import": {
+        "types": "./dist/aligo/send.d.ts",
+        "default": "./dist/aligo/send.mjs"
+      },
+      "require": {
+        "types": "./dist/aligo/send.d.cts",
+        "default": "./dist/aligo/send.cjs"
+      }
     },
     "./aligo/template": {
-      "types": "./dist/aligo/template.d.ts",
-      "import": "./dist/aligo/template.mjs",
-      "require": "./dist/aligo/template.cjs"
+      "import": {
+        "types": "./dist/aligo/template.d.ts",
+        "default": "./dist/aligo/template.mjs"
+      },
+      "require": {
+        "types": "./dist/aligo/template.d.cts",
+        "default": "./dist/aligo/template.cjs"
+      }
     },
     "./iwinv": {
-      "types": "./dist/iwinv/index.d.ts",
-      "import": "./dist/iwinv/index.mjs",
-      "require": "./dist/iwinv/index.cjs"
+      "import": {
+        "types": "./dist/iwinv/index.d.ts",
+        "default": "./dist/iwinv/index.mjs"
+      },
+      "require": {
+        "types": "./dist/iwinv/index.d.cts",
+        "default": "./dist/iwinv/index.cjs"
+      }
     },
     "./iwinv/send": {
-      "types": "./dist/iwinv/send.d.ts",
-      "import": "./dist/iwinv/send.mjs",
-      "require": "./dist/iwinv/send.cjs"
+      "import": {
+        "types": "./dist/iwinv/send.d.ts",
+        "default": "./dist/iwinv/send.mjs"
+      },
+      "require": {
+        "types": "./dist/iwinv/send.d.cts",
+        "default": "./dist/iwinv/send.cjs"
+      }
     },
     "./iwinv/template": {
-      "types": "./dist/iwinv/template.d.ts",
-      "import": "./dist/iwinv/template.mjs",
-      "require": "./dist/iwinv/template.cjs"
+      "import": {
+        "types": "./dist/iwinv/template.d.ts",
+        "default": "./dist/iwinv/template.mjs"
+      },
+      "require": {
+        "types": "./dist/iwinv/template.d.cts",
+        "default": "./dist/iwinv/template.cjs"
+      }
     },
     "./solapi": {
-      "types": "./dist/solapi/index.d.ts",
-      "import": "./dist/solapi/index.mjs",
-      "require": "./dist/solapi/index.cjs"
+      "import": {
+        "types": "./dist/solapi/index.d.ts",
+        "default": "./dist/solapi/index.mjs"
+      },
+      "require": {
+        "types": "./dist/solapi/index.d.cts",
+        "default": "./dist/solapi/index.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -57,7 +97,7 @@
     "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
     "build:esm": "bun build ./src/index.ts ./src/aligo/index.ts ./src/aligo/send.ts ./src/aligo/template.ts ./src/iwinv/index.ts ./src/iwinv/send.ts ./src/iwinv/template.ts ./src/solapi/index.ts --outdir ./dist --format esm --minify --sourcemap --entry-naming '[dir]/[name].mjs' --external 'bun:test' --external 'solapi' --external '@k-msg/*'",
     "build:cjs": "bun build ./src/index.ts ./src/aligo/index.ts ./src/aligo/send.ts ./src/aligo/template.ts ./src/iwinv/index.ts ./src/iwinv/send.ts ./src/iwinv/template.ts ./src/solapi/index.ts --outdir ./dist --format cjs --minify --sourcemap --entry-naming '[dir]/[name].cjs' --external 'bun:test' --external 'solapi' --external '@k-msg/*'",
-    "build:types": "tsc",
+    "build:types": "tsc && bun ../../scripts/toolchain/emit-cjs-declarations.ts dist",
     "dev": "tsc --watch",
     "test": "bun run test:unit",
     "test:unit": "bun test",
@@ -101,6 +141,7 @@
     "dist/**/*.cjs",
     "dist/**/*.mjs",
     "dist/**/*.d.ts",
+    "dist/**/*.d.cts",
     "README.md"
   ],
   "repository": {

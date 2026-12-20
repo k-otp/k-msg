@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { KMsgErrorCode } from "@k-msg/core";
-import { MockProvider } from "./mock.provider";
+import { MockProvider } from "./mock.provider.js";
 
 describe("MockProvider", () => {
   test("returns warning when ALIMTALK failover is requested", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { SolapiProvider } from "./provider";
+import { SolapiProvider } from "./provider.js";
 
 function isEnabled(): boolean {
   return Bun.env.KMSG_LIVE_SOLAPI_ENABLED === "true";

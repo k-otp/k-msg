@@ -1,9 +1,9 @@
 import { KMsgError, KMsgErrorCode } from "@k-msg/core";
-import { isObjectRecord } from "../shared/type-guards";
+import { isObjectRecord } from "../shared/type-guards.js";
 import {
   IWINV_SEND_ERROR_REASONS,
   type IWINVSendErrorReason,
-} from "./types/iwinv";
+} from "./types/iwinv.js";
 
 // IWINV's result codes are integers. Anything else in the code's place (a
 // plain-text "Forbidden", an HTML page) is not reported as one.

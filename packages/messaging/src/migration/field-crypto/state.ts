@@ -2,14 +2,14 @@ import {
   type CloudflareSqlClient,
   isDuplicateOrExistsSchemaError,
   type SqlDialect,
-} from "../../adapters/cloudflare/sql-client";
+} from "../../adapters/cloudflare/sql-client.js";
 import type {
   FieldCryptoMigrationChunkRecord,
   FieldCryptoMigrationRunRecord,
   FieldCryptoMigrationRunStatus,
   FieldCryptoMigrationStateTables,
   FieldCryptoMigrationStatus,
-} from "./types";
+} from "./types.js";
 
 export const DEFAULT_CRYPTO_MIGRATION_RUNS_TABLE = "kmsg_crypto_migration_runs";
 export const DEFAULT_CRYPTO_MIGRATION_CHUNKS_TABLE =

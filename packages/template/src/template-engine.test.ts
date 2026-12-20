@@ -12,13 +12,13 @@ import {
   TemplateValidator,
   type TemplateVariable,
   VariableParser,
-} from "./index";
+} from "./index.js";
 import {
   InMemoryTemplateStore,
   TemplateBuilder,
   TemplateBuilders,
   TemplateRegistry,
-} from "./toolkit";
+} from "./toolkit/index.js";
 
 describe("VariableParser", () => {
   test("should extract variables from template content", () => {

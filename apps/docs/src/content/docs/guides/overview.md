@@ -66,6 +66,15 @@ bun add k-msg
 
 SOLAPI를 사용한다면 `solapi`를 별도로 설치하고 `@k-msg/provider/solapi`에서 import해야 합니다.
 
+### TypeScript 모듈 해석
+
+패키지는 ESM 빌드(`import`)와 CommonJS 빌드(`require`)를 각각의 타입 선언(`.d.ts`, `.d.cts`)과 함께 제공합니다. 단, `@k-msg/webhook`은 ESM 전용입니다. 타입은 `skipLibCheck` 없이 다음 `moduleResolution` 설정에서 해석됩니다.
+
+- `"nodenext"` / `"node16"` (ESM 파일과 CommonJS 파일 모두)
+- `"bundler"`
+
+레거시 `"node"`(`node10`) 해석은 `exports`를 무시하므로 `k-msg/core`, `@k-msg/provider/solapi` 같은 서브패스 import가 해석되지 않습니다. CI는 패킹한 패키지를 arethetypeswrong, publint, `nodenext` 소비자 프로젝트로 검사합니다([`scripts/ci/README.md`](https://github.com/k-otp/k-msg/blob/main/scripts/ci/README.md#check-package-typesmjs)).
+
 ## 빠른 시작
 
 ```ts

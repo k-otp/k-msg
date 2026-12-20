@@ -8,41 +8,41 @@ import {
   type SendOptions,
   type SendResult,
 } from "@k-msg/core";
-import { safeParseJson } from "../shared/http-json";
+import { safeParseJson } from "../shared/http-json.js";
 import {
   fetchWithProviderContext,
   toProviderNetworkError,
   toProviderTransportError,
-} from "../shared/provider-transport";
-import type { TemplateContentCache } from "../shared/template-content-cache";
+} from "../shared/provider-transport.js";
+import type { TemplateContentCache } from "../shared/template-content-cache.js";
 import {
   findMissingTemplateVariables,
   listTemplatePlaceholders,
-} from "../shared/template-variables";
-import { isObjectRecord } from "../shared/type-guards";
+} from "../shared/template-variables.js";
+import { isObjectRecord } from "../shared/type-guards.js";
 import {
   getAlimTalkHeaders,
   getSendEndpoint,
   mapAlimTalkSendErrorCode,
   normalizeIwinvCode,
   requireAlimTalkApiKey,
-} from "./iwinv.alimtalk.helpers";
+} from "./iwinv.alimtalk.helpers.js";
 import {
   resolveImageFilename,
   resolveImageInput,
   toImageBlob,
-} from "./iwinv.image";
+} from "./iwinv.image.js";
 import type {
   IWINVSendResponse,
   NormalizedIwinvConfig,
   SmsV2MessageType,
   SmsV2SendResponse,
-} from "./iwinv.internal.types";
+} from "./iwinv.internal.types.js";
 import {
   toIwinvProviderCode,
   toIwinvProviderText,
   toIwinvSendError,
-} from "./iwinv.send-error";
+} from "./iwinv.send-error.js";
 import {
   buildLmsTitle,
   buildSmsSecretHeader,
@@ -52,9 +52,9 @@ import {
   normalizeCode,
   normalizePhoneNumber,
   resolveSmsBaseUrl,
-} from "./iwinv.sms.helpers";
-import { fetchIwinvTemplateContent } from "./iwinv.template-content";
-import { formatIwinvDate, formatSmsReserveDate } from "./iwinv.time";
+} from "./iwinv.sms.helpers.js";
+import { fetchIwinvTemplateContent } from "./iwinv.template-content.js";
+import { formatIwinvDate, formatSmsReserveDate } from "./iwinv.time.js";
 
 function toTemplateParamValue(value: unknown): string {
   return value === null || value === undefined ? "" : String(value);

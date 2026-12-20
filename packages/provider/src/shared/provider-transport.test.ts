@@ -5,7 +5,7 @@ import {
   raceProviderAbort,
   toProviderNetworkError,
   toProviderTransportError,
-} from "./provider-transport";
+} from "./provider-transport.js";
 
 describe("shared provider transport", () => {
   test("preserves provider errors and wraps unknown network errors", () => {

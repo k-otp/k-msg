@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   createRollingKeyResolver,
   createStaticKeyResolver,
-} from "./key-resolver";
+} from "./key-resolver.js";
 
 describe("key resolver adapters", () => {
   test("createStaticKeyResolver returns configured encrypt/decrypt kids", async () => {

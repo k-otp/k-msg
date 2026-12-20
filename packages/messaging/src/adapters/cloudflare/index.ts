@@ -1,20 +1,20 @@
 import type {
   DeliveryTrackingFieldCryptoOptions,
   DeliveryTrackingRetentionConfig,
-} from "../../delivery-tracking/store.interface";
+} from "../../delivery-tracking/store.interface.js";
 import {
   applyFieldCryptoMigration,
   retryFieldCryptoMigration,
   statusFieldCryptoMigration,
-} from "../../migration/field-crypto/executor";
-import { planFieldCryptoMigration } from "../../migration/field-crypto/planner";
+} from "../../migration/field-crypto/executor.js";
+import { planFieldCryptoMigration } from "../../migration/field-crypto/planner.js";
 import {
   ensureFieldCryptoMigrationStateTables,
   getFieldCryptoMigrationRun,
   getFieldCryptoMigrationStatus,
   getLatestFieldCryptoMigrationRun,
   listFailedFieldCryptoMigrationChunks,
-} from "../../migration/field-crypto/state";
+} from "../../migration/field-crypto/state.js";
 import type {
   FieldCryptoMigrationApplyInput,
   FieldCryptoMigrationApplyResult,
@@ -25,32 +25,32 @@ import type {
   FieldCryptoMigrationRunRecord,
   FieldCryptoMigrationStateTables,
   FieldCryptoMigrationStatus,
-} from "../../migration/field-crypto/types";
-import type { Job, JobLeaseOptions } from "../../queue/job-queue.interface";
+} from "../../migration/field-crypto/types.js";
+import type { Job, JobLeaseOptions } from "../../queue/job-queue.interface.js";
 import {
   type DeliveryTrackingColumnMap,
   type DeliveryTrackingSchemaOptions,
   type DeliveryTrackingTypeStrategy,
   getDeliveryTrackingSchemaSpec,
-} from "./delivery-tracking-schema";
+} from "./delivery-tracking-schema.js";
 import {
   type RenderDrizzleSchemaSourceOptions,
   renderDrizzleSchemaSource,
-} from "./drizzle-schema";
-import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store";
+} from "./drizzle-schema.js";
+import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store.js";
 import {
   HyperdriveJobQueue,
   type HyperdriveJobQueueConfig,
   type HyperdriveJobQueueOptions,
-} from "./hyperdrive-job-queue";
-import { CloudflareObjectDeliveryTrackingStore } from "./object-delivery-tracking.store";
+} from "./hyperdrive-job-queue.js";
+import { CloudflareObjectDeliveryTrackingStore } from "./object-delivery-tracking.store.js";
 import {
   type CloudflareObjectCleanupOptions,
   type CloudflareObjectJob,
   CloudflareObjectJobQueue,
   type CloudflareObjectJobQueueOptions,
   JOB_LEASE_EXPIRED,
-} from "./object-job-queue";
+} from "./object-job-queue.js";
 import {
   type CloudflareDurableObjectStorageLike,
   type CloudflareKvNamespaceLike,
@@ -59,7 +59,7 @@ import {
   createDurableObjectStorage,
   createKvObjectStorage,
   createR2ObjectStorage,
-} from "./object-storage";
+} from "./object-storage.js";
 import {
   type CloudflareSqlClient,
   type CloudflareSqlQueryResult,
@@ -72,7 +72,7 @@ import {
   type DrizzleSqlDatabaseLike,
   runCloudflareSqlTransaction,
   type SqlDialect,
-} from "./sql-client";
+} from "./sql-client.js";
 import {
   type BuildCloudflareSqlSchemaSqlOptions,
   type BuildDeliveryTrackingSchemaSqlOptions,
@@ -85,7 +85,7 @@ import {
   type InitializeCloudflareSqlSchemaOptions,
   initializeCloudflareSqlSchema,
   type JobQueueIndexNames,
-} from "./sql-schema";
+} from "./sql-schema.js";
 
 export type {
   BuildCloudflareSqlSchemaSqlOptions,
@@ -316,4 +316,4 @@ export function createDurableObjectJobQueue<T>(
   );
 }
 
-export { JobCheckpointLostError } from "../../queue/job-queue.interface";
+export { JobCheckpointLostError } from "../../queue/job-queue.interface.js";

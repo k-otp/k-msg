@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { KakaoChannelBindingResolver } from "./kakao-channel-binding-resolver";
+import { KakaoChannelBindingResolver } from "./kakao-channel-binding-resolver.js";
 
 describe("KakaoChannelBindingResolver", () => {
   test("applies senderKey precedence: flag > alias > defaults > provider config", () => {

@@ -1,7 +1,7 @@
 import Database from "bun:sqlite";
-import type { DeliveryTrackingSchemaOptions } from "../../adapters/cloudflare/delivery-tracking-schema";
-import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store";
-import { createCloudflareSqlClient } from "../../adapters/cloudflare/sql-client";
+import type { DeliveryTrackingSchemaOptions } from "../../adapters/cloudflare/delivery-tracking-schema.js";
+import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store.js";
+import { createCloudflareSqlClient } from "../../adapters/cloudflare/sql-client.js";
 import type {
   DeliveryTrackingCountByField,
   DeliveryTrackingCountByRow,
@@ -10,8 +10,8 @@ import type {
   DeliveryTrackingRecordFilter,
   DeliveryTrackingRetentionConfig,
   DeliveryTrackingStore,
-} from "../store.interface";
-import type { TrackingRecord } from "../types";
+} from "../store.interface.js";
+import type { TrackingRecord } from "../types.js";
 
 export interface SqliteDeliveryTrackingStoreOptions
   extends DeliveryTrackingSchemaOptions {

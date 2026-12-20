@@ -1,5 +1,5 @@
-import type { ChannelConfig } from "../../types/channel.types";
-import { SenderNumberStatus } from "../../types/channel.types";
+import type { ChannelConfig } from "../../types/channel.types.js";
+import { SenderNumberStatus } from "../../types/channel.types.js";
 
 // Define a service-specific SenderNumber interface that extends the types from channel.types
 export interface ServiceSenderNumber {

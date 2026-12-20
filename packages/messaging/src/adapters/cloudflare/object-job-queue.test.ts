@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { JobProcessor } from "../../queue/job.processor";
-import { JobStatus } from "../../queue/job-queue.interface";
+import { JobProcessor } from "../../queue/job.processor.js";
+import { JobStatus } from "../../queue/job-queue.interface.js";
 import {
   type CloudflareObjectJob,
   CloudflareObjectJobQueue,
   createDurableObjectJobQueue,
   JOB_LEASE_EXPIRED,
-} from "./index";
-import type { CloudflareDurableObjectStorageLike } from "./object-storage";
+} from "./index.js";
+import type { CloudflareDurableObjectStorageLike } from "./object-storage.js";
 
 const START = new Date("2026-09-26T00:00:00.000Z").getTime();
 

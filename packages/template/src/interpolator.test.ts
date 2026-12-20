@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { interpolate } from "./interpolator";
+import { interpolate } from "./interpolator.js";
 
 describe("interpolator", () => {
   test("should replace simple variables", () => {

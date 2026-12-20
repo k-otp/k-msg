@@ -4,13 +4,13 @@
  */
 
 import { logger } from "@k-msg/core";
-import { EventEmitter } from "../shared/event-emitter";
+import { EventEmitter } from "../shared/event-emitter.js";
 import {
   isFileNotFoundError,
   requireFileStorageAdapter,
   resolveStoragePath,
-} from "../shared/file-storage";
-import type { DispatchJob, QueueConfig } from "./types";
+} from "../shared/file-storage.js";
+import type { DispatchJob, QueueConfig } from "./types.js";
 
 export class QueueManager extends EventEmitter {
   private config: QueueConfig;

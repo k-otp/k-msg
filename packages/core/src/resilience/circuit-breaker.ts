@@ -2,7 +2,7 @@
  * Circuit breaker pattern implementation
  */
 
-import { KMsgError, KMsgErrorCode } from "../errors";
+import { KMsgError, KMsgErrorCode } from "../errors.js";
 
 export interface CircuitBreakerOptions {
   /** Consecutive failures that open the circuit. */

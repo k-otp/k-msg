@@ -7,11 +7,11 @@ export {
   type AnomalyAlgorithm,
   type AnomalyDetectionConfig,
   AnomalyDetector,
-} from "./anomaly.detector";
+} from "./anomaly.detector.js";
 
 export {
   type Recommendation,
   type RecommendationConfig,
   RecommendationEngine,
   type RecommendationRule,
-} from "./recommendation.engine";
+} from "./recommendation.engine.js";

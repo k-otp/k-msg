@@ -1,4 +1,4 @@
-import type { FieldCryptoKeyContext } from "./types";
+import type { FieldCryptoKeyContext } from "./types.js";
 
 export interface ActiveKidRolloutBucket {
   kid: string;

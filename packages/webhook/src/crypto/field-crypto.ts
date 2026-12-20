@@ -10,7 +10,7 @@ import {
   resolveFieldEncryptKid,
   toCiphertextEnvelopeString,
 } from "@k-msg/core";
-import { isBeforeDeliveryCursor } from "../runtime/persistence";
+import { isBeforeDeliveryCursor } from "../runtime/persistence.js";
 import type {
   WebhookDeliveryListOptions,
   WebhookDeliveryStore,
@@ -18,13 +18,16 @@ import type {
   WebhookPersistence,
   WebhookRuntimeFieldCryptoOptions,
   WebhookTenantMigrationResult,
-} from "../runtime/types";
-import type { WebhookDelivery, WebhookEndpoint } from "../types/webhook.types";
+} from "../runtime/types.js";
+import type {
+  WebhookDelivery,
+  WebhookEndpoint,
+} from "../types/webhook.types.js";
 import {
   hasUndecryptableSecret,
   markSecretUndecryptable,
   unmarkSecret,
-} from "./undecryptable-secret";
+} from "./undecryptable-secret.js";
 
 // Values are encrypted and returned exactly as given, not trimmed: a secret
 // with surrounding whitespace still signs as it is without field crypto.

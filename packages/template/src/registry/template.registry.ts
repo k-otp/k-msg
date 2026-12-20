@@ -2,13 +2,13 @@
  * Template Registry - Manages templates across providers and categories
  */
 
-import { TemplateValidator } from "../parser/validator";
-import { EventEmitter } from "../shared/event-emitter";
+import { TemplateValidator } from "../parser/validator.js";
+import { EventEmitter } from "../shared/event-emitter.js";
 import type {
   AlimTalkTemplate,
   TemplateCategory,
   TemplateStatus,
-} from "../types/template.types";
+} from "../types/template.types.js";
 
 export interface TemplateSearchFilters {
   provider?: string;

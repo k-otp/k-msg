@@ -1,16 +1,16 @@
-import type { WebhookPersistence } from "../../runtime/types";
-import type { D1DatabaseLike } from "./d1-client";
-import { D1WebhookDeliveryStore } from "./d1-delivery.store";
-import { D1WebhookEndpointStore } from "./d1-endpoint.store";
+import type { WebhookPersistence } from "../../runtime/types.js";
+import type { D1DatabaseLike } from "./d1-client.js";
+import { D1WebhookDeliveryStore } from "./d1-delivery.store.js";
+import { D1WebhookEndpointStore } from "./d1-endpoint.store.js";
 import {
   buildWebhookSchemaSql,
   DEFAULT_WEBHOOK_DELIVERY_TABLE,
   DEFAULT_WEBHOOK_ENDPOINT_TABLE,
   initializeWebhookSchema,
   type WebhookSchemaOptions,
-} from "./sql-schema";
+} from "./sql-schema.js";
 
-export type { D1DatabaseLike, D1PreparedStatementLike } from "./d1-client";
+export type { D1DatabaseLike, D1PreparedStatementLike } from "./d1-client.js";
 export type { WebhookSchemaOptions };
 export {
   buildWebhookSchemaSql,

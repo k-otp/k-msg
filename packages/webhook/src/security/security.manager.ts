@@ -3,7 +3,7 @@ import { hmac } from "@noble/hashes/hmac.js";
 import { sha1 } from "@noble/hashes/legacy.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import type { WebhookConfig } from "../types/webhook.types";
+import type { WebhookConfig } from "../types/webhook.types.js";
 
 export interface SecurityConfig {
   algorithm: "sha256" | "sha1";

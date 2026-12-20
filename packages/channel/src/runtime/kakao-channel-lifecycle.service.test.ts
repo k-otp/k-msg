@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { KMsgErrorCode, ok, type ProviderOnboardingSpec } from "@k-msg/core";
-import { KakaoChannelLifecycleService } from "./kakao-channel-lifecycle.service";
-import type { KakaoChannelRuntimeProvider } from "./types";
+import { KakaoChannelLifecycleService } from "./kakao-channel-lifecycle.service.js";
+import type { KakaoChannelRuntimeProvider } from "./types.js";
 
 function createSpec(input: {
   providerId: string;

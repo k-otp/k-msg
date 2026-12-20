@@ -2,20 +2,20 @@
  * Runtime webhook APIs
  */
 
-export { migrateWebhookFieldCryptoToTenant } from "./crypto/field-crypto";
-export { RetryManager } from "./retry/retry.manager";
+export { migrateWebhookFieldCryptoToTenant } from "./crypto/field-crypto.js";
+export { RetryManager } from "./retry/retry.manager.js";
 export {
   DEFAULT_ENDPOINT_VALIDATION_OPTIONS,
   type EndpointValidationOptions,
   resolveEndpointValidationOptions,
   validateEndpointUrl,
-} from "./runtime/endpoint-validation";
+} from "./runtime/endpoint-validation.js";
 export {
   WebhookEndpointConflictError,
   WebhookHostNotAllowedError,
-} from "./runtime/errors";
-export { endpointMatchesEvent } from "./runtime/event-matcher";
-export { createInMemoryWebhookPersistence } from "./runtime/persistence";
+} from "./runtime/errors.js";
+export { endpointMatchesEvent } from "./runtime/event-matcher.js";
+export { createInMemoryWebhookPersistence } from "./runtime/persistence.js";
 export type {
   WebhookDeliveryListOptions,
   WebhookDeliveryStore,
@@ -28,15 +28,15 @@ export type {
   WebhookRuntimeSecurityOptions,
   WebhookRuntimeTestPayload,
   WebhookTenantMigrationResult,
-} from "./runtime/types";
+} from "./runtime/types.js";
 export {
   addEndpoints,
   type HttpClient,
   probeEndpoint,
   resolveWebhookSecurityOptions,
   WebhookRuntimeService,
-} from "./runtime/webhook-runtime.service";
-export { SecurityManager } from "./security/security.manager";
+} from "./runtime/webhook-runtime.service.js";
+export { SecurityManager } from "./security/security.manager.js";
 export {
   type VerifiedWebhookRequest,
   type VerifyWebhookRequestOptions,
@@ -45,15 +45,15 @@ export {
   type WebhookRequestHeaders,
   WebhookVerificationError,
   type WebhookVerificationErrorCode,
-} from "./security/verify-webhook-request";
+} from "./security/verify-webhook-request.js";
 export {
   DefaultHttpClient,
   WebhookDispatcher,
-} from "./services/webhook.dispatcher";
+} from "./services/webhook.dispatcher.js";
 export type {
   WebhookRegistryCryptoOptions,
   WebhookRegistryOptions,
-} from "./services/webhook.registry";
+} from "./services/webhook.registry.js";
 
 export type {
   WebhookAttempt,
@@ -68,10 +68,10 @@ export type {
   WebhookSecurity,
   WebhookStats,
   WebhookTestResult,
-} from "./types/webhook.types";
+} from "./types/webhook.types.js";
 export {
   WebhookDeliverySchema,
   WebhookEndpointSchema,
   WebhookEventSchema,
   WebhookEventType,
-} from "./types/webhook.types";
+} from "./types/webhook.types.js";

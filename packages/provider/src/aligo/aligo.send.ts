@@ -11,28 +11,28 @@ import {
   fillTemplatePlaceholders,
   findMissingTemplateVariables,
   listTemplatePlaceholders,
-} from "../shared/template-variables";
-import { mapAligoError } from "./aligo.error";
-import { ensureAligoKakaoOk, requestAligo } from "./aligo.http";
+} from "../shared/template-variables.js";
+import { mapAligoError } from "./aligo.error.js";
+import { ensureAligoKakaoOk, requestAligo } from "./aligo.http.js";
 import type {
   AligoMessageType,
   AligoRuntimeContext,
-} from "./aligo.internal.types";
+} from "./aligo.internal.types.js";
 import {
   formatAligoDate,
   getAligoEndpoint,
   normalizeAligoCode,
   resolveImageRef,
-} from "./aligo.shared.helpers";
+} from "./aligo.shared.helpers.js";
 import {
   aligoTemplateContentKey,
   fetchAligoTemplateContent,
-} from "./aligo.template-content";
+} from "./aligo.template-content.js";
 import type {
   AligoKakaoSendResponse,
   AligoResponse,
   AligoSMSRequest,
-} from "./types/aligo";
+} from "./types/aligo.js";
 
 function toProviderMessageId(
   value: number | string | null | undefined,

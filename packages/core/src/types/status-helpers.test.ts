@@ -11,7 +11,7 @@ import {
   KMSG_POLLABLE_STATUSES,
   KMSG_TERMINAL_STATUSES,
   resolveFailedPrimaryDeliveryStatus,
-} from "./index";
+} from "./index.js";
 
 describe("k-msg status/message helpers", () => {
   test("exports canonical message and delivery constants", () => {

@@ -1,8 +1,8 @@
 import { fail, KMsgError, KMsgErrorCode, ok, type Result } from "@k-msg/core";
-import { isObjectRecord } from "../shared/type-guards";
-import { mapAligoKakaoError } from "./aligo.error";
-import { ensureAligoKakaoOk, requestAligo } from "./aligo.http";
-import type { AligoRuntimeContext } from "./aligo.internal.types";
+import { isObjectRecord } from "../shared/type-guards.js";
+import { mapAligoKakaoError } from "./aligo.error.js";
+import { ensureAligoKakaoOk, requestAligo } from "./aligo.http.js";
+import type { AligoRuntimeContext } from "./aligo.internal.types.js";
 
 /**
  * Aligo templates belong to a Kakao sender profile, so both name one. They are

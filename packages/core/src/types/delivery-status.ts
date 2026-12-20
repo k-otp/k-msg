@@ -1,4 +1,4 @@
-import type { MessageType } from "./message";
+import type { MessageType } from "./message.js";
 
 export type DeliveryStatus =
   | "PENDING"

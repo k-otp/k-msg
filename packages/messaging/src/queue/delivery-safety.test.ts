@@ -4,12 +4,15 @@ import {
   CloudflareObjectJobQueue,
   createDurableObjectJobQueue,
   createR2JobQueue,
-} from "../adapters/cloudflare";
-import { MessageStatus } from "../types/message.types";
-import { MessageJobProcessor, MessageJobTooLargeError } from "./job.processor";
-import { JobCheckpointLostError, JobStatus } from "./job-queue.interface";
-import { MessageRetryHandler } from "./retry.handler";
-import { SQLiteJobQueue } from "./sqlite-job-queue";
+} from "../adapters/cloudflare/index.js";
+import { MessageStatus } from "../types/message.types.js";
+import {
+  MessageJobProcessor,
+  MessageJobTooLargeError,
+} from "./job.processor.js";
+import { JobCheckpointLostError, JobStatus } from "./job-queue.interface.js";
+import { MessageRetryHandler } from "./retry.handler.js";
+import { SQLiteJobQueue } from "./sqlite-job-queue.js";
 
 const queues: SQLiteJobQueue<any>[] = [];
 afterEach(() => {

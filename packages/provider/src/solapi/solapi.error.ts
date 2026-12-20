@@ -8,7 +8,7 @@ import {
   NetworkError,
   ServerError,
 } from "solapi";
-import { isObjectRecord } from "../shared/type-guards";
+import { isObjectRecord } from "../shared/type-guards.js";
 
 export function mapSolapiError(error: unknown, providerId: string): KMsgError {
   if (error instanceof KMsgError) return error;

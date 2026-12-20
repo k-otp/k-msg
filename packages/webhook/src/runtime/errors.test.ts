@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { WebhookEndpointConflictError } from "./errors";
+import { WebhookEndpointConflictError } from "./errors.js";
 
-type ErrorsModule = typeof import("./errors");
+type ErrorsModule = typeof import("./errors.js");
 
 describe("WebhookEndpointConflictError", () => {
   // The build bundles each entry point on its own, so the root and

@@ -4,8 +4,11 @@
  */
 
 import { logger } from "@k-msg/core";
-import type { AggregatedMetric, InsightData } from "../types/analytics.types";
-import { MetricType } from "../types/analytics.types";
+import type {
+  AggregatedMetric,
+  InsightData,
+} from "../types/analytics.types.js";
+import { MetricType } from "../types/analytics.types.js";
 
 export interface RecommendationConfig {
   rules: RecommendationRule[];

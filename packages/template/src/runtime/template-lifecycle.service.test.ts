@@ -6,7 +6,7 @@ import {
   type TemplateInspectionProvider,
   type TemplateProvider,
 } from "@k-msg/core";
-import { TemplateLifecycleService } from "./template-lifecycle.service";
+import { TemplateLifecycleService } from "./template-lifecycle.service.js";
 
 describe("TemplateLifecycleService", () => {
   const mockTemplate: Template = {

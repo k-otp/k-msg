@@ -7,18 +7,18 @@ import {
   test,
 } from "bun:test";
 import { createHmac } from "node:crypto";
-import { WebhookHostNotAllowedError } from "../runtime/errors";
+import { WebhookHostNotAllowedError } from "../runtime/errors.js";
 import {
   type WebhookConfig,
   type WebhookEndpoint,
   type WebhookEvent,
   WebhookEventType,
-} from "../types/webhook.types";
+} from "../types/webhook.types.js";
 import {
   DefaultHttpClient,
   type HttpClient,
   WebhookDispatcher,
-} from "./webhook.dispatcher";
+} from "./webhook.dispatcher.js";
 
 class StubHttpClient implements HttpClient {
   readonly calls: RequestInit[] = [];

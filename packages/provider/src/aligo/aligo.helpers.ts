@@ -6,5 +6,5 @@
  * - ./aligo.template.helpers (template-only)
  */
 
-export * from "./aligo.shared.helpers";
-export * from "./aligo.template.helpers";
+export * from "./aligo.shared.helpers.js";
+export * from "./aligo.template.helpers.js";

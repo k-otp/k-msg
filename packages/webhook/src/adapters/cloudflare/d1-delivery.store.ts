@@ -1,11 +1,11 @@
 import type {
   WebhookDeliveryListOptions,
   WebhookDeliveryStore,
-} from "../../runtime/types";
+} from "../../runtime/types.js";
 import {
   type WebhookDelivery,
   WebhookEventType,
-} from "../../types/webhook.types";
+} from "../../types/webhook.types.js";
 import {
   type D1DatabaseLike,
   type D1Row,
@@ -14,7 +14,7 @@ import {
   safeJsonParse,
   toDate,
   toStringValue,
-} from "./d1-client";
+} from "./d1-client.js";
 
 interface DeliveryRow extends D1Row {
   id?: unknown;

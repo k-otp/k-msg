@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { IWINVProvider } from "./provider";
+import { IWINVProvider } from "./provider.js";
 
 function isEnabled(): boolean {
   return Bun.env.KMSG_LIVE_IWINV_ENABLED === "true";

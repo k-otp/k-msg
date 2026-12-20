@@ -1,1 +1,1 @@
-export * from "./mock.provider";
+export * from "./mock.provider.js";

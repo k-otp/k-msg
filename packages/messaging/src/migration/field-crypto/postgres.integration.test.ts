@@ -5,14 +5,14 @@ import {
 } from "@k-msg/core";
 import { SQL } from "bun";
 import postgres from "postgres";
-import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store";
+import { HyperdriveDeliveryTrackingStore } from "../../adapters/cloudflare/hyperdrive-delivery-tracking.store.js";
 import {
   type CloudflareSqlClient,
   createCloudflareSqlClient,
-} from "../../adapters/cloudflare/sql-client";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
-import { applyFieldCryptoMigration } from "./executor";
-import { planFieldCryptoMigration } from "./planner";
+} from "../../adapters/cloudflare/sql-client.js";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
+import { applyFieldCryptoMigration } from "./executor.js";
+import { planFieldCryptoMigration } from "./planner.js";
 
 // Runs against a real Postgres when KMSG_TEST_POSTGRES_URL names one, as a
 // user that can create schemas: the tests create, and then drop, their own.

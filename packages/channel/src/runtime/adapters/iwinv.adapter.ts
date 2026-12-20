@@ -1,7 +1,7 @@
 import type {
   KakaoChannelApiOperation,
   KakaoChannelRuntimeProvider,
-} from "../types";
+} from "../types.js";
 
 export class IwinvChannelAdapter {
   readonly mode = "manual" as const;

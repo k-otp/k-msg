@@ -6,14 +6,14 @@ import {
   type DeliveryTrackingTypeStrategy,
   getDeliveryTrackingSchemaSpec,
   resolveDeliveryTrackingSqlType,
-} from "./delivery-tracking-schema";
-import type { SqlDialect } from "./sql-client";
+} from "./delivery-tracking-schema.js";
+import type { SqlDialect } from "./sql-client.js";
 import {
   type CloudflareSqlSchemaTarget,
   DEFAULT_JOB_QUEUE_TABLE,
   type JobQueueIndexNames,
   resolveJobQueueIndexNames,
-} from "./sql-schema";
+} from "./sql-schema.js";
 
 export interface RenderDrizzleSchemaSourceOptions {
   dialect: SqlDialect;

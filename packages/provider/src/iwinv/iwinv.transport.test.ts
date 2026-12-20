@@ -5,7 +5,7 @@ import type {
   SendOptions,
 } from "@k-msg/core";
 import { KMsgErrorCode } from "@k-msg/core";
-import { IWINVSendProvider } from "./provider.send";
+import { IWINVSendProvider } from "./provider.send.js";
 
 const createProvider = () =>
   new IWINVSendProvider({

@@ -1,4 +1,7 @@
-export { TemplateBuilder, TemplateBuilders } from "../builder/template.builder";
+export {
+  TemplateBuilder,
+  TemplateBuilders,
+} from "../builder/template.builder.js";
 export {
   type TemplateHistory,
   TemplateRegistry,
@@ -8,5 +11,5 @@ export {
   type TemplateSearchResult,
   type TemplateUsageStats,
   type TemplateVersion,
-} from "../registry/template.registry";
-export { InMemoryTemplateStore } from "./in-memory-template-store";
+} from "../registry/template.registry.js";
+export { InMemoryTemplateStore } from "./in-memory-template-store.js";

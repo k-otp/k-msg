@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { logger } from "@k-msg/core";
-import { WebhookEventType } from "../types/webhook.types";
-import { QueueManager } from "./queue.manager";
-import type { DispatchJob } from "./types";
+import { WebhookEventType } from "../types/webhook.types.js";
+import { QueueManager } from "./queue.manager.js";
+import type { DispatchJob } from "./types.js";
 
 function createJob(scheduledAt: Date): DispatchJob {
   return {

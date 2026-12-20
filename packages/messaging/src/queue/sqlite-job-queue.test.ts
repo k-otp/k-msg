@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { unlink } from "node:fs/promises";
-import { JobStatus } from "./job-queue.interface";
-import { SQLiteJobQueue } from "./sqlite-job-queue";
+import { JobStatus } from "./job-queue.interface.js";
+import { SQLiteJobQueue } from "./sqlite-job-queue.js";
 
 interface TestJobData {
   value?: number;

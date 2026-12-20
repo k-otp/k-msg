@@ -2,14 +2,14 @@
  * Delivery tracking system for messages
  */
 
-import { EventEmitter } from "../shared/event-emitter";
-import { logBackgroundFailure } from "../shared/log-background-failure";
+import { EventEmitter } from "../shared/event-emitter.js";
+import { logBackgroundFailure } from "../shared/log-background-failure.js";
 import {
   type DeliveryReport,
   type MessageEvent,
   MessageEventType,
   MessageStatus,
-} from "../types/message.types";
+} from "../types/message.types.js";
 
 export interface DeliveryTrackingOptions {
   trackingInterval: number;

@@ -7,11 +7,11 @@ import {
   type MessageVariables,
   type SendOptions,
 } from "@k-msg/core";
-import { isObjectRecord } from "../shared/type-guards";
+import { isObjectRecord } from "../shared/type-guards.js";
 import type {
   SolapiKakaoButton,
   SolapiMessageType,
-} from "./solapi.internal.types";
+} from "./solapi.internal.types.js";
 
 export function mapSolapiStatusCode(statusCode?: string): DeliveryStatus {
   if (!statusCode) return "UNKNOWN";
@@ -120,7 +120,7 @@ export function toSolapiMessageType(options: SendOptions): SolapiMessageType {
     case "FRIENDTALK":
       return (typeof options.imageUrl === "string" &&
         options.imageUrl.trim().length > 0) ||
-        Boolean(options.media?.image)
+        options.media?.image
         ? "CTI"
         : "CTA";
     default:

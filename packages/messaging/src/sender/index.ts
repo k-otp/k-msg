@@ -1,1 +1,1 @@
-export { BulkMessageSender } from "./bulk.sender";
+export { BulkMessageSender } from "./bulk.sender.js";

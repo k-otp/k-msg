@@ -21,7 +21,7 @@ import {
   SenderNumberCategory,
   SenderNumberStatus,
   VerificationStatus,
-} from "./toolkit";
+} from "./toolkit/index.js";
 
 describe("KakaoChannelManager", () => {
   test("should create Kakao AlimTalk channel", async () => {

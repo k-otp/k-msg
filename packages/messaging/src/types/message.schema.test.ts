@@ -3,7 +3,7 @@ import {
   MessageRequestSchema,
   SchedulingOptionsSchema,
   SendingOptionsSchema,
-} from "./message.schema";
+} from "./message.schema.js";
 
 describe("message.schema", () => {
   test("applies defaults for retryCount and priority", () => {

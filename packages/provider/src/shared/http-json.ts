@@ -1,4 +1,4 @@
-import { isObjectRecord } from "./type-guards";
+import { isObjectRecord } from "./type-guards.js";
 
 export function safeParseJson(text: string): unknown {
   if (!text) return {};

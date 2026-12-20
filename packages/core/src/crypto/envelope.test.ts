@@ -3,7 +3,7 @@ import {
   assertCryptoEnvelopeV1,
   createAesGcmFieldCryptoProvider,
   toCiphertextEnvelopeString,
-} from "./types";
+} from "./types.js";
 
 const KEY = Buffer.alloc(32, 3).toString("base64url");
 

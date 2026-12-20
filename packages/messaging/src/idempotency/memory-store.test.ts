@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { describeIdempotencyStoreContract } from "../test-utils/idempotency-store-contract";
-import { InMemoryIdempotencyStore } from "./memory-store";
-import type { IdempotencyRecord } from "./types";
+import { describeIdempotencyStoreContract } from "../test-utils/idempotency-store-contract.js";
+import { InMemoryIdempotencyStore } from "./memory-store.js";
+import type { IdempotencyRecord } from "./types.js";
 
 describeIdempotencyStoreContract(
   "InMemoryIdempotencyStore",

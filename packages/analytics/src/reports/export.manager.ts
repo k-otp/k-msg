@@ -9,7 +9,7 @@ import type {
   AggregatedMetric,
   AnalyticsReport,
   InsightData,
-} from "../types/analytics.types";
+} from "../types/analytics.types.js";
 
 export interface ExportConfig {
   formats: ExportFormat[];

@@ -4,19 +4,19 @@
  * @packageDocumentation
  */
 
-export { LoadBalancer } from "../dispatcher/load-balancer";
-export { QueueManager } from "../dispatcher/queue.manager";
+export { LoadBalancer } from "../dispatcher/load-balancer.js";
+export { QueueManager } from "../dispatcher/queue.manager.js";
 export type {
   CircuitBreakerState,
   DispatchConfig,
   DispatchJob,
   LoadBalancerConfig,
   QueueConfig,
-} from "../dispatcher/types";
+} from "../dispatcher/types.js";
 
-export { DeliveryStore } from "../registry/delivery.store";
-export { EndpointManager } from "../registry/endpoint.manager";
-export { EventStore } from "../registry/event.store";
+export { DeliveryStore } from "../registry/delivery.store.js";
+export { EndpointManager } from "../registry/endpoint.manager.js";
+export { EventStore } from "../registry/event.store.js";
 export type {
   DeliveryFilter,
   EndpointFilter,
@@ -24,19 +24,19 @@ export type {
   PaginationOptions,
   SearchResult,
   StorageConfig,
-} from "../registry/types";
-export { RetryManager } from "../retry/retry.manager";
-export { SecurityManager } from "../security/security.manager";
+} from "../registry/types.js";
+export { RetryManager } from "../retry/retry.manager.js";
+export { SecurityManager } from "../security/security.manager.js";
 export {
   DefaultHttpClient,
   type HttpClient,
   MockHttpClient,
   WebhookDispatcher,
-} from "../services/webhook.dispatcher";
+} from "../services/webhook.dispatcher.js";
 export type {
   WebhookRegistryCryptoOptions,
   WebhookRegistryOptions,
-} from "../services/webhook.registry";
-export { WebhookRegistry } from "../services/webhook.registry";
+} from "../services/webhook.registry.js";
+export { WebhookRegistry } from "../services/webhook.registry.js";
 
-export type { FileStorageAdapter } from "../shared/file-storage";
+export type { FileStorageAdapter } from "../shared/file-storage.js";

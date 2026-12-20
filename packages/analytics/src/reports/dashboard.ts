@@ -9,8 +9,8 @@ import type {
   AnalyticsQuery,
   AnalyticsResult,
   InsightData,
-} from "../types/analytics.types";
-import { MetricType } from "../types/analytics.types";
+} from "../types/analytics.types.js";
+import { MetricType } from "../types/analytics.types.js";
 
 export interface DashboardConfig {
   refreshInterval: number; // ms

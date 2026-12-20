@@ -1,6 +1,9 @@
 import { fail, ok, type Result } from "@k-msg/core";
-import type { WebhookConfig } from "../types/webhook.types";
-import { SecurityManager, WEBHOOK_TIMESTAMP_HEADER } from "./security.manager";
+import type { WebhookConfig } from "../types/webhook.types.js";
+import {
+  SecurityManager,
+  WEBHOOK_TIMESTAMP_HEADER,
+} from "./security.manager.js";
 
 const DEFAULT_TOLERANCE_MS = 5 * 60 * 1000;
 

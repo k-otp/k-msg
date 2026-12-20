@@ -6,18 +6,18 @@ import {
   type ProviderRequestContext,
   type Result,
 } from "@k-msg/core";
-import { safeParseJson, toRecordOrFallback } from "../shared/http-json";
+import { safeParseJson, toRecordOrFallback } from "../shared/http-json.js";
 import {
   fetchWithProviderContext,
   toProviderTransportError,
-} from "../shared/provider-transport";
-import { isObjectRecord } from "../shared/type-guards";
+} from "../shared/provider-transport.js";
+import { isObjectRecord } from "../shared/type-guards.js";
 import {
   getAlimTalkHeaders,
   mapIwinvCodeToKMsgErrorCode,
   normalizeIwinvCode,
-} from "./iwinv.alimtalk.helpers";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
+} from "./iwinv.alimtalk.helpers.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
 
 const BUTTON_LINK_FIELDS = ["linkMo", "linkPc", "linkIos", "linkAnd"] as const;
 

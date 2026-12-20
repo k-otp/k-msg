@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { KMsgErrorCode } from "@k-msg/core";
 import { MessageNotReceivedError } from "solapi";
-import { SolapiProvider } from "./provider";
+import { SolapiProvider } from "./provider.js";
 import type {
   SolapiSdkClient,
   SolapiSendOneMessage,
   SolapiSendRequestConfig,
-} from "./solapi.internal.types";
-import type { SolapiConfig } from "./types/solapi";
+} from "./solapi.internal.types.js";
+import type { SolapiConfig } from "./types/solapi.js";
 
 function createStubClient(mode: "v5" | "v6" = "v5") {
   type SendOneResponse = Awaited<

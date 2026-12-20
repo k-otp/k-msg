@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { KMsgErrorCode } from "@k-msg/core";
-import { AligoProvider } from "./provider";
+import { AligoProvider } from "./provider.js";
 
 // Bun's `typeof fetch` also declares `preconnect`, which these stubs never use.
 const fetchStub = globalThis as unknown as {

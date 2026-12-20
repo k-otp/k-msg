@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { ProviderFetch, SendOptions } from "@k-msg/core";
 import { KMsgErrorCode } from "@k-msg/core";
-import { AligoSendProvider } from "./provider.send";
+import { AligoSendProvider } from "./provider.send.js";
 
 const createProvider = () =>
   new AligoSendProvider({

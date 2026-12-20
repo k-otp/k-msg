@@ -1,6 +1,6 @@
 import type { ProviderRequestContext } from "@k-msg/core";
-import type { TemplateContentCache } from "../shared/template-content-cache";
-import type { AligoConfig } from "./types/aligo";
+import type { TemplateContentCache } from "../shared/template-content-cache.js";
+import type { AligoConfig } from "./types/aligo.js";
 
 export type AligoMessageType =
   | "SMS"

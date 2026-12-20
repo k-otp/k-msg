@@ -10,8 +10,8 @@ import {
   type TemplateUpdateInput,
 } from "@k-msg/core";
 import { validateTemplatePayload } from "@k-msg/template/send";
-import { safeParseJson, toRecordOrFallback } from "../shared/http-json";
-import { isObjectRecord } from "../shared/type-guards";
+import { safeParseJson, toRecordOrFallback } from "../shared/http-json.js";
+import { isObjectRecord } from "../shared/type-guards.js";
 import {
   getAlimTalkHeaders,
   mapIwinvCodeToKMsgErrorCode,
@@ -19,9 +19,9 @@ import {
   normalizeIwinvCode,
   requireAlimTalkApiKey,
   toIwinvTemplateStatus,
-} from "./iwinv.alimtalk.helpers";
-import type { NormalizedIwinvConfig } from "./iwinv.internal.types";
-import { parseIwinvDateTime } from "./iwinv.time";
+} from "./iwinv.alimtalk.helpers.js";
+import type { NormalizedIwinvConfig } from "./iwinv.internal.types.js";
+import { parseIwinvDateTime } from "./iwinv.time.js";
 
 async function readIwinvTemplateResponse(
   response: Response,

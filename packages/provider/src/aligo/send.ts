@@ -10,5 +10,5 @@ export {
   createAligoSendProvider,
   createDefaultAligoSendProvider as createDefaultAligoProvider,
   createDefaultAligoSendProvider,
-} from "./provider.send";
-export type { AligoConfig } from "./types/aligo";
+} from "./provider.send.js";
+export type { AligoConfig } from "./types/aligo.js";

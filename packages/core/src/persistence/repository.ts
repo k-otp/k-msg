@@ -1,6 +1,6 @@
-import type { KMsgError } from "../errors";
-import type { Result } from "../result";
-import type { SendInput, SendResult } from "../types/message";
+import type { KMsgError } from "../errors.js";
+import type { Result } from "../result.js";
+import type { SendInput, SendResult } from "../types/message.js";
 
 export type PersistenceStrategy = "none" | "log" | "queue" | "full";
 

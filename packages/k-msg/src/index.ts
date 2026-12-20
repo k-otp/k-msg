@@ -46,4 +46,4 @@ export {
   type KMsgRoutingConfig,
 } from "@k-msg/messaging";
 // Deprecated: field-crypto helpers moved to `k-msg/core`.
-export * from "./deprecated-crypto";
+export * from "./deprecated-crypto.js";

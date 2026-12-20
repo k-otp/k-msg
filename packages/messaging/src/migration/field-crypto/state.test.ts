@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import type {
   CloudflareSqlClient,
   SqlDialect,
-} from "../../adapters/cloudflare/sql-client";
-import { buildFieldCryptoMigrationMetaSchemaSql } from "../../adapters/cloudflare/sql-schema";
-import { ensureFieldCryptoMigrationStateTables } from "./state";
+} from "../../adapters/cloudflare/sql-client.js";
+import { buildFieldCryptoMigrationMetaSchemaSql } from "../../adapters/cloudflare/sql-schema.js";
+import { ensureFieldCryptoMigrationStateTables } from "./state.js";
 
 function statementsOf(sql: string): string[] {
   return sql

@@ -2,8 +2,8 @@ import type {
   DeliveryTrackingRetentionClass,
   DeliveryTrackingRetentionConfig,
   DeliveryTrackingRetentionPreset,
-} from "./store.interface";
-import type { TrackingRecord } from "./types";
+} from "./store.interface.js";
+import type { TrackingRecord } from "./types.js";
 
 /**
  * Retention days of the `kr-b2b-baseline` preset.

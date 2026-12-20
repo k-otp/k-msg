@@ -1,4 +1,4 @@
-import type { WebhookConfig } from "../types/webhook.types";
+import type { WebhookConfig } from "../types/webhook.types.js";
 
 export interface RetryConfig {
   maxRetries: number;

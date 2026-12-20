@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { BunSqlDeliveryTrackingStore } from "./bun-sql.store";
-import { SqliteDeliveryTrackingStore } from "./sqlite.store";
+import { BunSqlDeliveryTrackingStore } from "./bun-sql.store.js";
+import { SqliteDeliveryTrackingStore } from "./sqlite.store.js";
 
 describe("Delivery tracking store init behavior", () => {
   test("SqliteDeliveryTrackingStore retries init after failure and self-inits", async () => {

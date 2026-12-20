@@ -40,6 +40,7 @@ Validates publishable package tarballs with `npm pack --dry-run --json`.
   - package tarball excludes sourcemap files (`.map`)
   - built ESM and CommonJS entrypoints pass the package artifact contract
     below
+  - the packed type declarations pass [`check-package-types.mjs`](#check-package-typesmjs)
 
 ## `check-package-artifacts.mjs`
 
@@ -126,6 +127,56 @@ Do not advance the Bun baseline until the candidate version passes all of:
 
 Run every command with the same candidate Bun binary that the release workflow
 will use.
+
+## `check-package-types.mjs`
+
+Checks the type declarations of every publishable package as consumers
+install them, so they resolve under `moduleResolution` `node16`/`nodenext`
+(from ESM and CommonJS) and `bundler` without `skipLibCheck`.
+
+- Script path: `scripts/ci/check-package-types.mjs`
+- Helpers and their tests: `scripts/ci/package-types-lib.mjs`,
+  `scripts/ci/package-types-lib.test.mjs`
+- Canonical gate: `bun run check:package-types` (included in `check:ci`,
+  after `build:all`), also run by `npm-pack-smoke.sh` before publishing
+- Local run: `bun run build:all && bun run check:package-types`; pass
+  `--keep` to `node scripts/ci/check-package-types.mjs` to keep the temp
+  directory with the tarballs and the consumer project
+- Packs each package with `bun pm pack` (as `scripts/publish-oidc.sh` does),
+  then fails when:
+  - [arethetypeswrong](https://github.com/arethetypeswrong/arethetypeswrong.github.io)
+    (`attw <tarball> --profile node16`) reports any problem for node16 from
+    ESM, node16 from CommonJS, or bundler resolution
+  - [publint](https://publint.dev) (`publint run <tarball> --strict`) reports
+    an error or a warning, such as `types` interpreted as ESM under the
+    `require` condition; suggestions are printed but do not fail
+  - an export subpath does not select `.d.ts` for `import` and a matching
+    `.d.cts` for `require` (`require.types`)
+  - a consumer project with the tarballs extracted into `node_modules` fails
+    to type-check with `strict` and `skipLibCheck: false`, under
+    `module`/`moduleResolution` `nodenext` from `esm.ts` (every non-Bun-only
+    export) and `cjs.cts` (every `require` export), or under `bundler`
+    resolution from `bundler.ts` (every export, with Bun's types), or when
+    TypeScript does not load the `.d.cts` a `require()` import selects
+- Third-party dependencies of the consumer (`zod`, `@types/node`, ...) are
+  linked from the workspace install; the gate needs no network.
+
+Ignored results, and why:
+
+- `node10` resolution (the `node16` profile leaves it out). It ignores
+  `exports`, so subpaths such as `k-msg/core` cannot resolve under it; the
+  supported modes are listed in the root README.
+- `cjs-resolves-to-esm` for `ESM_ONLY_PACKAGES` (`@k-msg/webhook`). It ships
+  ESM only by design, and arethetypeswrong reports a `require()` of it as
+  "ESM (dynamic import only)". The helpers reject a listed package that has a
+  `require` condition and an unlisted package that lacks one.
+
+`tsc` emits only `.d.ts` for `.ts` sources, so each CommonJS-shipping
+package's `build:types` runs `scripts/toolchain/emit-cjs-declarations.ts`
+after `tsc` to write the `.d.cts` siblings. Relative imports in package
+sources carry explicit `.js` extensions, which Biome's `useImportExtensions`
+rule enforces under `packages/*/src`, so the emitted declarations resolve
+under node16/nodenext.
 
 ## `check-engines-floor.mjs`
 

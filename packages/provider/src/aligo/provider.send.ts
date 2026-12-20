@@ -14,18 +14,18 @@ import {
   type SendResult,
   type TemplateContext,
 } from "@k-msg/core";
-import { getProviderOnboardingSpec } from "../onboarding/specs";
-import { TemplateContentCache } from "../shared/template-content-cache";
-import type { AligoRuntimeContext } from "./aligo.internal.types";
+import { getProviderOnboardingSpec } from "../onboarding/specs.js";
+import { TemplateContentCache } from "../shared/template-content-cache.js";
+import type { AligoRuntimeContext } from "./aligo.internal.types.js";
 import {
   addKakaoChannel,
   listKakaoChannelCategories,
   listKakaoChannels,
   requestKakaoChannelAuth,
-} from "./aligo.kakao";
-import { sendWithAligo } from "./aligo.send";
-import { aligoTemplateContentKey } from "./aligo.template-content";
-import type { AligoConfig } from "./types/aligo";
+} from "./aligo.kakao.js";
+import { sendWithAligo } from "./aligo.send.js";
+import { aligoTemplateContentKey } from "./aligo.template-content.js";
+import type { AligoConfig } from "./types/aligo.js";
 
 export function resolveDefaultAligoConfig(): AligoConfig {
   return {

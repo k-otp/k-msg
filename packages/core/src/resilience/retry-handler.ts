@@ -2,7 +2,7 @@
  * Retry options and handler for K-Message Platform
  */
 
-import { ErrorUtils } from "../errors";
+import { ErrorUtils } from "../errors.js";
 
 export interface RetryOptions {
   maxAttempts?: number;

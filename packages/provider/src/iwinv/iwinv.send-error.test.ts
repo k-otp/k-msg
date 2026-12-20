@@ -9,12 +9,12 @@ import {
 import {
   getIWINVSendErrorReason,
   IWINV_PROVIDER_TEXT_MAX_LENGTH,
-} from "./iwinv.send-error";
-import { IWINVSendProvider } from "./provider.send";
+} from "./iwinv.send-error.js";
+import { IWINVSendProvider } from "./provider.send.js";
 import {
   IWINV_SEND_ERROR_REASONS,
   type IWINVSendErrorReason,
-} from "./types/iwinv";
+} from "./types/iwinv.js";
 
 const SENDER_MISMATCH_TEXT = "조직(업체) 발신번호가 일치하지 않습니다.";
 
@@ -723,9 +723,9 @@ describe("getIWINVSendErrorReason", () => {
   });
 
   test("is exported from the root and both IWINV entry points", async () => {
-    const root = await import("../index");
-    const iwinv = await import("./index");
-    const send = await import("./send");
+    const root = await import("../index.js");
+    const iwinv = await import("./index.js");
+    const send = await import("./send.js");
 
     for (const entry of [root, iwinv, send]) {
       expect(entry.getIWINVSendErrorReason).toBe(getIWINVSendErrorReason);

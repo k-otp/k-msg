@@ -3,7 +3,7 @@ import {
   AnalyticsQuerySchema,
   InsightDataSchema,
   MetricType,
-} from "./analytics.types";
+} from "./analytics.types.js";
 
 describe("analytics.types schema", () => {
   test("enforces query limit boundaries", () => {

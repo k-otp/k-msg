@@ -3,14 +3,14 @@ import { createHmac } from "node:crypto";
 import {
   type HttpClient,
   WebhookDispatcher,
-} from "../services/webhook.dispatcher";
-import { WebhookEventType } from "../types/webhook.types";
+} from "../services/webhook.dispatcher.js";
+import { WebhookEventType } from "../types/webhook.types.js";
 import {
   type VerifyWebhookRequestOptions,
   verifyWebhookRequest,
   WebhookVerificationError,
   type WebhookVerificationErrorCode,
-} from "./verify-webhook-request";
+} from "./verify-webhook-request.js";
 
 const SECRET = "whsec_receiver";
 const BODY = JSON.stringify({ id: "evt_1", type: "message.delivered" });

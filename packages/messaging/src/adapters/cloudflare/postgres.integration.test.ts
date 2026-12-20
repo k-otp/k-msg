@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import postgres from "postgres";
-import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store";
-import type { TrackingRecord } from "../../delivery-tracking/types";
-import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store";
-import { HyperdriveJobQueue } from "./hyperdrive-job-queue";
+import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store.js";
+import type { TrackingRecord } from "../../delivery-tracking/types.js";
+import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store.js";
+import { HyperdriveJobQueue } from "./hyperdrive-job-queue.js";
 import {
   type CloudflareSqlClient,
   createCloudflareSqlClient,
-} from "./sql-client";
-import { buildCloudflareSqlSchemaSql } from "./sql-schema";
+} from "./sql-client.js";
+import { buildCloudflareSqlSchemaSql } from "./sql-schema.js";
 
 // Runs against a real Postgres when KMSG_TEST_POSTGRES_URL names one, as a
 // superuser: the tests create, and then drop, their own schema and role.

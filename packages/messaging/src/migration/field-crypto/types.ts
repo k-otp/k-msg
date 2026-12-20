@@ -1,5 +1,5 @@
-import type { DeliveryTrackingFieldCryptoSchemaOptions } from "../../adapters/cloudflare/delivery-tracking-schema";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
+import type { DeliveryTrackingFieldCryptoSchemaOptions } from "../../adapters/cloudflare/delivery-tracking-schema.js";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
 
 export type FieldCryptoMigrationRunStatus =
   | "planned"

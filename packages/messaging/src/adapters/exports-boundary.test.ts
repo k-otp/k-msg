@@ -4,11 +4,11 @@ import type {
   KMsgDefaultsConfig,
   KMsgRoutingConfig,
   RoutingStrategy,
-} from "../index";
+} from "../index.js";
 
 describe("messaging export boundaries", () => {
   test("root export is runtime-neutral", async () => {
-    const root = await import("../index");
+    const root = await import("../index.js");
 
     expect("BunSqlDeliveryTrackingStore" in root).toBe(false);
     expect("SqliteDeliveryTrackingStore" in root).toBe(false);
@@ -25,7 +25,7 @@ describe("messaging export boundaries", () => {
   });
 
   test("root export types the KMsg config and estimates SMS bytes", async () => {
-    const root = await import("../index");
+    const root = await import("../index.js");
     const strategy: RoutingStrategy = "round_robin";
     const routing: KMsgRoutingConfig = {
       byType: { SMS: ["a", "b"] },
@@ -39,7 +39,7 @@ describe("messaging export boundaries", () => {
   });
 
   test("tracking subpath exports tracking symbols", async () => {
-    const tracking = await import("../tracking/index");
+    const tracking = await import("../tracking/index.js");
 
     expect(typeof tracking.createDeliveryTrackingHooks).toBe("function");
     expect(typeof tracking.DeliveryTrackingService).toBe("function");
@@ -49,13 +49,13 @@ describe("messaging export boundaries", () => {
   });
 
   test("sender subpath exports sender symbols", async () => {
-    const sender = await import("../sender/index");
+    const sender = await import("../sender/index.js");
 
     expect(typeof sender.BulkMessageSender).toBe("function");
   });
 
   test("queue subpath exports queue symbols", async () => {
-    const queue = await import("../queue/index");
+    const queue = await import("../queue/index.js");
 
     expect(typeof queue.JobStatus).toBe("object");
     expect<string>(queue.JobStatus.PENDING).toBe("pending");
@@ -64,7 +64,7 @@ describe("messaging export boundaries", () => {
   });
 
   test("bun adapter exports runtime-specific bun symbols", async () => {
-    const bunAdapter = await import("./bun/index");
+    const bunAdapter = await import("./bun/index.js");
 
     expect(typeof bunAdapter.BunSqlDeliveryTrackingStore).toBe("function");
     expect(typeof bunAdapter.SqliteDeliveryTrackingStore).toBe("function");
@@ -72,7 +72,7 @@ describe("messaging export boundaries", () => {
   });
 
   test("node adapter exports runtime-specific node symbols", async () => {
-    const nodeAdapter = await import("./node/index");
+    const nodeAdapter = await import("./node/index.js");
 
     expect(typeof nodeAdapter.DeliveryTracker).toBe("function");
     expect(typeof nodeAdapter.JobProcessor).toBe("function");
@@ -80,7 +80,7 @@ describe("messaging export boundaries", () => {
   });
 
   test("cloudflare adapter exports cloudflare symbols", async () => {
-    const cloudflareAdapter = await import("./cloudflare/index");
+    const cloudflareAdapter = await import("./cloudflare/index.js");
 
     expect(typeof cloudflareAdapter.HyperdriveDeliveryTrackingStore).toBe(
       "function",

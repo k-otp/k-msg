@@ -5,14 +5,14 @@ import * as sqliteCore from "drizzle-orm/sqlite-core";
 import type {
   DeliveryTrackingFieldCryptoSchemaOptions,
   DeliveryTrackingTypeStrategy,
-} from "./delivery-tracking-schema";
-import { renderDrizzleSchemaSource } from "./drizzle-schema";
-import type { SqlDialect } from "./sql-client";
+} from "./delivery-tracking-schema.js";
+import { renderDrizzleSchemaSource } from "./drizzle-schema.js";
+import type { SqlDialect } from "./sql-client.js";
 import {
   buildCloudflareSqlSchemaSql,
   buildJobQueueSchemaSql,
   initializeCloudflareSqlSchema,
-} from "./sql-schema";
+} from "./sql-schema.js";
 
 const TIME_COLUMNS = [
   "requested_at",

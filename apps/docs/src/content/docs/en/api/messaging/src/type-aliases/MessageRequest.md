@@ -7,4 +7,4 @@ title: "MessageRequest"
 
 > **MessageRequest** = `zt.input`\<`MessageRequestSchema`\>
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:27](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L27)
+Defined in: [packages/messaging/src/types/message.runtime.ts:28](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L28)

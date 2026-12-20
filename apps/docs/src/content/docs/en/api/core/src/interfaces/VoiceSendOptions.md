@@ -5,7 +5,7 @@ prev: false
 title: "VoiceSendOptions"
 ---
 
-Defined in: [packages/core/src/types/message.ts:212](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L212)
+Defined in: [packages/core/src/types/message.ts:222](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L222)
 
 ## Indexable
 
@@ -17,7 +17,7 @@ Defined in: [packages/core/src/types/message.ts:212](https://github.com/k-otp/k-
 
 > `optional` **counselorNumber?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:217](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L217)
+Defined in: [packages/core/src/types/message.ts:227](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L227)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [packages/core/src/types/message.ts:217](https://github.com/k-otp/k-
 
 > `optional` **headerMessage?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:214](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L214)
+Defined in: [packages/core/src/types/message.ts:224](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L224)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/core/src/types/message.ts:214](https://github.com/k-otp/k-
 
 > `optional` **replyRange?**: `2` \| `1` \| `8` \| `4` \| `3` \| `5` \| `7` \| `6` \| `9`
 
-Defined in: [packages/core/src/types/message.ts:216](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L216)
+Defined in: [packages/core/src/types/message.ts:226](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L226)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [packages/core/src/types/message.ts:216](https://github.com/k-otp/k-
 
 > `optional` **tailMessage?**: `string`
 
-Defined in: [packages/core/src/types/message.ts:215](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L215)
+Defined in: [packages/core/src/types/message.ts:225](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L225)
 
 ***
 
@@ -49,4 +49,4 @@ Defined in: [packages/core/src/types/message.ts:215](https://github.com/k-otp/k-
 
 > `optional` **voiceType?**: `"FEMALE"` \| `"MALE"`
 
-Defined in: [packages/core/src/types/message.ts:213](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L213)
+Defined in: [packages/core/src/types/message.ts:223](https://github.com/k-otp/k-msg/blob/main/packages/core/src/types/message.ts#L223)

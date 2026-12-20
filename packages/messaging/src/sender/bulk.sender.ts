@@ -8,8 +8,8 @@ import {
   type SendInput,
   type SendResult,
 } from "@k-msg/core";
-import type { KMsg } from "../k-msg";
-import { logBackgroundFailure } from "../shared/log-background-failure";
+import type { KMsg } from "../k-msg.js";
+import { logBackgroundFailure } from "../shared/log-background-failure.js";
 import {
   type BulkBatchResult,
   type BulkMessageRequest,
@@ -17,7 +17,7 @@ import {
   type BulkRecipient,
   MessageStatus,
   type RecipientResult,
-} from "../types/message.runtime";
+} from "../types/message.runtime.js";
 
 export class BulkMessageSender {
   private kmsg: KMsg;

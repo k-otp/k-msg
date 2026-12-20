@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fail, ok, Result } from "./result";
+import { fail, ok, Result } from "./result.js";
 
 describe("Result", () => {
   test("ok should create success result", () => {

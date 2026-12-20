@@ -1,20 +1,20 @@
 import {
   type DeliveryTrackingSchemaSpec,
   getDeliveryTrackingSchemaSpec,
-} from "../../adapters/cloudflare/delivery-tracking-schema";
+} from "../../adapters/cloudflare/delivery-tracking-schema.js";
 import type {
   CloudflareSqlClient,
   SqlDialect,
-} from "../../adapters/cloudflare/sql-client";
+} from "../../adapters/cloudflare/sql-client.js";
 import {
   ensureFieldCryptoMigrationStateTables,
   upsertFieldCryptoMigrationRun,
-} from "./state";
+} from "./state.js";
 import type {
   FieldCryptoMigrationPlan,
   FieldCryptoMigrationPlanInput,
   FieldCryptoMigrationRunRecord,
-} from "./types";
+} from "./types.js";
 
 export interface PlanFieldCryptoMigrationOptions
   extends FieldCryptoMigrationPlanInput {

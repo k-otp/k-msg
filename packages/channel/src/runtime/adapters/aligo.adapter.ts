@@ -12,7 +12,7 @@ import type {
   KakaoChannelAuthParams,
   KakaoChannelListParams,
   KakaoChannelRuntimeProvider,
-} from "../types";
+} from "../types.js";
 
 function unsupportedOperation(
   providerId: string,

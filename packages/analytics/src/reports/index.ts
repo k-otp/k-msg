@@ -9,11 +9,11 @@ export {
   type DashboardWidget,
   type KPIData,
   type WidgetData,
-} from "./dashboard";
+} from "./dashboard.js";
 
 export {
   type ExportConfig,
   type ExportFormat,
   ExportManager,
   type ExportResult,
-} from "./export.manager";
+} from "./export.manager.js";

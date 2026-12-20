@@ -5,7 +5,7 @@ prev: false
 title: "BatchSendResult"
 ---
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:18](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L18)
+Defined in: [packages/messaging/src/types/message.runtime.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L19)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:18](https://github.
 
 > **results**: [`Result`](/en/api/core/src/type-aliases/result/)\<[`SendResult`](/en/api/core/src/interfaces/sendresult/), [`KMsgError`](/en/api/core/src/classes/kmsgerror/)\>[]
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L20)
+Defined in: [packages/messaging/src/types/message.runtime.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L21)
 
 ***
 
@@ -21,4 +21,4 @@ Defined in: [packages/messaging/src/types/message.runtime.ts:20](https://github.
 
 > **total**: `number`
 
-Defined in: [packages/messaging/src/types/message.runtime.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L19)
+Defined in: [packages/messaging/src/types/message.runtime.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/types/message.runtime.ts#L20)

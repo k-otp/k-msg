@@ -14,7 +14,7 @@ import {
   type TrackingReconcileResult,
   type TrackingRecord,
   type TrackingUpdate,
-} from "./types";
+} from "./types.js";
 
 function isValidDate(value: unknown): value is Date {
   return value instanceof Date && !Number.isNaN(value.getTime());

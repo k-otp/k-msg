@@ -5,19 +5,19 @@ import type {
   SendInput,
   SendResult,
 } from "@k-msg/core";
-import type { HookContext } from "../hooks";
-import { logBackgroundFailure } from "../shared/log-background-failure";
-import { logFallbackFailure } from "../shared/log-fallback";
-import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "../sms-bytes";
-import { computeNextCheckAt, reconcileDeliveryStatuses } from "./reconciler";
+import type { HookContext } from "../hooks.js";
+import { logBackgroundFailure } from "../shared/log-background-failure.js";
+import { logFallbackFailure } from "../shared/log-fallback.js";
+import { DEFAULT_AUTO_LMS_BYTES, estimateSmsBytes } from "../sms-bytes.js";
+import { computeNextCheckAt, reconcileDeliveryStatuses } from "./reconciler.js";
 import type {
   DeliveryTrackingCountByField,
   DeliveryTrackingCountByRow,
   DeliveryTrackingListOptions,
   DeliveryTrackingRecordFilter,
   DeliveryTrackingStore,
-} from "./store.interface";
-import { InMemoryDeliveryTrackingStore } from "./stores/memory.store";
+} from "./store.interface.js";
+import { InMemoryDeliveryTrackingStore } from "./stores/memory.store.js";
 import {
   type ApiFailoverAttemptContext,
   type ApiFailoverClassificationContext,
@@ -26,7 +26,7 @@ import {
   type DeliveryTrackingPollingConfig,
   isTerminalDeliveryStatus,
   type TrackingRecord,
-} from "./types";
+} from "./types.js";
 
 // A deep copy, which never throws. Only raw and metadata hold free-form data,
 // and raw provider data may hold values structuredClone rejects, such as

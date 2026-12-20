@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   buildSendInputFromJob,
   buildSendInputFromJobDetailed,
-} from "./send-input.builder";
+} from "./send-input.builder.js";
 
 describe("buildSendInputFromJob", () => {
   test("builds ALIMTALK input and hydrates providerOptions", () => {

@@ -7,7 +7,7 @@ import type {
   DeliveryTrackingCryptoController,
   DeliveryTrackingCryptoOperationContext,
   DeliveryTrackingFieldCryptoControlSignalOptions,
-} from "./store.interface";
+} from "./store.interface.js";
 
 interface ScopeState {
   state: FieldCryptoCircuitState;

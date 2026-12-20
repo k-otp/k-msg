@@ -4,7 +4,7 @@ import {
   TemplateButtonSchema,
   TemplateCategory,
   TemplateStatus,
-} from "./template.types";
+} from "./template.types.js";
 
 describe("template.types schema", () => {
   test("rejects invalid button url", () => {

@@ -1,4 +1,4 @@
-import type { TemplateButton } from "../types/template.types";
+import type { TemplateButton } from "../types/template.types.js";
 
 export class ButtonParser {
   /**

@@ -26,8 +26,8 @@ import {
   type D1DatabaseLike,
   type D1PreparedStatementLike,
   HyperdriveJobQueue,
-} from "../adapters/cloudflare";
-import { JobProcessor } from "./job.processor";
+} from "../adapters/cloudflare/index.js";
+import { JobProcessor } from "./job.processor.js";
 import {
   JOB_LEASE_EXPIRED,
   type Job,
@@ -35,8 +35,8 @@ import {
   type JobQueue,
   type JobQueueCleanupOptions,
   JobStatus,
-} from "./job-queue.interface";
-import { SQLiteJobQueue } from "./sqlite-job-queue";
+} from "./job-queue.interface.js";
+import { SQLiteJobQueue } from "./sqlite-job-queue.js";
 
 // Every queue follows the same lease, schedule and cleanup rules: the KV, R2
 // and Durable Object queue, SQLiteJobQueue, and HyperdriveJobQueue on D1,

@@ -3,7 +3,7 @@ import {
   releaseExpiredLease,
   resolveCleanupOptions,
   resolveLeaseMs,
-} from "../../queue/job-lease";
+} from "../../queue/job-lease.js";
 import type {
   Job,
   JobDequeueOptions,
@@ -12,23 +12,23 @@ import type {
   JobQueueCleanupOptions,
   JobRetryDirective,
   JobSettleOptions,
-} from "../../queue/job-queue.interface";
+} from "../../queue/job-queue.interface.js";
 import {
   JOB_LEASE_EXPIRED,
   JobCheckpointLostError,
   JobStatus,
-} from "../../queue/job-queue.interface";
-import type { CloudflareSqlClient } from "./sql-client";
-import { runCloudflareSqlTransaction } from "./sql-client";
+} from "../../queue/job-queue.interface.js";
+import type { CloudflareSqlClient } from "./sql-client.js";
+import { runCloudflareSqlTransaction } from "./sql-client.js";
 import {
   jsonParameterSql,
   readJsonColumn,
   readJsonObjectColumn,
   selectJsonAsTextSql,
   toJsonText,
-} from "./sql-json";
-import type { JobQueueIndexNames } from "./sql-schema";
-import { initializeCloudflareSqlSchema } from "./sql-schema";
+} from "./sql-json.js";
+import type { JobQueueIndexNames } from "./sql-schema.js";
+import { initializeCloudflareSqlSchema } from "./sql-schema.js";
 
 type JobRow = Record<string, unknown>;
 

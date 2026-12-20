@@ -10,39 +10,74 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./tracking": {
-      "types": "./dist/tracking/index.d.ts",
-      "import": "./dist/tracking/index.mjs",
-      "require": "./dist/tracking/index.cjs"
+      "import": {
+        "types": "./dist/tracking/index.d.ts",
+        "default": "./dist/tracking/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tracking/index.d.cts",
+        "default": "./dist/tracking/index.cjs"
+      }
     },
     "./sender": {
-      "types": "./dist/sender/index.d.ts",
-      "import": "./dist/sender/index.mjs",
-      "require": "./dist/sender/index.cjs"
+      "import": {
+        "types": "./dist/sender/index.d.ts",
+        "default": "./dist/sender/index.mjs"
+      },
+      "require": {
+        "types": "./dist/sender/index.d.cts",
+        "default": "./dist/sender/index.cjs"
+      }
     },
     "./queue": {
-      "types": "./dist/queue/index.d.ts",
-      "import": "./dist/queue/index.mjs",
-      "require": "./dist/queue/index.cjs"
+      "import": {
+        "types": "./dist/queue/index.d.ts",
+        "default": "./dist/queue/index.mjs"
+      },
+      "require": {
+        "types": "./dist/queue/index.d.cts",
+        "default": "./dist/queue/index.cjs"
+      }
     },
     "./adapters/bun": {
-      "types": "./dist/adapters/bun/index.d.ts",
-      "import": "./dist/adapters/bun/index.mjs",
-      "require": "./dist/adapters/bun/index.cjs"
+      "import": {
+        "types": "./dist/adapters/bun/index.d.ts",
+        "default": "./dist/adapters/bun/index.mjs"
+      },
+      "require": {
+        "types": "./dist/adapters/bun/index.d.cts",
+        "default": "./dist/adapters/bun/index.cjs"
+      }
     },
     "./adapters/node": {
-      "types": "./dist/adapters/node/index.d.ts",
-      "import": "./dist/adapters/node/index.mjs",
-      "require": "./dist/adapters/node/index.cjs"
+      "import": {
+        "types": "./dist/adapters/node/index.d.ts",
+        "default": "./dist/adapters/node/index.mjs"
+      },
+      "require": {
+        "types": "./dist/adapters/node/index.d.cts",
+        "default": "./dist/adapters/node/index.cjs"
+      }
     },
     "./adapters/cloudflare": {
-      "types": "./dist/adapters/cloudflare/index.d.ts",
-      "import": "./dist/adapters/cloudflare/index.mjs",
-      "require": "./dist/adapters/cloudflare/index.cjs"
+      "import": {
+        "types": "./dist/adapters/cloudflare/index.d.ts",
+        "default": "./dist/adapters/cloudflare/index.mjs"
+      },
+      "require": {
+        "types": "./dist/adapters/cloudflare/index.d.cts",
+        "default": "./dist/adapters/cloudflare/index.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -52,7 +87,7 @@
     "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
     "build:esm": "bun build ./src/index.ts ./src/tracking/index.ts ./src/sender/index.ts ./src/queue/index.ts ./src/adapters/bun/index.ts ./src/adapters/node/index.ts ./src/adapters/cloudflare/index.ts --outdir ./dist --format esm --minify --sourcemap --entry-naming '[dir]/[name].mjs' --external 'bun:test' --external 'bun:sqlite' --external '@k-msg/*' --external 'zod' --external 'drizzle-orm'",
     "build:cjs": "bun build ./src/index.ts ./src/tracking/index.ts ./src/sender/index.ts ./src/queue/index.ts ./src/adapters/bun/index.ts ./src/adapters/node/index.ts ./src/adapters/cloudflare/index.ts --outdir ./dist --format cjs --minify --sourcemap --entry-naming '[dir]/[name].cjs' --external 'bun:test' --external 'bun:sqlite' --external '@k-msg/*' --external 'zod' --external 'drizzle-orm'",
-    "build:types": "tsc",
+    "build:types": "tsc && bun ../../scripts/toolchain/emit-cjs-declarations.ts dist",
     "dev": "tsc --watch",
     "test": "bun run test:unit",
     "test:unit": "bun test",
@@ -86,6 +121,7 @@
     "dist/**/*.cjs",
     "dist/**/*.mjs",
     "dist/**/*.d.ts",
+    "dist/**/*.d.cts",
     "README.md"
   ],
   "keywords": [

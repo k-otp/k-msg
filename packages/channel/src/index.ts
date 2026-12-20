@@ -2,9 +2,9 @@
  * Runtime channel APIs
  */
 
-export { KakaoChannelBindingResolver } from "./runtime/kakao-channel-binding-resolver";
-export { KakaoChannelCapabilityService } from "./runtime/kakao-channel-capability.service";
-export { KakaoChannelLifecycleService } from "./runtime/kakao-channel-lifecycle.service";
+export { KakaoChannelBindingResolver } from "./runtime/kakao-channel-binding-resolver.js";
+export { KakaoChannelCapabilityService } from "./runtime/kakao-channel-capability.service.js";
+export { KakaoChannelLifecycleService } from "./runtime/kakao-channel-lifecycle.service.js";
 export type {
   KakaoChannelAddParams,
   KakaoChannelAliasEntry,
@@ -22,4 +22,4 @@ export type {
   KakaoChannelRuntimeProvider,
   KakaoProviderConfigEntry,
   ResolvedKakaoChannelBinding,
-} from "./runtime/types";
+} from "./runtime/types.js";

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import * as runtimeApi from "./index";
+import * as runtimeApi from "./index.js";
 
 describe("@k-msg/channel runtime exports", () => {
   test("keeps runtime services at the root and excludes toolkit helpers", () => {

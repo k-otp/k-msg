@@ -2,8 +2,8 @@
  * Dispatcher Type Definitions
  */
 
-import type { FileStorageAdapter } from "../shared/file-storage";
-import type { WebhookEndpoint, WebhookEvent } from "../types/webhook.types";
+import type { FileStorageAdapter } from "../shared/file-storage.js";
+import type { WebhookEndpoint, WebhookEvent } from "../types/webhook.types.js";
 
 export interface DispatchConfig {
   maxConcurrentRequests: number;

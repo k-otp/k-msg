@@ -55,9 +55,10 @@ function pickExportPath(value: unknown): string | null {
   const record = value as Record<string, unknown>;
   const preferredKeys = ["types", "import", "default", "require"];
 
+  // Conditions may nest, for example { import: { types, default } }.
   for (const key of preferredKeys) {
-    const candidate = record[key];
-    if (typeof candidate === "string") {
+    const candidate = pickExportPath(record[key]);
+    if (candidate) {
       return candidate;
     }
   }

@@ -9,11 +9,11 @@ export {
   listTemplates,
   requestTemplateInspection,
   updateTemplate,
-} from "./aligo.template";
+} from "./aligo.template.js";
 export {
   AligoTemplateProvider,
   AligoTemplateProviderFactory,
   createAligoTemplateProvider,
   createDefaultAligoTemplateProvider,
-} from "./provider.template";
-export type { AligoConfig } from "./types/aligo";
+} from "./provider.template.js";
+export type { AligoConfig } from "./types/aligo.js";

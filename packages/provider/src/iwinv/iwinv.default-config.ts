@@ -1,5 +1,5 @@
 import { readRuntimeEnv } from "@k-msg/core";
-import type { IWINVConfig } from "./types/iwinv";
+import type { IWINVConfig } from "./types/iwinv.js";
 
 /**
  * Reads the IWINV config from the runtime environment. It lives apart from the

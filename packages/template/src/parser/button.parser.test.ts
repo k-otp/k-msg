@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { TemplateButton } from "../types/template.types";
-import { ButtonParser } from "./button.parser";
+import type { TemplateButton } from "../types/template.types.js";
+import { ButtonParser } from "./button.parser.js";
 
 describe("ButtonParser", () => {
   test("serializeButtons should include iOS/Android URLs for AL button", () => {

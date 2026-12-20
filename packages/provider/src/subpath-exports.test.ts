@@ -3,10 +3,10 @@ import {
   AligoSendProvider,
   AligoProvider as AligoSendProviderAlias,
   createAligoProvider,
-} from "./aligo/send";
-import { AligoTemplateProvider } from "./aligo/template";
-import { IWINVSendProvider } from "./iwinv/send";
-import { IWINVTemplateProvider } from "./iwinv/template";
+} from "./aligo/send.js";
+import { AligoTemplateProvider } from "./aligo/template.js";
+import { IWINVSendProvider } from "./iwinv/send.js";
+import { IWINVTemplateProvider } from "./iwinv/template.js";
 
 describe("provider subpath exports", () => {
   test("aligo send subpath exports send-focused provider without template CRUD", () => {

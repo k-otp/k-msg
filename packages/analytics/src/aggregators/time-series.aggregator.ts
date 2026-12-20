@@ -7,7 +7,7 @@ import type {
   AggregatedMetric,
   MetricData,
   MetricType,
-} from "../types/analytics.types";
+} from "../types/analytics.types.js";
 
 export interface TimeWindow {
   start: Date;

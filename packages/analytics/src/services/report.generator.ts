@@ -3,8 +3,8 @@ import type {
   AnalyticsConfig,
   AnalyticsReport,
   ReportMetric,
-} from "../types/analytics.types";
-import { MetricType } from "../types/analytics.types";
+} from "../types/analytics.types.js";
+import { MetricType } from "../types/analytics.types.js";
 
 export class ReportGenerator {
   private config: AnalyticsConfig;

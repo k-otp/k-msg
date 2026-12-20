@@ -1,5 +1,5 @@
 import { KMsgError, KMsgErrorCode } from "@k-msg/core";
-import { isObjectRecord } from "../shared/type-guards";
+import { isObjectRecord } from "../shared/type-guards.js";
 
 export function mapAligoKakaoError(
   error: unknown,

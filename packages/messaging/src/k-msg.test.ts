@@ -10,9 +10,9 @@ import {
   type SendInput,
   type SendOptions,
 } from "@k-msg/core";
-import { estimateSmsBytes } from "./index";
-import { KMsg } from "./k-msg";
-import { InMemoryMessageRepository } from "./test-utils/in-memory-message-repository";
+import { estimateSmsBytes } from "./index.js";
+import { KMsg } from "./k-msg.js";
+import { InMemoryMessageRepository } from "./test-utils/in-memory-message-repository.js";
 
 describe("KMsg", () => {
   test("should send a message and call hooks", async () => {

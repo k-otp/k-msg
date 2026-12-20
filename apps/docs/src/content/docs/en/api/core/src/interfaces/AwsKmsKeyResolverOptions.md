@@ -5,7 +5,7 @@ prev: false
 title: "AwsKmsKeyResolverOptions"
 ---
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:16](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L16)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L20)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:16](https://github
 
 > `optional` **cacheTtlMs?**: `number`
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L20)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:24](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L24)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:20](https://github
 
 > **client**: [`AwsKmsKeyResolverClient`](/en/api/core/src/interfaces/awskmskeyresolverclient/)
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:17](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L17)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L21)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:17](https://github
 
 > `optional` **fallbackActiveKid?**: `string`
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L21)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L25)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:21](https://github
 
 > `optional` **fallbackDecryptKids?**: readonly `string`[]
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L22)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L26)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:22](https://github
 
 > `optional` **keyAlias?**: `string`
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:18](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L18)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L22)
 
 ***
 
@@ -53,4 +53,4 @@ Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:18](https://github
 
 > `optional` **region?**: `string`
 
-Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L19)
+Defined in: [packages/core/src/crypto/key-adapters/aws-kms.ts:23](https://github.com/k-otp/k-msg/blob/main/packages/core/src/crypto/key-adapters/aws-kms.ts#L23)

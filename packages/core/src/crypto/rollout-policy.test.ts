@@ -3,7 +3,7 @@ import {
   type ActiveKidRolloutPolicy,
   getRolloutKnownKids,
   selectActiveKidByRollout,
-} from "./rollout-policy";
+} from "./rollout-policy.js";
 
 describe("active kid rollout policy", () => {
   test("selectActiveKidByRollout is deterministic for the same sticky context", () => {

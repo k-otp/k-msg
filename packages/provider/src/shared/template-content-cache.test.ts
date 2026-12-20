@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { fail, KMsgError, KMsgErrorCode, ok } from "@k-msg/core";
-import { TemplateContentCache } from "./template-content-cache";
+import { TemplateContentCache } from "./template-content-cache.js";
 
 const originalDateNow = Date.now;
 

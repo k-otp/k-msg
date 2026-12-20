@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { AligoProvider } from "../aligo/provider";
-import { IWINVProvider } from "../iwinv/provider";
-import { MockProvider } from "../providers/mock/mock.provider";
-import { SolapiProvider } from "../solapi/provider";
+import { AligoProvider } from "../aligo/provider.js";
+import { IWINVProvider } from "../iwinv/provider.js";
+import { MockProvider } from "../providers/mock/mock.provider.js";
+import { SolapiProvider } from "../solapi/provider.js";
 import {
   getProviderOnboardingSpec,
   listProviderOnboardingSpecs,
   providerOnboardingSpecs,
-} from "./specs";
+} from "./specs.js";
 
 describe("Provider onboarding specs", () => {
   test("built-in specs are registered", () => {

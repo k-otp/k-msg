@@ -17,37 +17,37 @@ import {
   type SendOptions,
   type SendResult,
 } from "@k-msg/core";
-import { iwinvOnboardingSpec } from "../onboarding/iwinv";
-import { safeParseJson, toRecordOrFallback } from "../shared/http-json";
-import { TemplateContentCache } from "../shared/template-content-cache";
+import { iwinvOnboardingSpec } from "../onboarding/iwinv.js";
+import { safeParseJson, toRecordOrFallback } from "../shared/http-json.js";
+import { TemplateContentCache } from "../shared/template-content-cache.js";
 import {
   getAlimTalkHeaders,
   mapIwinvCodeToKMsgErrorCode,
   requireAlimTalkApiKey,
-} from "./iwinv.alimtalk.helpers";
-import { resolveIwinvMessageTypes } from "./iwinv.capabilities";
-import { IWINV_ALIMTALK_BASE_URL } from "./iwinv.constants";
-import { resolveDefaultIWINVConfig } from "./iwinv.default-config";
+} from "./iwinv.alimtalk.helpers.js";
+import { resolveIwinvMessageTypes } from "./iwinv.capabilities.js";
+import { IWINV_ALIMTALK_BASE_URL } from "./iwinv.constants.js";
+import { resolveDefaultIWINVConfig } from "./iwinv.default-config.js";
 import {
   getAlimTalkDeliveryStatus,
   getSmsV2DeliveryStatus,
-} from "./iwinv.delivery";
+} from "./iwinv.delivery.js";
 import type {
   NormalizedIwinvConfig,
   SmsV2MessageType,
-} from "./iwinv.internal.types";
+} from "./iwinv.internal.types.js";
 import {
   getRcsDeliveryStatus,
   type IwinvRcsSendOptions,
   sendRcs,
-} from "./iwinv.rcs";
-import { sendAlimTalk, sendSmsV2 } from "./iwinv.send";
+} from "./iwinv.rcs.js";
+import { sendAlimTalk, sendSmsV2 } from "./iwinv.send.js";
 import {
   buildSmsSecretHeader,
   canSendSmsV2,
   resolveSmsBaseUrl,
-} from "./iwinv.sms.helpers";
-import type { IWINVConfig } from "./types/iwinv";
+} from "./iwinv.sms.helpers.js";
+import type { IWINVConfig } from "./types/iwinv.js";
 
 function normalizeIwinvConfig(config: IWINVConfig): NormalizedIwinvConfig {
   return {

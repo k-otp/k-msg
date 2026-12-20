@@ -3,7 +3,7 @@ import {
   WebhookDeliverySchema,
   WebhookEndpointSchema,
   WebhookEventSchema,
-} from "./webhook.types";
+} from "./webhook.types.js";
 
 describe("webhook.types schema", () => {
   test("coerces timestamp from string/number and rejects invalid timestamp", () => {

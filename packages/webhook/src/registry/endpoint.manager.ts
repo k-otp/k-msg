@@ -3,19 +3,19 @@
  * 웹훅 엔드포인트 관리를 위한 고급 기능 제공
  */
 
-import { EventEmitter } from "../shared/event-emitter";
+import { EventEmitter } from "../shared/event-emitter.js";
 import {
   isFileNotFoundError,
   requireFileStorageAdapter,
-} from "../shared/file-storage";
-import type { WebhookEndpoint } from "../types/webhook.types";
-import { WebhookEventType } from "../types/webhook.types";
+} from "../shared/file-storage.js";
+import type { WebhookEndpoint } from "../types/webhook.types.js";
+import { WebhookEventType } from "../types/webhook.types.js";
 import type {
   EndpointFilter,
   PaginationOptions,
   SearchResult,
   StorageConfig,
-} from "./types";
+} from "./types.js";
 
 export class EndpointManager extends EventEmitter {
   private config: StorageConfig;

@@ -7,16 +7,16 @@ import type {
   TemplateProvider,
   TemplateUpdateInput,
 } from "@k-msg/core";
-import { resolveDefaultIWINVConfig } from "./iwinv.default-config";
+import { resolveDefaultIWINVConfig } from "./iwinv.default-config.js";
 import {
   createTemplate,
   deleteTemplate,
   getTemplate,
   listTemplates,
   updateTemplate,
-} from "./iwinv.template";
-import { IWINVSendProvider } from "./provider.send";
-import type { IWINVConfig } from "./types/iwinv";
+} from "./iwinv.template.js";
+import { IWINVSendProvider } from "./provider.send.js";
+import type { IWINVConfig } from "./types/iwinv.js";
 
 export class IWINVProvider
   extends IWINVSendProvider

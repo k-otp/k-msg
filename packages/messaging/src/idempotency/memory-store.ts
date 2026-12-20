@@ -2,7 +2,7 @@ import type {
   IdempotencyRecord,
   IdempotencySettlement,
   IdempotencyStore,
-} from "./types";
+} from "./types.js";
 
 export interface InMemoryIdempotencyStoreOptions {
   /**

@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import type { SQL } from "bun";
 import postgres from "postgres";
-import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface";
-import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store";
-import type { TrackingRecord } from "../../delivery-tracking/types";
-import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store";
+import type { DeliveryTrackingFieldCryptoOptions } from "../../delivery-tracking/store.interface.js";
+import { BunSqlDeliveryTrackingStore } from "../../delivery-tracking/stores/bun-sql.store.js";
+import type { TrackingRecord } from "../../delivery-tracking/types.js";
+import { HyperdriveDeliveryTrackingStore } from "./hyperdrive-delivery-tracking.store.js";
 import {
   type CloudflareSqlClient,
   createCloudflareSqlClient,
-} from "./sql-client";
+} from "./sql-client.js";
 
 // Runs against real databases when KMSG_TEST_POSTGRES_URL or
 // KMSG_TEST_MYSQL_URL (MySQL or MariaDB) names one. Each run creates its own

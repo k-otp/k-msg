@@ -1,5 +1,5 @@
 import { fail, KMsgError, KMsgErrorCode, ok, type Result } from "@k-msg/core";
-import type { IWINVImageInput } from "./iwinv.internal.types";
+import type { IWINVImageInput } from "./iwinv.internal.types.js";
 
 function getFileExtension(filename: string): string {
   const safe = filename.split(/[?#]/, 1)[0] ?? filename;

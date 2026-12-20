@@ -1,4 +1,4 @@
-import type { SqlDialect } from "./sql-client";
+import type { SqlDialect } from "./sql-client.js";
 
 // JSON columns hold JSON text on every write and are read as JSON text, so
 // drivers cannot change the value on the way in or out:

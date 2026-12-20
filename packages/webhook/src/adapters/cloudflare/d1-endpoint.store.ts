@@ -1,6 +1,6 @@
-import { WebhookEndpointConflictError } from "../../runtime/errors";
-import type { WebhookEndpointStore } from "../../runtime/types";
-import type { WebhookEndpoint } from "../../types/webhook.types";
+import { WebhookEndpointConflictError } from "../../runtime/errors.js";
+import type { WebhookEndpointStore } from "../../runtime/types.js";
+import type { WebhookEndpoint } from "../../types/webhook.types.js";
 import {
   changedRows,
   type D1DatabaseLike,
@@ -12,7 +12,7 @@ import {
   toDate,
   toNumber,
   toStringValue,
-} from "./d1-client";
+} from "./d1-client.js";
 
 interface EndpointRow extends D1Row {
   id?: unknown;

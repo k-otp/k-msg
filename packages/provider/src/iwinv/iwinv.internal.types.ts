@@ -1,4 +1,4 @@
-import type { IWINVConfig } from "./types/iwinv";
+import type { IWINVConfig } from "./types/iwinv.js";
 
 export type IWINVSendResponse = {
   code?: number | string;

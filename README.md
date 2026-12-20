@@ -66,6 +66,15 @@ bun add k-msg
 
 If you use SOLAPI, also install `solapi` and import from `@k-msg/provider/solapi`.
 
+### TypeScript module resolution
+
+The packages ship an ESM build (`import`) and a CommonJS build (`require`), each with its own type declarations (`.d.ts` and `.d.cts`), except `@k-msg/webhook`, which is ESM-only. The types resolve without `skipLibCheck` under these `moduleResolution` settings:
+
+- `"nodenext"` / `"node16"`, from ESM and CommonJS files
+- `"bundler"`
+
+The legacy `"node"` (`node10`) resolution ignores `exports`, so subpath imports such as `k-msg/core` or `@k-msg/provider/solapi` do not resolve under it. CI checks the packed packages with arethetypeswrong, publint and a `nodenext` consumer project ([`scripts/ci/README.md`](./scripts/ci/README.md#check-package-typesmjs)).
+
 ## Quick Start
 
 ```ts

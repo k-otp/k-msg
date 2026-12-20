@@ -3,17 +3,17 @@ import {
   createAesGcmFieldCryptoProvider,
   type FieldCryptoConfig,
 } from "@k-msg/core";
-import { createInMemoryWebhookPersistence } from "../runtime/persistence";
-import type { WebhookRuntimeFieldCryptoOptions } from "../runtime/types";
-import { WebhookRuntimeService } from "../runtime/webhook-runtime.service";
-import { WebhookEventType } from "../types/webhook.types";
+import { createInMemoryWebhookPersistence } from "../runtime/persistence.js";
+import type { WebhookRuntimeFieldCryptoOptions } from "../runtime/types.js";
+import { WebhookRuntimeService } from "../runtime/webhook-runtime.service.js";
+import { WebhookEventType } from "../types/webhook.types.js";
 import {
   migrateWebhookFieldCryptoToTenant,
   protectFieldValue,
   revealFieldValue,
   wrapWebhookDeliveryStoreWithFieldCrypto,
   wrapWebhookEndpointStoreWithFieldCrypto,
-} from "./field-crypto";
+} from "./field-crypto.js";
 
 // Decrypts only with the exact AAD it encrypted with, as AES-GCM would.
 function createAadBoundConfig(): FieldCryptoConfig {

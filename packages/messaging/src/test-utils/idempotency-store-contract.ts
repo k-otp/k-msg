@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import type { IdempotencyRecord, IdempotencyStore } from "../idempotency/types";
+import type {
+  IdempotencyRecord,
+  IdempotencyStore,
+} from "../idempotency/types.js";
 
 const NOW = 1_800_000_000_000;
 

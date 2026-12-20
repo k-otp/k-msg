@@ -8,11 +8,11 @@ import {
   ok,
   type Result,
 } from "@k-msg/core";
-import { isObjectRecord } from "../shared/type-guards";
-import { mapAligoKakaoError } from "./aligo.error";
-import { ensureAligoKakaoOk, requestAligo } from "./aligo.http";
-import type { AligoRuntimeContext } from "./aligo.internal.types";
-import { parseAligoDateTime } from "./aligo.shared.helpers";
+import { isObjectRecord } from "../shared/type-guards.js";
+import { mapAligoKakaoError } from "./aligo.error.js";
+import { ensureAligoKakaoOk, requestAligo } from "./aligo.http.js";
+import type { AligoRuntimeContext } from "./aligo.internal.types.js";
+import { parseAligoDateTime } from "./aligo.shared.helpers.js";
 
 export async function listKakaoChannels(
   ctx: AligoRuntimeContext,

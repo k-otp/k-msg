@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   parseTemplateButtons,
   validateTemplatePayload,
-} from "./template-input";
+} from "./template-input.js";
 
 describe("template input validation", () => {
   test("parses and validates button JSON string", () => {

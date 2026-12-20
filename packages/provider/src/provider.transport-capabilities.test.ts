@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { ErrorUtils, KMsgError, KMsgErrorCode } from "@k-msg/core";
-import { AligoSendProvider } from "./aligo/provider.send";
-import { IWINVSendProvider } from "./iwinv/provider.send";
-import { MockProvider } from "./providers/mock/mock.provider";
-import { SolapiProvider } from "./solapi/provider";
-import type { SolapiSdkClient } from "./solapi/solapi.internal.types";
+import { AligoSendProvider } from "./aligo/provider.send.js";
+import { IWINVSendProvider } from "./iwinv/provider.send.js";
+import { MockProvider } from "./providers/mock/mock.provider.js";
+import { SolapiProvider } from "./solapi/provider.js";
+import type { SolapiSdkClient } from "./solapi/solapi.internal.types.js";
 
 /** A SOLAPI SDK stand-in whose calls settle only when the test says so. */
 function createPendingSolapiClient() {

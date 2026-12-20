@@ -1,4 +1,4 @@
-import { FieldCryptoError } from "./errors";
+import { FieldCryptoError } from "./errors.js";
 
 /**
  * @evidence docs/security/field-crypto-v1.md#field-policy-modes

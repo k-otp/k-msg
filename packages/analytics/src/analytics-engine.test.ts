@@ -31,7 +31,7 @@ import {
   WebhookCollector,
   type WebhookCollectorConfig,
   type WebhookData,
-} from "./index";
+} from "./index.js";
 
 // Test data helpers
 const createTestMetric = (

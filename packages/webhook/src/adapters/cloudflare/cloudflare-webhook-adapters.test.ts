@@ -7,20 +7,20 @@ import {
   setSystemTime,
   test,
 } from "bun:test";
-import { WebhookEndpointConflictError } from "../../runtime/errors";
-import { createInMemoryWebhookPersistence } from "../../runtime/persistence";
-import type { WebhookEndpointStore } from "../../runtime/types";
-import { WebhookRuntimeService } from "../../runtime/webhook-runtime.service";
-import type { HttpClient } from "../../services/webhook.dispatcher";
+import { WebhookEndpointConflictError } from "../../runtime/errors.js";
+import { createInMemoryWebhookPersistence } from "../../runtime/persistence.js";
+import type { WebhookEndpointStore } from "../../runtime/types.js";
+import { WebhookRuntimeService } from "../../runtime/webhook-runtime.service.js";
+import type { HttpClient } from "../../services/webhook.dispatcher.js";
 import {
   type WebhookConfig,
   type WebhookDelivery,
   type WebhookEndpoint,
   type WebhookEvent,
   WebhookEventType,
-} from "../../types/webhook.types";
-import type { D1DatabaseLike } from "./d1-client";
-import { buildWebhookSchemaSql, createD1WebhookPersistence } from "./index";
+} from "../../types/webhook.types.js";
+import type { D1DatabaseLike } from "./d1-client.js";
+import { buildWebhookSchemaSql, createD1WebhookPersistence } from "./index.js";
 
 class RecordingHttpClient implements HttpClient {
   readonly calls: Array<{ url: string; options: RequestInit }> = [];

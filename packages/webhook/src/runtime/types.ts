@@ -1,12 +1,12 @@
 import type { FieldCryptoConfig } from "@k-msg/core";
-import type { HttpClient } from "../services/webhook.dispatcher";
+import type { HttpClient } from "../services/webhook.dispatcher.js";
 import type {
   WebhookConfig,
   WebhookDelivery,
   WebhookEndpoint,
   WebhookEvent,
   WebhookTestResult,
-} from "../types/webhook.types";
+} from "../types/webhook.types.js";
 
 export interface WebhookDeliveryListOptions {
   endpointId?: string;
