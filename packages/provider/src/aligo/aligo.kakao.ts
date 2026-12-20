@@ -8,6 +8,7 @@ import {
   ok,
   type Result,
 } from "@k-msg/core";
+import { redactProviderData } from "../shared/redact.js";
 import { isObjectRecord } from "../shared/type-guards.js";
 import { mapAligoKakaoError } from "./aligo.error.js";
 import { ensureAligoKakaoOk, requestAligo } from "./aligo.http.js";
@@ -223,7 +224,7 @@ export async function addKakaoChannel(
           "channel add returned empty data",
           {
             providerId: ctx.providerId,
-            raw: response,
+            raw: redactProviderData(response),
           },
         ),
       );
@@ -235,7 +236,7 @@ export async function addKakaoChannel(
         new KMsgError(
           KMsgErrorCode.PROVIDER_ERROR,
           "channel add did not return senderKey",
-          { providerId: ctx.providerId, raw: data },
+          { providerId: ctx.providerId, raw: redactProviderData(data) },
         ),
       );
     }

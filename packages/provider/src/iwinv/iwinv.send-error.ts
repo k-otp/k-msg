@@ -1,4 +1,8 @@
 import { KMsgError, KMsgErrorCode } from "@k-msg/core";
+import {
+  PROVIDER_TEXT_MAX_LENGTH,
+  sanitizeProviderText,
+} from "../shared/redact.js";
 import { isObjectRecord } from "../shared/type-guards.js";
 import {
   IWINV_SEND_ERROR_REASONS,
@@ -10,15 +14,7 @@ import {
 const PROVIDER_CODE_PATTERN = /^-?\d{1,6}$/;
 
 /** The longest `providerErrorText` (and message) an IWINV send error keeps. */
-export const IWINV_PROVIDER_TEXT_MAX_LENGTH = 500;
-
-const CONTROL_CHARACTERS = /\p{Cc}+/gu;
-const WHITESPACE_RUNS = /\s+/g;
-// Nine or more digits, optionally `+`- or `(`-prefixed, with up to two of
-// `-`, `.`, a space or a parenthesis between digits ("010 1234 5678",
-// "(010) 1234-5678", "+82 10-1234-5678"): a phone number, which IWINV's text
-// has no other reason to hold.
-const PHONE_LIKE_RUNS = /[+(]?\d(?:[-. ()]{0,2}\d){8,}/g;
+export const IWINV_PROVIDER_TEXT_MAX_LENGTH = PROVIDER_TEXT_MAX_LENGTH;
 
 /**
  * Returns IWINV's result code as a string, or `undefined` when the response
@@ -39,21 +35,13 @@ export function toIwinvProviderCode(value: unknown): string | undefined {
 
 /**
  * Returns IWINV's result message, or `undefined` when it sent none. The text is
- * IWINV's, so it is cleaned before it goes on an error: control characters
- * become spaces, whitespace runs collapse, phone-like digit runs become `***`,
- * and it is cut to {@link IWINV_PROVIDER_TEXT_MAX_LENGTH} characters.
+ * IWINV's, so it is cleaned before it goes on an error with the shared
+ * {@link sanitizeProviderText}: control characters become spaces, whitespace
+ * runs collapse, phone-like digit runs become `***`, and it is cut to
+ * {@link IWINV_PROVIDER_TEXT_MAX_LENGTH} characters.
  */
 export function toIwinvProviderText(value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined;
-  const cleaned = value
-    .replace(CONTROL_CHARACTERS, " ")
-    .replace(WHITESPACE_RUNS, " ")
-    .trim()
-    .replace(PHONE_LIKE_RUNS, "***");
-  if (cleaned.length === 0) return undefined;
-  const characters = Array.from(cleaned);
-  if (characters.length <= IWINV_PROVIDER_TEXT_MAX_LENGTH) return cleaned;
-  return `${characters.slice(0, IWINV_PROVIDER_TEXT_MAX_LENGTH - 1).join("")}…`;
+  return sanitizeProviderText(value);
 }
 
 export type IwinvSendChannel = "sms" | "alimtalk" | "rcs";

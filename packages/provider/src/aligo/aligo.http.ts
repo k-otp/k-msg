@@ -10,6 +10,7 @@ import {
   fetchWithProviderContext,
   toProviderTransportError,
 } from "../shared/provider-transport.js";
+import { redactProviderData, sanitizeProviderText } from "../shared/redact.js";
 import { isObjectRecord } from "../shared/type-guards.js";
 import { normalizeAligoCode } from "./aligo.shared.helpers.js";
 
@@ -103,13 +104,15 @@ export function ensureAligoKakaoOk(params: {
     typeof response.message === "string" && response.message.length > 0
       ? response.message
       : undefined;
-  const message = providerMessage ?? fallbackMessage;
   const mapped = mapAligoKakaoErrorCode(code, providerMessage);
+  // Aligo's text and response can echo the receiver or sender number, so
+  // both are redacted before they go on the error.
+  const message = sanitizeProviderText(providerMessage) ?? fallbackMessage;
   return fail(
     new KMsgError(mapped, message, {
       providerId,
       originalCode: rawCode,
-      raw,
+      raw: redactProviderData(raw),
     }),
   );
 }

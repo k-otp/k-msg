@@ -132,6 +132,16 @@ Boundary:
 | `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle` (`RCS_TPL` only) | none (treated as native)        |
 | `solapi` | not mapped; SOLAPI's own fallback follows `rcs.disableSms`              | `FAILOVER_UNSUPPORTED_PROVIDER` |
 
+## Phone numbers in provider errors
+
+`iwinv`, `solapi` and `aligo` redact phone numbers before a provider's error reaches a `KMsgError`, because applications commonly log or serialize these errors (`toJSON()`):
+
+- Provider text in `message`, `providerErrorText` and string fields of `details` (SOLAPI `errorMessage`, `validationErrors`, a failed message's `statusMessage`) has runs of 9 or more digits, optionally separated by `-`, `.`, spaces or parentheses or prefixed with `+`, replaced with `***`. Control characters become spaces and the text is cut to 500 characters.
+- Phone fields in structured data (SOLAPI `failedMessageList[].to`/`from`, Aligo `receiver_1`/`sender` in `details.raw`) become `***` whatever their length.
+- Codes, counts and ids (`statusCode`, `totalCount`, `messageId`, `accountId`, Aligo `mid`) are kept.
+
+Provider text can still echo other content of the message (a blocked word, for example), so treat it as sensitive.
+
 ## Usage (with KMsg)
 
 ```ts
