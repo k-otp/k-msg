@@ -207,7 +207,7 @@ export class MetricsCollector {
       throw new Error("Metric type is required");
     }
 
-    if (typeof metric.value !== "number" || isNaN(metric.value)) {
+    if (typeof metric.value !== "number" || Number.isNaN(metric.value)) {
       throw new Error("Metric value must be a valid number");
     }
 

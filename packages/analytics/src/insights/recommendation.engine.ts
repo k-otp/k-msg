@@ -4,10 +4,7 @@
  */
 
 import { logger } from "@k-msg/core";
-import type {
-  AggregatedMetric,
-  InsightData,
-} from "../types/analytics.types.js";
+import type { AggregatedMetric } from "../types/analytics.types.js";
 import { MetricType } from "../types/analytics.types.js";
 
 export interface RecommendationConfig {
@@ -458,7 +455,7 @@ export class RecommendationEngine {
     timePatterns: any,
   ): Recommendation[] {
     const recommendations: Recommendation[] = [];
-    const { hourlyUsage, dailyUsage } = timePatterns;
+    const { hourlyUsage } = timePatterns;
 
     // 피크 시간 분석
     const peakHour = Array.from(
@@ -549,7 +546,7 @@ export class RecommendationEngine {
     for (const [channel, stats] of channelUsage.entries()) {
       const deliveryRate =
         stats.sent > 0 ? (stats.delivered / stats.sent) * 100 : 0;
-      const failureRate =
+      const _failureRate =
         stats.sent > 0 ? (stats.failed / stats.sent) * 100 : 0;
 
       if (deliveryRate < 90 && stats.sent > 100) {
@@ -623,7 +620,7 @@ export class RecommendationEngine {
     errorPatterns: any,
   ): Recommendation[] {
     const recommendations: Recommendation[] = [];
-    const { errorsByCode, errorsByProvider } = errorPatterns;
+    const { errorsByCode } = errorPatterns;
 
     // 가장 빈번한 오류 코드 분석
     if (errorsByCode.size > 0) {

@@ -5,7 +5,7 @@ prev: false
 title: "DashboardData"
 ---
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:56](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L56)
+Defined in: [packages/analytics/src/reports/dashboard.ts:55](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L55)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:56](https://github.com/
 
 > **filters**: `Record`\<`string`, `any`\>
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:62](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L62)
+Defined in: [packages/analytics/src/reports/dashboard.ts:61](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L61)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:62](https://github.com/
 
 > **insights**: `object`[]
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:61](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L61)
+Defined in: [packages/analytics/src/reports/dashboard.ts:60](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L60)
 
 #### actionable
 
@@ -81,7 +81,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:61](https://github.com/
 
 > **kpis**: [`KPIData`](/en/api/analytics/src/interfaces/kpidata/)[]
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:59](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L59)
+Defined in: [packages/analytics/src/reports/dashboard.ts:58](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L58)
 
 ***
 
@@ -89,7 +89,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:59](https://github.com/
 
 > **timeRange**: `object`
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:58](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L58)
+Defined in: [packages/analytics/src/reports/dashboard.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L57)
 
 #### end
 
@@ -105,7 +105,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:58](https://github.com/
 
 > **timestamp**: `Date`
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:57](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L57)
+Defined in: [packages/analytics/src/reports/dashboard.ts:56](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L56)
 
 ***
 
@@ -113,4 +113,4 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:57](https://github.com/
 
 > **widgets**: [`WidgetData`](/en/api/analytics/src/interfaces/widgetdata/)[]
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:60](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L60)
+Defined in: [packages/analytics/src/reports/dashboard.ts:59](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L59)

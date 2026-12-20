@@ -5,7 +5,7 @@ prev: false
 title: "BusinessVerifier"
 ---
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L123)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:122](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L122)
 
 Scores business verification requests from local format checks; it calls no business registry or OCR service. State is kept in memory and lost on restart: this is a reference implementation for tests, demos and admin tooling, not a production store.
 
@@ -23,7 +23,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **new BusinessVerifier**(`options?`): `BusinessVerifier`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:139](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L139)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:138](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L138)
 
 :::caution[Experimental]
 This API should not be used in production and may be trimmed from a public release.
@@ -49,7 +49,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **addDocument**(`requestId`, `document`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:269](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L269)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:268](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L268)
 
 Update verification request with additional documents
 
@@ -107,7 +107,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **approveVerification**(`requestId`, `reviewerId`, `notes?`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:204](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L204)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:203](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L203)
 
 Manually approve verification
 
@@ -189,7 +189,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **getVerificationByChannelId**(`channelId`): [`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/) \| `null`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:192](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L192)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:191](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L191)
 
 Get verification request by channel ID
 
@@ -213,7 +213,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **getVerificationRequest**(`requestId`): [`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/) \| `null`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:185](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L185)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:184](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L184)
 
 Get verification request by ID
 
@@ -237,7 +237,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **getVerificationStats**(): `object`
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:337](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L337)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:336](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L336)
 
 Get verification statistics
 
@@ -297,7 +297,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **listVerificationRequests**(`filters?`): [`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)[]
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:304](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L304)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:303](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L303)
 
 List verification requests with filters
 
@@ -425,7 +425,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **rejectVerification**(`requestId`, `reviewerId`, `reason`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:235](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L235)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:234](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L234)
 
 Manually reject verification
 
@@ -513,7 +513,7 @@ This API should not be used in production and may be trimmed from a public relea
 
 > **submitVerification**(`channelId`, `businessInfo`, `documents`): `Promise`\<[`VerificationRequest`](/en/api/channel/src/toolkit/interfaces/verificationrequest/)\>
 
-Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:148](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L148)
+Defined in: [packages/channel/src/toolkit/verification/business.verify.ts:147](https://github.com/k-otp/k-msg/blob/main/packages/channel/src/toolkit/verification/business.verify.ts#L147)
 
 Submit business verification request
 

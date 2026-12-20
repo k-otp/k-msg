@@ -5,7 +5,7 @@ prev: false
 title: "DashboardGenerator"
 ---
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:87](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L87)
+Defined in: [packages/analytics/src/reports/dashboard.ts:86](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L86)
 
 ## Constructors
 
@@ -13,7 +13,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:87](https://github.com/
 
 > **new DashboardGenerator**(`config?`): `DashboardGenerator`
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:116](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L116)
+Defined in: [packages/analytics/src/reports/dashboard.ts:115](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L115)
 
 #### Parameters
 
@@ -31,7 +31,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:116](https://github.com
 
 > **addWidget**(`widget`): `void`
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:221](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L221)
+Defined in: [packages/analytics/src/reports/dashboard.ts:220](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L220)
 
 위젯 추가
 
@@ -51,7 +51,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:221](https://github.com
 
 > **generateDashboard**(`timeRange`, `filters?`, `metrics?`): `Promise`\<[`DashboardData`](/en/api/analytics/src/interfaces/dashboarddata/)\>
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:124](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L124)
+Defined in: [packages/analytics/src/reports/dashboard.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L123)
 
 대시보드 데이터 생성
 
@@ -85,7 +85,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:124](https://github.com
 
 > **removeWidget**(`widgetId`): `boolean`
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:228](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L228)
+Defined in: [packages/analytics/src/reports/dashboard.ts:227](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L227)
 
 위젯 제거
 
@@ -105,7 +105,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:228](https://github.com
 
 > **streamDashboard**(`timeRange`, `filters?`): `AsyncGenerator`\<[`DashboardData`](/en/api/analytics/src/interfaces/dashboarddata/)\>
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:165](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L165)
+Defined in: [packages/analytics/src/reports/dashboard.ts:164](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L164)
 
 실시간 대시보드 스트림
 
@@ -135,7 +135,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:165](https://github.com
 
 > **updateConfig**(`config`): `void`
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:214](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L214)
+Defined in: [packages/analytics/src/reports/dashboard.ts:213](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L213)
 
 대시보드 구성 업데이트
 
@@ -155,7 +155,7 @@ Defined in: [packages/analytics/src/reports/dashboard.ts:214](https://github.com
 
 > **updateWidget**(`widgetId`, `metrics`, `timeRange`, `filters?`): `Promise`\<[`WidgetData`](/en/api/analytics/src/interfaces/widgetdata/) \| `null`\>
 
-Defined in: [packages/analytics/src/reports/dashboard.ts:182](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L182)
+Defined in: [packages/analytics/src/reports/dashboard.ts:181](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/reports/dashboard.ts#L181)
 
 특정 위젯 데이터 업데이트
 

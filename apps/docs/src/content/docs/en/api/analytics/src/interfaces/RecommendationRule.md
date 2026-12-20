@@ -5,7 +5,7 @@ prev: false
 title: "RecommendationRule"
 ---
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L21)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:18](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L18)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:21](https:
 
 > **actions**: `RecommendationAction`[]
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:27](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L27)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:24](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L24)
 
 ***
 
@@ -21,7 +21,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:27](https:
 
 > **category**: `string`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:24](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L24)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:21](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L21)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:24](https:
 
 > **conditions**: `RuleCondition`[]
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:26](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L26)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:23](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L23)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:26](https:
 
 > **enabled**: `boolean`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:28](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L28)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L25)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:28](https:
 
 > **id**: `string`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L22)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:19](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L19)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:22](https:
 
 > **name**: `string`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:23](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L23)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:20](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L20)
 
 ***
 
@@ -61,4 +61,4 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:23](https:
 
 > **priority**: `number`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:25](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L25)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:22](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L22)

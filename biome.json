@@ -1,10 +1,32 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
+      },
+      "style": {
+        "useTemplate": "error"
+      },
+      "complexity": {
+        "useOptionalChain": "error",
+        "useMathMinMax": "error"
+      },
+      "suspicious": {
+        "noGlobalIsNan": "error",
+        "noGlobalIsFinite": "error",
+        "noPrototypeBuiltins": "error"
+      }
     }
   },
   "formatter": {
@@ -13,7 +35,11 @@
     "indentWidth": 2,
     "lineWidth": 80
   },
-  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "includes": [
       "**",
@@ -37,8 +63,21 @@
           "correctness": {
             "useImportExtensions": {
               "level": "error",
-              "options": { "forceJsExtensions": true }
+              "options": {
+                "forceJsExtensions": true
+              }
             }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
           }
         }
       }

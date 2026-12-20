@@ -241,7 +241,7 @@ function resolveDefaultIndex<T>(
   const matchIndex = options.findIndex(
     (option) => option.value === defaultValue,
   );
-  return matchIndex >= 0 ? matchIndex : 0;
+  return Math.max(matchIndex, 0);
 }
 
 function formatChoicePrompt(defaultIndex: number): string {

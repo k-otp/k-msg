@@ -16,7 +16,7 @@ type JsonSchema = {
 };
 
 function typeLabel(schema: JsonSchema | undefined): string {
-  if (!schema || !schema.type) {
+  if (!schema?.type) {
     return "unknown";
   }
   return Array.isArray(schema.type) ? schema.type.join(" | ") : schema.type;

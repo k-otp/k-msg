@@ -5,7 +5,7 @@ prev: false
 title: "RecommendationEngine"
 ---
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:88](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L88)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:85](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L85)
 
 ## Constructors
 
@@ -13,7 +13,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:88](https:
 
 > **new RecommendationEngine**(`config?`): `RecommendationEngine`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:126](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L126)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:123](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L123)
 
 #### Parameters
 
@@ -31,7 +31,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:126](https
 
 > **dismissRecommendation**(`recommendationId`, `reason?`): `boolean`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:197](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L197)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:194](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L194)
 
 추천 무시
 
@@ -55,7 +55,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:197](https
 
 > **generateRecommendations**(`metrics`): `Promise`\<[`Recommendation`](/en/api/analytics/src/interfaces/recommendation/)[]\>
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:134](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L134)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:131](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L131)
 
 메트릭 기반 추천 생성
 
@@ -75,7 +75,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:134](https
 
 > **getRecommendationsByCategory**(`category`): [`Recommendation`](/en/api/analytics/src/interfaces/recommendation/)[]
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:176](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L176)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:173](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L173)
 
 특정 카테고리 추천 조회
 
@@ -95,7 +95,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:176](https
 
 > **getRecommendationStats**(): `object`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:209](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L209)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:206](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L206)
 
 추천 통계
 
@@ -125,7 +125,7 @@ Defined in: [packages/analytics/src/insights/recommendation.engine.ts:209](https
 
 > **markRecommendationAsImplemented**(`recommendationId`): `boolean`
 
-Defined in: [packages/analytics/src/insights/recommendation.engine.ts:185](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L185)
+Defined in: [packages/analytics/src/insights/recommendation.engine.ts:182](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/recommendation.engine.ts#L182)
 
 추천 실행 상태 업데이트
 

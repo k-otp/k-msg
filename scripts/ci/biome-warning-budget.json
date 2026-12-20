@@ -1,0 +1,8 @@
+{
+  "lint/complexity/noStaticOnlyClass": 5,
+  "lint/complexity/noThisInStatic": 2,
+  "lint/correctness/noUnusedFunctionParameters": 39,
+  "lint/correctness/noUnusedPrivateClassMembers": 4,
+  "lint/style/noNonNullAssertion": 93,
+  "lint/suspicious/noExplicitAny": 158
+}

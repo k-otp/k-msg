@@ -343,7 +343,7 @@ export class EventStore extends EventEmitter {
     let removedCount = 0;
 
     // 중복된 이벤트 제거 (가장 최신 것만 유지)
-    for (const [contentKey, duplicateEvents] of eventsByContent.entries()) {
+    for (const [_contentKey, duplicateEvents] of eventsByContent.entries()) {
       if (duplicateEvents.length > 1) {
         // 타임스탬프 기준 정렬
         duplicateEvents.sort(
@@ -645,7 +645,7 @@ export class EventStore extends EventEmitter {
 
     try {
       const fileAdapter = requireFileStorageAdapter(this.config.fileAdapter);
-      const line = JSON.stringify(event) + "\n";
+      const line = `${JSON.stringify(event)}\n`;
       await fileAdapter.ensureDirForFile(this.config.filePath);
       await fileAdapter.appendFile(this.config.filePath, line);
     } catch (error) {
@@ -708,7 +708,7 @@ export class EventStore extends EventEmitter {
       await fileAdapter.ensureDirForFile(this.config.filePath);
 
       // 파일 저장
-      await fileAdapter.writeFile(this.config.filePath, lines + "\n");
+      await fileAdapter.writeFile(this.config.filePath, `${lines}\n`);
 
       this.emit("dataSaved", {
         filePath: this.config.filePath,

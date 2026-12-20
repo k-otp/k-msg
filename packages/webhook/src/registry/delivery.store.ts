@@ -8,10 +8,7 @@ import {
   isFileNotFoundError,
   requireFileStorageAdapter,
 } from "../shared/file-storage.js";
-import type {
-  WebhookDelivery,
-  WebhookEventType,
-} from "../types/webhook.types.js";
+import type { WebhookDelivery } from "../types/webhook.types.js";
 import type {
   DeliveryFilter,
   PaginationOptions,
@@ -554,7 +551,7 @@ export class DeliveryStore extends EventEmitter {
 
     try {
       const fileAdapter = requireFileStorageAdapter(this.config.fileAdapter);
-      const line = JSON.stringify(delivery) + "\n";
+      const line = `${JSON.stringify(delivery)}\n`;
       await fileAdapter.ensureDirForFile(this.config.filePath);
       await fileAdapter.appendFile(this.config.filePath, line);
     } catch (error) {
@@ -627,7 +624,7 @@ export class DeliveryStore extends EventEmitter {
       await fileAdapter.ensureDirForFile(this.config.filePath);
 
       // 파일 저장
-      await fileAdapter.writeFile(this.config.filePath, lines + "\n");
+      await fileAdapter.writeFile(this.config.filePath, `${lines}\n`);
 
       this.emit("dataSaved", {
         filePath: this.config.filePath,

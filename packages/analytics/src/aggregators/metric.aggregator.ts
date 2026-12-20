@@ -266,7 +266,7 @@ export class MetricAggregator {
 
     const normalized: AggregatedMetric[] = [];
 
-    for (const [type, typeMetrics] of byType.entries()) {
+    for (const [_type, typeMetrics] of byType.entries()) {
       const values = typeMetrics.map((m) => m.aggregations.avg);
       let normalizedValues: number[];
 

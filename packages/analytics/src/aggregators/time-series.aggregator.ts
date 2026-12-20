@@ -181,7 +181,7 @@ export class TimeSeriesAggregator {
       }
 
       // 각 그룹별로 집계
-      for (const [typeKey, typeGroups] of grouped.entries()) {
+      for (const [_typeKey, typeGroups] of grouped.entries()) {
         for (const [dimensionKey, dimensionMetrics] of typeGroups.entries()) {
           const aggregations = this.calculateAggregations(
             dimensionMetrics.map((m) => m.aggregations.sum),

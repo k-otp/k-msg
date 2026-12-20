@@ -13,7 +13,7 @@ Defined in: [packages/analytics/src/insights/anomaly.detector.ts:47](https://git
 
 > **new AnomalyDetector**(`config?`): `AnomalyDetector`
 
-Defined in: [packages/analytics/src/insights/anomaly.detector.ts:83](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L83)
+Defined in: [packages/analytics/src/insights/anomaly.detector.ts:82](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L82)
 
 #### Parameters
 
@@ -31,7 +31,7 @@ Defined in: [packages/analytics/src/insights/anomaly.detector.ts:83](https://git
 
 > **detectBatchAnomalies**(`metrics`, `timeWindow?`): `Promise`\<[`Anomaly`](/en/api/analytics/src/interfaces/anomaly/)[]\>
 
-Defined in: [packages/analytics/src/insights/anomaly.detector.ts:121](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L121)
+Defined in: [packages/analytics/src/insights/anomaly.detector.ts:120](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L120)
 
 배치 이상 탐지
 
@@ -61,7 +61,7 @@ Defined in: [packages/analytics/src/insights/anomaly.detector.ts:121](https://gi
 
 > **detectRealTimeAnomalies**(`metric`): `Promise`\<[`Anomaly`](/en/api/analytics/src/interfaces/anomaly/)[]\>
 
-Defined in: [packages/analytics/src/insights/anomaly.detector.ts:90](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L90)
+Defined in: [packages/analytics/src/insights/anomaly.detector.ts:89](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L89)
 
 실시간 이상 탐지
 
@@ -103,7 +103,7 @@ Defined in: [packages/analytics/src/insights/anomaly.detector.ts:90](https://git
 
 > **detectTrendChanges**(`metrics`, `windowSize?`): `Promise`\<`object`[]\>
 
-Defined in: [packages/analytics/src/insights/anomaly.detector.ts:179](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L179)
+Defined in: [packages/analytics/src/insights/anomaly.detector.ts:178](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L178)
 
 트렌드 변화 탐지
 
@@ -127,7 +127,7 @@ Defined in: [packages/analytics/src/insights/anomaly.detector.ts:179](https://gi
 
 > **updateBaselines**(`metrics`): `Promise`\<`void`\>
 
-Defined in: [packages/analytics/src/insights/anomaly.detector.ts:248](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L248)
+Defined in: [packages/analytics/src/insights/anomaly.detector.ts:247](https://github.com/k-otp/k-msg/blob/main/packages/analytics/src/insights/anomaly.detector.ts#L247)
 
 베이스라인 업데이트
 
