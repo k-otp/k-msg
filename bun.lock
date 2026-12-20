@@ -115,12 +115,8 @@
         "typescript": "catalog:",
       },
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0",
         "typescript": "^5 || ^6 || ^7",
       },
-      "optionalPeers": [
-        "react",
-      ],
     },
     "packages/messaging": {
       "name": "@k-msg/messaging",

@@ -5,7 +5,7 @@
   "description": "k-msg CLI (prebuilt binaries via GitHub Releases)",
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19.0"
   },
   "publishConfig": {
     "access": "public"
@@ -17,7 +17,9 @@
   "files": [
     "bin",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "README_ko.md",
+    "LICENSE"
   ],
   "scripts": {
     "generate": "bun run scripts/generate-runtime.ts",
@@ -59,5 +61,6 @@
     "type": "git",
     "url": "https://github.com/k-otp/k-msg"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://k-msg.and.guide"
 }
