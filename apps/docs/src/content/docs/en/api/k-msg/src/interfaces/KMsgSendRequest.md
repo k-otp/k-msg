@@ -5,7 +5,7 @@ prev: false
 title: "KMsgSendRequest"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:240](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L240)
+Defined in: [packages/messaging/src/k-msg.ts:244](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L244)
 
 Per-call options for `send()` and `sendOrThrow()`: the provider transport
 options (`signal`, `fetch`) plus a `timeoutMs` that `KMsg` applies itself.
@@ -49,7 +49,7 @@ Abort signal for the underlying provider transport.
 
 > `optional` **timeoutMs?**: `number`
 
-Defined in: [packages/messaging/src/k-msg.ts:247](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L247)
+Defined in: [packages/messaging/src/k-msg.ts:251](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L251)
 
 Overrides `KMsgConfig.timeoutMs` for this call: how long, in
 milliseconds, each provider call may take before it fails with

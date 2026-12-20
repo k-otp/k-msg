@@ -5,7 +5,7 @@ prev: false
 title: "KMsgDefaultsConfig"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:105](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L105)
+Defined in: [packages/messaging/src/k-msg.ts:110](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L110)
 
 Configuration for default values applied to outgoing messages.
 
@@ -18,7 +18,7 @@ allowing you to reduce boilerplate for commonly repeated fields.
 
 > `optional` **kakao?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:120](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L120)
+Defined in: [packages/messaging/src/k-msg.ts:125](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L125)
 
 Kakao (ALIMTALK/FRIENDTALK) defaults.
 
@@ -40,7 +40,7 @@ Default Kakao profile ID (pfId) for template-based messages.
 
 > `optional` **naver?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:130](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L130)
+Defined in: [packages/messaging/src/k-msg.ts:135](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L135)
 
 Naver Talk (NSA) defaults.
 
@@ -56,7 +56,7 @@ Default Naver Talk ID.
 
 > `optional` **rcs?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:138](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L138)
+Defined in: [packages/messaging/src/k-msg.ts:143](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L143)
 
 RCS defaults.
 
@@ -72,7 +72,7 @@ Default RCS brand ID.
 
 > `optional` **sms?**: `object`
 
-Defined in: [packages/messaging/src/k-msg.ts:109](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L109)
+Defined in: [packages/messaging/src/k-msg.ts:114](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L114)
 
 SMS/LMS-specific defaults.
 

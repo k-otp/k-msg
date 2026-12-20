@@ -5,7 +5,7 @@ prev: false
 title: "KMsgBuilder"
 ---
 
-Defined in: [packages/messaging/src/k-msg.ts:1586](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1586)
+Defined in: [packages/messaging/src/k-msg.ts:1667](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1667)
 
 Fluent builder for creating KMsg instances.
 
@@ -40,7 +40,7 @@ const kmsg = KMsg.builder()
 
 > **addProvider**(`provider`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1601](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1601)
+Defined in: [packages/messaging/src/k-msg.ts:1682](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1682)
 
 Adds a single provider to the builder.
 
@@ -70,7 +70,7 @@ builder.addProvider(new SolapiProvider({ apiKey: '...', apiSecret: '...' }))
 
 > **addProviders**(...`providers`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1620](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1620)
+Defined in: [packages/messaging/src/k-msg.ts:1701](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1701)
 
 Adds multiple providers to the builder.
 
@@ -103,7 +103,7 @@ builder.addProviders(
 
 > **build**(): [`KMsg`](/en/api/k-msg/src/classes/kmsg/)
 
-Defined in: [packages/messaging/src/k-msg.ts:1718](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1718)
+Defined in: [packages/messaging/src/k-msg.ts:1811](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1811)
 
 Builds and returns a new KMsg instance with the configured settings.
 
@@ -131,7 +131,7 @@ const kmsg = KMsg.builder()
 
 > **withDefaults**(`defaults`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1659](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1659)
+Defined in: [packages/messaging/src/k-msg.ts:1740](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1740)
 
 Sets the defaults configuration.
 
@@ -164,7 +164,7 @@ builder.withDefaults({
 
 > **withHooks**(`hooks`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1678](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1678)
+Defined in: [packages/messaging/src/k-msg.ts:1759](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1759)
 
 Sets the lifecycle hooks.
 
@@ -197,7 +197,7 @@ builder.withHooks({
 
 > **withIdempotency**(`idempotency`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1700](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1700)
+Defined in: [packages/messaging/src/k-msg.ts:1781](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1781)
 
 Sets the idempotency store for sends with an `idempotencyKey`.
 
@@ -221,7 +221,7 @@ this builder for method chaining
 
 > **withPersistence**(`persistence`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1689](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1689)
+Defined in: [packages/messaging/src/k-msg.ts:1770](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1770)
 
 Sets the persistence configuration.
 
@@ -245,7 +245,7 @@ this builder for method chaining
 
 > **withRouting**(`routing`): `this`
 
-Defined in: [packages/messaging/src/k-msg.ts:1640](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1640)
+Defined in: [packages/messaging/src/k-msg.ts:1721](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1721)
 
 Sets the routing configuration.
 
@@ -272,3 +272,28 @@ builder.withRouting({
   strategy: 'round_robin'
 })
 ```
+
+***
+
+### withTimeout()
+
+> **withTimeout**(`timeoutMs`): `this`
+
+Defined in: [packages/messaging/src/k-msg.ts:1793](https://github.com/k-otp/k-msg/blob/main/packages/messaging/src/k-msg.ts#L1793)
+
+Sets how long each provider call may take, in milliseconds; see
+`KMsgConfig.timeoutMs`. `0` or `Infinity` disables the timeout.
+
+#### Parameters
+
+##### timeoutMs
+
+`number`
+
+Milliseconds per provider call (30 000 by default)
+
+#### Returns
+
+`this`
+
+this builder for method chaining
