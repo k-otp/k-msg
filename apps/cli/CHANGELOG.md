@@ -1,5 +1,17 @@
 # @k-msg/cli
 
+## 0.11.8 — 2026-12-20
+
+### Patch changes
+
+- [ee633f2b](https://github.com/k-otp/k-msg/commit/ee633f2b0c6f2809cd4364111010251f098b2d7d) Package metadata and packaging:
+  
+  - Every package now ships the MIT `LICENSE`, its `CHANGELOG.md` and its Korean README (`README_ko.md`).
+  - Every package declares the same supported Node.js range, `engines.node` `>=20.19.0`. The libraries other than `@k-msg/webhook` declared none before, and `@k-msg/cli` declared `>=18`. CI loads every library's ESM exports on Node.js 20.19.0.
+  - `k-msg` no longer declares an optional `react` peer dependency. No k-msg code uses React.
+  - `homepage` points to the documentation site, https://k-msg.and.guide. — Thanks @imjlk!
+- Updated dependencies: channel@0.38.0, core@0.38.0, messaging@0.38.0, provider@0.38.0, template@0.38.0, k-msg@0.38.0
+
 ## 0.11.7 — 2026-12-07
 
 ### Patch changes
