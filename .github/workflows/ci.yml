@@ -2,8 +2,8 @@ name: CI
 
 on:
   # Pushes to main run too, so every commit that lands there has its own
-  # verdict (main is protected, but admins can bypass, and release PRs merge
-  # without PR checks).
+  # verdict (main is protected, but admins can bypass it). Release PRs must
+  # pass the required checks like any other pull request.
   push:
     branches: [main]
   pull_request:
