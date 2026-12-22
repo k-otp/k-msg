@@ -17,7 +17,7 @@ Manage SMS, LMS, AlimTalk, and FriendTalk with a single unified API.
 ### Key Features
 
 - **Multi-channel sending with one API**: Unified management of SMS, LMS, AlimTalk, FriendTalk
-- **Multiple provider support**: Pluggable support for Korean messaging providers (SOLAPI, IWINV, Aligo)
+- **Multiple provider support**: Pluggable support for Korean messaging providers (SOLAPI, IWINV, Aligo, NHN Cloud)
 - **TypeScript native**: Full type safety and IDE autocomplete support
 - **Result pattern**: Explicit error handling for safe business logic
 - **Bun optimized**: Performance optimized for modern JavaScript runtime

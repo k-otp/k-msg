@@ -22,6 +22,7 @@
   "../../packages/provider/src/iwinv/index.ts",
   "../../packages/provider/src/iwinv/send.ts",
   "../../packages/provider/src/iwinv/template.ts",
+  "../../packages/provider/src/nhn/index.ts",
   "../../packages/provider/src/solapi/index.ts",
   "../../packages/template/src/index.ts",
   "../../packages/template/src/lifecycle/index.ts",

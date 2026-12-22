@@ -214,6 +214,7 @@ export async function uploadNhnMmsImage(params: {
     if (!response.ok || !headerOk) {
       return fail(
         buildNhnApiError({
+          product: "sms",
           providerId,
           fallbackMessage: "NHN Cloud MMS attachment upload failed",
           httpStatus: response.status,

@@ -564,8 +564,8 @@ describe("NhnProvider", () => {
               sendResults: [
                 {
                   recipientSeq: 1,
-                  resultCode: -2025,
-                  resultMessage: "Template not found",
+                  resultCode: -3003,
+                  resultMessage: "Template does not exist.",
                 },
               ],
             },
@@ -603,7 +603,7 @@ describe("NhnProvider", () => {
       expect(alimRes.isFailure).toBe(true);
       if (alimRes.isFailure) {
         expect(alimRes.error.code).toBe(KMsgErrorCode.TEMPLATE_NOT_FOUND);
-        expect(alimRes.error.details?.providerErrorCode).toBe("-2025");
+        expect(alimRes.error.details?.providerErrorCode).toBe("-3003");
       }
     });
 
@@ -799,6 +799,321 @@ describe("NhnProvider", () => {
       expect(result.isSuccess).toBe(true);
       if (result.isSuccess) {
         expect(result.value).toBeNull();
+      }
+    });
+  });
+  describe("review fixes", () => {
+    const smsOk = {
+      header: { isSuccessful: true, resultCode: 0, resultMessage: "SUCCESS" },
+      body: {
+        data: {
+          requestId: "REQ_OK",
+          statusCode: "2",
+          sendResultList: [{ recipientSeq: 1, resultCode: 0 }],
+        },
+      },
+    };
+    const alimOk = {
+      header: { isSuccessful: true, resultCode: 0, resultMessage: "SUCCESS" },
+      message: {
+        requestId: "ALIM_OK",
+        sendResults: [{ recipientSeq: 1, resultCode: 0 }],
+      },
+    };
+
+    function smsProvider() {
+      return new NhnProvider({
+        smsAppKey: "sms-app",
+        smsSecretKey: "sms-secret",
+        defaultFrom: "01000000000",
+      });
+    }
+
+    function alimProvider() {
+      return new NhnProvider({
+        alimtalkAppKey: "alim-app",
+        alimtalkSecretKey: "alim-secret",
+        senderKey: "sender-key",
+        defaultFrom: "01000000000",
+      });
+    }
+
+    function headerError(resultCode: number, resultMessage: string) {
+      return jsonResponse({
+        header: { isSuccessful: false, resultCode, resultMessage },
+      });
+    }
+
+    test("maps SMS API result codes by the SMS error-code table", async () => {
+      const cases: Array<[number, string, KMsgErrorCode]> = [
+        [-1000, "Invalid appKey.", KMsgErrorCode.AUTHENTICATION_FAILED],
+        [-1004, "Not allow ip.", KMsgErrorCode.AUTHENTICATION_FAILED],
+        [-2000, "Date format error.", KMsgErrorCode.INVALID_REQUEST],
+        [
+          -2001,
+          "RecipientList can not be null.",
+          KMsgErrorCode.INVALID_REQUEST,
+        ],
+        [-2002, "Invalid attach file name.", KMsgErrorCode.INVALID_REQUEST],
+        [
+          -2024,
+          "LMS/MMS Type is not sent to outside of Korea.",
+          KMsgErrorCode.INVALID_REQUEST,
+        ],
+        [-2110, "Template is not exist.", KMsgErrorCode.TEMPLATE_NOT_FOUND],
+        [-9999, "System error.", KMsgErrorCode.PROVIDER_ERROR],
+      ];
+
+      for (const [resultCode, resultMessage, expected] of cases) {
+        const mock = createMockFetch([
+          () => headerError(resultCode, resultMessage),
+        ]);
+        const result = await smsProvider().send(
+          { type: "SMS", to: "01012345678", text: "hi" },
+          { fetch: mock.fetch },
+        );
+        expect(result.isFailure).toBe(true);
+        if (result.isFailure) {
+          expect(result.error.code).toBe(expected);
+          expect(result.error.details?.providerErrorCode).toBe(
+            String(resultCode),
+          );
+        }
+      }
+    });
+
+    test("maps AlimTalk API result codes by the Bizmessage error-code table", async () => {
+      const cases: Array<[number, string, KMsgErrorCode]> = [
+        [-1000, "Invalid appKey.", KMsgErrorCode.AUTHENTICATION_FAILED],
+        [-1001, "Invalid secretKey.", KMsgErrorCode.AUTHENTICATION_FAILED],
+        [-1003, "Invalid Sms Sendno", KMsgErrorCode.INVALID_REQUEST],
+        [
+          -2025,
+          "You can not send messages on past dates. Please check requestDate again.",
+          KMsgErrorCode.INVALID_REQUEST,
+        ],
+        [-3003, "Template does not exist.", KMsgErrorCode.TEMPLATE_NOT_FOUND],
+        [-4004, "Not exist appkey.", KMsgErrorCode.AUTHENTICATION_FAILED],
+        [-9999, "System error.", KMsgErrorCode.PROVIDER_ERROR],
+      ];
+
+      for (const [resultCode, resultMessage, expected] of cases) {
+        const mock = createMockFetch([
+          () => headerError(resultCode, resultMessage),
+        ]);
+        const result = await alimProvider().send(
+          {
+            type: "ALIMTALK",
+            to: "01012345678",
+            templateId: "TPL_1",
+            variables: {},
+          },
+          { fetch: mock.fetch },
+        );
+        expect(result.isFailure).toBe(true);
+        if (result.isFailure) {
+          expect(result.error.code).toBe(expected);
+          expect(result.error.details?.providerErrorCode).toBe(
+            String(resultCode),
+          );
+        }
+      }
+    });
+
+    test("maps a per-recipient AlimTalk -3003 to TEMPLATE_NOT_FOUND", async () => {
+      const mock = createMockFetch([
+        () =>
+          jsonResponse({
+            header: { isSuccessful: true, resultCode: 0, resultMessage: "OK" },
+            message: {
+              requestId: "ALIM_ERR",
+              sendResults: [
+                {
+                  recipientSeq: 1,
+                  resultCode: -3003,
+                  resultMessage: "Template does not exist.",
+                },
+              ],
+            },
+          }),
+      ]);
+      const result = await alimProvider().send(
+        {
+          type: "ALIMTALK",
+          to: "01012345678",
+          templateId: "MISSING",
+          variables: {},
+        },
+        { fetch: mock.fetch },
+      );
+      expect(result.isFailure).toBe(true);
+      if (result.isFailure) {
+        expect(result.error.code).toBe(KMsgErrorCode.TEMPLATE_NOT_FOUND);
+      }
+    });
+
+    test("keeps the console fallback default when failover.enabled is omitted", async () => {
+      const mock = createMockFetch([() => jsonResponse(alimOk)]);
+      const result = await alimProvider().send(
+        {
+          type: "ALIMTALK",
+          to: "01012345678",
+          templateId: "TPL_1",
+          variables: {},
+          failover: {},
+        },
+        { fetch: mock.fetch },
+      );
+      expect(result.isSuccess).toBe(true);
+      const recipientList = mock.calls[0]?.body?.recipientList as Array<
+        Record<string, unknown>
+      >;
+      expect(recipientList[0]?.resendParameter).toBeUndefined();
+    });
+
+    test("sends fallback fields when failover.enabled is omitted but content is given", async () => {
+      const mock = createMockFetch([() => jsonResponse(alimOk)]);
+      const result = await alimProvider().send(
+        {
+          type: "ALIMTALK",
+          to: "01012345678",
+          templateId: "TPL_1",
+          variables: {},
+          failover: {
+            fallbackChannel: "lms",
+            fallbackTitle: "Fallback",
+            fallbackContent: "Fallback body",
+          },
+        },
+        { fetch: mock.fetch },
+      );
+      expect(result.isSuccess).toBe(true);
+      const recipientList = mock.calls[0]?.body?.recipientList as Array<
+        Record<string, unknown>
+      >;
+      expect(recipientList[0]?.resendParameter).toEqual({
+        isResend: true,
+        resendType: "LMS",
+        resendTitle: "Fallback",
+        resendContent: "Fallback body",
+        resendSendNo: "01000000000",
+      });
+    });
+
+    test("rejects international LMS and MMS before any request", async () => {
+      for (const type of ["LMS", "MMS"] as const) {
+        const mock = createMockFetch([() => jsonResponse(smsOk)]);
+        const result = await smsProvider().send(
+          {
+            type,
+            to: "415-555-0100",
+            text: "hello",
+            options: { country: "1" },
+            ...(type === "MMS"
+              ? {
+                  media: {
+                    image: {
+                      bytes: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]),
+                      filename: "promo.jpg",
+                      contentType: "image/jpeg",
+                    },
+                  },
+                }
+              : {}),
+          },
+          { fetch: mock.fetch },
+        );
+        expect(result.isFailure).toBe(true);
+        if (result.isFailure) {
+          expect(result.error.code).toBe(KMsgErrorCode.INVALID_REQUEST);
+          expect(result.error.details?.reason).toBe("UNSUPPORTED_COUNTRY");
+        }
+        expect(mock.calls).toHaveLength(0);
+      }
+    });
+
+    test("still sends international SMS with countryCode", async () => {
+      const mock = createMockFetch([() => jsonResponse(smsOk)]);
+      const result = await smsProvider().send(
+        {
+          type: "SMS",
+          to: "415-555-0100",
+          text: "hello",
+          options: { country: "1" },
+        },
+        { fetch: mock.fetch },
+      );
+      expect(result.isSuccess).toBe(true);
+      expect(mock.calls[0]?.body?.recipientList).toEqual([
+        { recipientNo: "4155550100", countryCode: "1" },
+      ]);
+    });
+
+    test("returns PROVIDER_ERROR when the SMS recipient result list is empty", async () => {
+      const mock = createMockFetch([
+        () =>
+          jsonResponse({
+            header: { isSuccessful: true, resultCode: 0 },
+            body: { data: { requestId: "REQ_EMPTY", sendResultList: [] } },
+          }),
+      ]);
+      const result = await smsProvider().send(
+        { type: "SMS", to: "01012345678", text: "hi" },
+        { fetch: mock.fetch },
+      );
+      expect(result.isFailure).toBe(true);
+      if (result.isFailure) {
+        expect(result.error.code).toBe(KMsgErrorCode.PROVIDER_ERROR);
+        expect(result.error.details?.requestId).toBe("REQ_EMPTY");
+      }
+    });
+
+    test("returns PROVIDER_ERROR when the SMS request statusCode is 3", async () => {
+      const mock = createMockFetch([
+        () =>
+          jsonResponse({
+            header: { isSuccessful: true, resultCode: 0 },
+            body: {
+              data: {
+                requestId: "REQ_FAILED",
+                statusCode: "3",
+                sendResultList: [{ recipientSeq: 1, resultCode: 0 }],
+              },
+            },
+          }),
+      ]);
+      const result = await smsProvider().send(
+        { type: "SMS", to: "01012345678", text: "hi" },
+        { fetch: mock.fetch },
+      );
+      expect(result.isFailure).toBe(true);
+      if (result.isFailure) {
+        expect(result.error.code).toBe(KMsgErrorCode.PROVIDER_ERROR);
+        expect(result.error.details?.requestStatusCode).toBe("3");
+      }
+    });
+
+    test("returns PROVIDER_ERROR when the AlimTalk recipient result list is missing", async () => {
+      const mock = createMockFetch([
+        () =>
+          jsonResponse({
+            header: { isSuccessful: true, resultCode: 0 },
+            message: { requestId: "ALIM_EMPTY" },
+          }),
+      ]);
+      const result = await alimProvider().send(
+        {
+          type: "ALIMTALK",
+          to: "01012345678",
+          templateId: "TPL_1",
+          variables: {},
+        },
+        { fetch: mock.fetch },
+      );
+      expect(result.isFailure).toBe(true);
+      if (result.isFailure) {
+        expect(result.error.code).toBe(KMsgErrorCode.PROVIDER_ERROR);
+        expect(result.error.details?.requestId).toBe("ALIM_EMPTY");
       }
     });
   });

@@ -32,6 +32,7 @@ import {
   formatNhnProviderMessageId,
   formatNhnRequestDate,
   hasUnsupportedEucKrCharacters,
+  normalizeNhnCode,
 } from "./nhn.helpers.js";
 import { resolveNhnImageInput, uploadNhnMmsImage } from "./nhn.image.js";
 import type {
@@ -72,7 +73,11 @@ export async function sendNhnSms(params: {
     );
   }
 
-  const recipientResult = resolveRecipient(options, providerId);
+  // NHN Cloud sends SMS abroad, but rejects LMS/MMS to international numbers
+  // (-2024). Reject those before any request, including the MMS image upload.
+  const recipientResult = resolveRecipient(options, providerId, {
+    domesticOnly: options.type !== "SMS",
+  });
   if (recipientResult.isFailure) return fail(recipientResult.error);
   const to = recipientResult.value;
 
@@ -273,6 +278,7 @@ export async function sendNhnSms(params: {
     if (!response.ok || !headerOk) {
       return fail(
         buildNhnApiError({
+          product: "sms",
           providerId,
           fallbackMessage: `NHN Cloud ${options.type} send failed`,
           httpStatus: response.status,
@@ -289,6 +295,27 @@ export async function sendNhnSms(params: {
     const firstResult = isObjectRecord(sendResultList[0])
       ? sendResultList[0]
       : undefined;
+    const requestStatusCode = normalizeNhnCode(data.statusCode);
+
+    // statusCode: 1 = requested, 2 = request completed, 3 = request failed.
+    if (!firstResult || requestStatusCode === "3") {
+      return fail(
+        new KMsgError(
+          KMsgErrorCode.PROVIDER_ERROR,
+          !firstResult
+            ? `NHN Cloud ${options.type} send returned no recipient result`
+            : `NHN Cloud ${options.type} send request failed (statusCode 3)`,
+          {
+            providerId,
+            httpStatus: response.status,
+            ...(requestStatusCode ? { requestStatusCode } : {}),
+            ...(typeof data.requestId === "string"
+              ? { requestId: data.requestId }
+              : {}),
+          },
+        ),
+      );
+    }
 
     if (
       firstResult &&
@@ -298,6 +325,7 @@ export async function sendNhnSms(params: {
     ) {
       return fail(
         buildNhnApiError({
+          product: "sms",
           providerId,
           fallbackMessage: `NHN Cloud ${options.type} recipient send failed`,
           httpStatus: response.status,

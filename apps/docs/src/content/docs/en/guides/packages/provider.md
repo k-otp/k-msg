@@ -25,6 +25,7 @@ bun add solapi
 - `SolapiProvider` (SOLAPI)
 - `IWINVProvider` (IWINV AlimTalk, SMS v2 and/or RCS templates; see `src/iwinv/README.md`)
 - `AligoProvider` (Aligo)
+- `NhnProvider` (NHN Cloud Notification SMS/LMS/MMS v3.0 and AlimTalk v2.3; see `src/nhn/README.md`)
 - `MockProvider` (no vendor calls, for tests and local runs). Pass `{ id }` to give each instance its own provider id, for example to try `routing.byType` with two mocks; the id defaults to `"mock"`.
 
 All providers implement the `Provider` interface from `@k-msg/core`:
@@ -43,6 +44,7 @@ on either feature; a missing declaration is treated as unsupported.
 | -------- | ----------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `iwinv`  | supported   | supported        | `send` and `getDeliveryStatus` forward the context to every underlying request                                                                                                                                                                                                                                |
 | `aligo`  | supported   | supported        | every send channel uses the shared fetch transport                                                                                                                                                                                                                                                            |
+| `nhn`    | supported   | supported        | `send` (SMS/LMS/MMS and AlimTalk) and `getDeliveryStatus` forward the context to every underlying request                                                                                                                                                                                                     |
 | `solapi` | supported   | unsupported      | the SOLAPI SDK takes no signal or fetch, so the provider checks the signal before each SDK call and stops waiting when it aborts; a send request the SDK already made cannot be cancelled and SOLAPI may still deliver it, so that case returns `REQUEST_ABORTED` (not retried by default) even for a timeout |
 | `mock`   | supported   | unsupported      | simulated delays observe the signal; no HTTP transport is used                                                                                                                                                                                                                                                |
 
@@ -56,7 +58,8 @@ const result = await provider.send(input, {
 
 Import paths:
 
-- `@k-msg/provider`: runtime-neutral exports (`IWINVProvider`, `AligoProvider`, onboarding helpers, mock)
+- `@k-msg/provider`: runtime-neutral exports (`IWINVProvider`, `AligoProvider`, `NhnProvider`, onboarding helpers, mock)
+- `@k-msg/provider/nhn`: NHN Cloud Notification provider exports
 - `@k-msg/provider/aligo`: Aligo provider exports
 - `@k-msg/provider/solapi`: SOLAPI provider exports (`solapi` must be installed by the user app)
 
@@ -68,6 +71,7 @@ Single source of truth: `packages/provider/src/onboarding/specs.ts`
 | -------- | ---------------------- | ------------ | ------------------------ | ---------------- | ----------------- |
 | `iwinv`  | manual (console)       | available    | optional                 | unsupported      | supported         |
 | `aligo`  | api                    | available    | required_if_no_inference | supported        | supported         |
+| `nhn`    | manual (console)       | unavailable  | optional                 | unsupported      | supported         |
 | `solapi` | none (vendor metadata) | unavailable  | optional                 | unsupported      | partial           |
 | `mock`   | api (test fixture)     | available    | optional                 | supported        | none              |
 
@@ -89,6 +93,7 @@ Interpretation notes:
 | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `iwinv`  | `templateParam`, one value per distinct placeholder name, in order of first appearance in the content and then the button links |
 | `aligo`  | `message_1`, the template text with the values filled in                                                                        |
+| `nhn`    | `templateParameter`; NHN Cloud fills the template                                                                               |
 | `solapi` | `kakaoOptions.variables`; SOLAPI fills the template                                                                             |
 
 IWINV and Aligo need the template text for this. They take it from `providerOptions.templateContent`, or else look the template up (IWINV `POST /api/template/`, Aligo `/akv10/template/list/`) through the send's request context and keep it for 10 minutes per provider instance. A placeholder without a value in `variables` (no key, or `undefined`) fails the send with `INVALID_REQUEST` before anything is sent. IWINV skips the lookup when `variables` is empty and no `templateContent` is given, and sends `providerOptions.templateParam` as-is; see `src/iwinv/README.md`.
@@ -101,6 +106,7 @@ IWINV and Aligo need the template text for this. They take it from `providerOpti
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `iwinv`  | AlimTalk history; SMS/LMS/MMS history needs `smsCompanyId`; RCS history, matched by brand, template, recipient and request time (IWINV's send answer has no message key) |
 | `solapi` | SOLAPI message list                                                                                                                                                      |
+| `nhn`    | SMS/LMS/MMS (`sender/sms` / `sender/mms`) and AlimTalk (`messages/{requestId}/{recipientSeq}`) lookup with native fallback status (`RSC04`/`RSC05`)                      |
 | `aligo`  | not implemented                                                                                                                                                          |
 
 Aligo has result lookups (`/akv10/history/detail/`, `/sms_list/`) but does not publish the result codes they return, so `AligoProvider` has no `getDeliveryStatus()`. Tracked Aligo messages stay `SENT` until `polling.maxTrackingDurationMs` (24 h by default) marks them `UNKNOWN`; set `polling.unsupportedProviderStrategy: "unknown"` to settle them at the first poll instead. For the same reason tracking-based API failover never resends an Aligo AlimTalk: Aligo sends its own fallback when `failover.enabled` is set.
@@ -109,12 +115,13 @@ Aligo has result lookups (`/akv10/history/detail/`, `/sms_list/`) but does not p
 
 `failover` on ALIMTALK is standardized in `@k-msg/core`, but provider-native mapping differs.
 
-| Provider | Native mapping                                         | Warning                                                  |
-| -------- | ------------------------------------------------------ | -------------------------------------------------------- |
-| `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle` | none (treated as native)                                 |
-| `solapi` | `kakao.disableSms`, `text`, `subject`                  | `FAILOVER_PARTIAL_PROVIDER` only without a sender number |
-| `aligo`  | `failover`, `fmessage_1`, `fsubject_1`                 | `FAILOVER_PARTIAL_PROVIDER`                              |
-| `mock`   | no native mapping                                      | `FAILOVER_UNSUPPORTED_PROVIDER`                          |
+| Provider | Native mapping                                                                               | Warning                                                  |
+| -------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle`                                       | none (treated as native)                                 |
+| `solapi` | `kakao.disableSms`, `text`, `subject`                                                        | `FAILOVER_PARTIAL_PROVIDER` only without a sender number |
+| `nhn`    | `resendParameter` (`isResend`, `resendType`, `resendTitle`, `resendContent`, `resendSendNo`) | none (treated as native)                                 |
+| `aligo`  | `failover`, `fmessage_1`, `fsubject_1`                                                       | `FAILOVER_PARTIAL_PROVIDER`                              |
+| `mock`   | no native mapping                                                                            | `FAILOVER_UNSUPPORTED_PROVIDER`                          |
 
 Boundary:
 
@@ -134,7 +141,7 @@ Boundary:
 
 ## Phone numbers in provider errors
 
-`iwinv`, `solapi` and `aligo` redact phone numbers before a provider's error reaches a `KMsgError`, because applications commonly log or serialize these errors (`toJSON()`):
+`iwinv`, `solapi`, `aligo` and `nhn` redact phone numbers before a provider's error reaches a `KMsgError`, because applications commonly log or serialize these errors (`toJSON()`):
 
 - Provider text in `message`, `providerErrorText` and string fields of `details` (SOLAPI `errorMessage`, `validationErrors`, a failed message's `statusMessage`) has runs of 9 or more digits, optionally separated by `-`, `.`, spaces or parentheses or prefixed with `+`, replaced with `***`. Control characters become spaces and the text is cut to 500 characters.
 - Phone fields in structured data (SOLAPI `failedMessageList[].to`/`from`, Aligo `receiver_1`/`sender` in `details.raw`) become `***` whatever their length.

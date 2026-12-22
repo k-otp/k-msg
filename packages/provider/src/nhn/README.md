@@ -66,9 +66,10 @@ if (alimtalk.isFailure) throw alimtalk.error;
 
 ## Type-Specific Notes
 
+- **International sends**: SMS can be sent abroad with `options.country`. NHN Cloud does not send LMS/MMS internationally, so international LMS/MMS recipients fail with `INVALID_REQUEST` before any request (including the MMS image upload).
 - **SMS / LMS**: NHN Cloud encodes SMS/LMS/MMS payloads in EUC-KR. Standard limits are 90 bytes for SMS body, 40 bytes for LMS/MMS title, and 2,000 bytes for LMS/MMS body. Emojis and other 4-byte Unicode characters are rejected with `INVALID_REQUEST` before sending.
 - **MMS**: Pass JPEG (`.jpg` / `.jpeg`, up to 300 KB) image bytes or a `Blob` via `options.media.image` (uploaded via `attachfile/binaryUpload`), or supply pre-uploaded IDs via `providerOptions.attachFileIdList`.
-- **ALIMTALK**: `variables` map directly to NHN Cloud's `templateParameter` object (`#{name}` keys). `failover` maps natively to `resendParameter`. When `idempotencyKey` is provided, it is sent as `X-NC-API-IDEMPOTENCY-KEY` (NHN Cloud rejects duplicate keys for 10 minutes).
+- **ALIMTALK**: `variables` map directly to NHN Cloud's `templateParameter` object (`#{name}` keys). `failover` maps natively to `resendParameter`: `failover.enabled: false` sends `isResend: false`, `enabled: true` or omitted `enabled` with fallback fields sends `isResend: true`, and omitted `enabled` without fallback fields leaves NHN Cloud's console default in place. When `idempotencyKey` is provided, it is sent as `X-NC-API-IDEMPOTENCY-KEY` (NHN Cloud rejects duplicate keys for 10 minutes).
 - **Delivery Status**: `send()` encodes `providerMessageId` as `${requestId}:${recipientSeq}`. `getDeliveryStatus()` queries `GET /sender/sms/{requestId}?recipientSeq=...`, `GET /sender/mms/{requestId}?recipientSeq=...`, or `GET /messages/{requestId}/{recipientSeq}`, and maps AlimTalk fallback states (`RSC04` / `RSC05`) to `DeliveryStatusResult.fallback`.
 
 ## Error Mapping

@@ -7,6 +7,7 @@
 - Message types (`type`): `ALIMTALK`, `FRIENDTALK`, `SMS`, `LMS`, `MMS`, `NSA`, `VOICE`, `FAX`, `RCS_SMS`, `RCS_LMS`, `RCS_MMS`, `RCS_TPL`, `RCS_ITPL`, `RCS_LTPL`. Which types work depends on the provider.
 - Providers:
   - `IWINVProvider` (`@k-msg/provider`): AlimTalk; SMS, LMS and MMS with SMS v2 keys; RCS templates with an RCS key.
+  - `NhnProvider` (`@k-msg/provider/nhn`): SMS, LMS and MMS with SMS v3.0 keys; AlimTalk with KakaoTalk Bizmessage v2.3 keys.
   - `AligoProvider` (`@k-msg/provider`): AlimTalk, FriendTalk, SMS, LMS and MMS.
   - `SolapiProvider` (`@k-msg/provider/solapi`, needs the `solapi` SDK installed): every message type k-msg defines.
   - `MockProvider` (`@k-msg/provider`): no vendor calls, for tests and local runs without credentials.

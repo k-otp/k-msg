@@ -119,30 +119,45 @@ export async function sendNhnAlimTalk(params: {
     recipientEntry.templateParameter = templateParameter;
   }
 
-  if (options.failover !== undefined) {
-    if (options.failover.enabled) {
+  const failover = options.failover;
+  // "enabled" is optional: only an explicit false turns the native fallback
+  // off. When it is omitted, send the fallback fields if any were given and
+  // otherwise leave NHN Cloud's console default (isResend omitted) in place.
+  const hasFailoverFields =
+    failover !== undefined &&
+    (failover.fallbackChannel !== undefined ||
+      (typeof failover.fallbackTitle === "string" &&
+        failover.fallbackTitle.trim().length > 0) ||
+      (typeof failover.fallbackContent === "string" &&
+        failover.fallbackContent.trim().length > 0));
+
+  if (failover !== undefined) {
+    if (
+      failover.enabled === true ||
+      (failover.enabled === undefined && hasFailoverFields)
+    ) {
       const resendParameter: Record<string, unknown> = {
         isResend: true,
       };
 
-      if (options.failover.fallbackChannel === "sms") {
+      if (failover.fallbackChannel === "sms") {
         resendParameter.resendType = "SMS";
-      } else if (options.failover.fallbackChannel === "lms") {
+      } else if (failover.fallbackChannel === "lms") {
         resendParameter.resendType = "LMS";
       }
 
       if (
-        typeof options.failover.fallbackTitle === "string" &&
-        options.failover.fallbackTitle.trim().length > 0
+        typeof failover.fallbackTitle === "string" &&
+        failover.fallbackTitle.trim().length > 0
       ) {
-        resendParameter.resendTitle = options.failover.fallbackTitle.trim();
+        resendParameter.resendTitle = failover.fallbackTitle.trim();
       }
 
       if (
-        typeof options.failover.fallbackContent === "string" &&
-        options.failover.fallbackContent.trim().length > 0
+        typeof failover.fallbackContent === "string" &&
+        failover.fallbackContent.trim().length > 0
       ) {
-        resendParameter.resendContent = options.failover.fallbackContent;
+        resendParameter.resendContent = failover.fallbackContent;
       }
 
       const rawFallbackSender = options.from ?? config.defaultFrom;
@@ -153,7 +168,7 @@ export async function sendNhnAlimTalk(params: {
       }
 
       recipientEntry.resendParameter = resendParameter;
-    } else {
+    } else if (failover.enabled === false) {
       recipientEntry.resendParameter = { isResend: false };
     }
   }
@@ -227,6 +242,7 @@ export async function sendNhnAlimTalk(params: {
     if (!response.ok || !headerOk) {
       return fail(
         buildNhnApiError({
+          product: "alimtalk",
           providerId,
           fallbackMessage: "NHN Cloud ALIMTALK send failed",
           httpStatus: response.status,
@@ -244,6 +260,22 @@ export async function sendNhnAlimTalk(params: {
       ? sendResults[0]
       : undefined;
 
+    if (!firstResult) {
+      return fail(
+        new KMsgError(
+          KMsgErrorCode.PROVIDER_ERROR,
+          "NHN Cloud ALIMTALK send returned no recipient result",
+          {
+            providerId,
+            httpStatus: response.status,
+            ...(typeof message.requestId === "string"
+              ? { requestId: message.requestId }
+              : {}),
+          },
+        ),
+      );
+    }
+
     if (
       firstResult &&
       firstResult.resultCode !== undefined &&
@@ -252,6 +284,7 @@ export async function sendNhnAlimTalk(params: {
     ) {
       return fail(
         buildNhnApiError({
+          product: "alimtalk",
           providerId,
           fallbackMessage: "NHN Cloud ALIMTALK recipient send failed",
           httpStatus: response.status,

@@ -182,6 +182,7 @@ async function getNhnSmsDeliveryStatus(params: {
     if (!response.ok || !headerOk) {
       return fail(
         buildNhnApiError({
+          product: "sms",
           providerId,
           fallbackMessage: "NHN Cloud SMS delivery status lookup failed",
           httpStatus: response.status,
@@ -292,6 +293,7 @@ async function getNhnAlimTalkDeliveryStatus(params: {
     if (!response.ok || !headerOk) {
       return fail(
         buildNhnApiError({
+          product: "alimtalk",
           providerId,
           fallbackMessage: "NHN Cloud ALIMTALK delivery status lookup failed",
           httpStatus: response.status,

@@ -38,6 +38,7 @@ const providerLines: Record<string, string> = {
     "`IWINVProvider` (`@k-msg/provider`): AlimTalk; SMS, LMS and MMS with SMS v2 keys; RCS templates with an RCS key.",
   aligo:
     "`AligoProvider` (`@k-msg/provider`): AlimTalk, FriendTalk, SMS, LMS and MMS.",
+  nhn: "`NhnProvider` (`@k-msg/provider/nhn`): SMS, LMS and MMS with SMS v3.0 keys; AlimTalk with KakaoTalk Bizmessage v2.3 keys.",
   solapi:
     "`SolapiProvider` (`@k-msg/provider/solapi`, needs the `solapi` SDK installed): every message type k-msg defines.",
   mock: "`MockProvider` (`@k-msg/provider`): no vendor calls, for tests and local runs without credentials.",
