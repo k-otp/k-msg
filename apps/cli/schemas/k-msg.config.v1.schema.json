@@ -282,6 +282,96 @@
             "properties": {
               "type": {
                 "type": "string",
+                "const": "nhn"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "properties": {
+                  "smsAppKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "NHN Cloud SMS API v3.0 AppKey (required with smsSecretKey for SMS/LMS/MMS)"
+                  },
+                  "smsSecretKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "NHN Cloud SMS API v3.0 Secret Key (X-Secret-Key header)"
+                  },
+                  "alimtalkAppKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "NHN Cloud KakaoTalk Bizmessage API v2.3 AppKey (required with alimtalkSecretKey for ALIMTALK)"
+                  },
+                  "alimtalkSecretKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "NHN Cloud KakaoTalk Bizmessage API v2.3 Secret Key (X-Secret-Key header)"
+                  },
+                  "defaultFrom": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Default registered sender phone number"
+                  },
+                  "senderKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Default KakaoTalk Bizmessage sender key"
+                  },
+                  "createUser": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Default createUser identifier for MMS attachment uploads"
+                  },
+                  "smsBaseUrl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Override NHN Cloud SMS API base URL"
+                  },
+                  "alimtalkBaseUrl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Override NHN Cloud KakaoTalk Bizmessage API base URL"
+                  },
+                  "debug": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^(true|false)$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^env:[A-Za-z_][A-Za-z0-9_]*$"
+                      }
+                    ],
+                    "description": "Enable debug logging"
+                  }
+                },
+                "additionalProperties": {},
+                "anyOf": [
+                  {
+                    "required": ["smsAppKey", "smsSecretKey"]
+                  },
+                  {
+                    "required": ["alimtalkAppKey", "alimtalkSecretKey"]
+                  }
+                ]
+              }
+            },
+            "required": ["type", "id", "config"],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
                 "const": "solapi"
               },
               "id": {

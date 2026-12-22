@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { ErrorUtils, KMsgError, KMsgErrorCode } from "@k-msg/core";
 import { AligoSendProvider } from "./aligo/provider.send.js";
 import { IWINVSendProvider } from "./iwinv/provider.send.js";
+import { NhnProvider } from "./nhn/provider.js";
 import { MockProvider } from "./providers/mock/mock.provider.js";
 import { SolapiProvider } from "./solapi/provider.js";
 import type { SolapiSdkClient } from "./solapi/solapi.internal.types.js";
@@ -58,6 +59,10 @@ describe("built-in provider transport capabilities", () => {
       apiKey: "api-key",
       userId: "user-id",
     });
+    const nhn = new NhnProvider({
+      smsAppKey: "sms-app",
+      smsSecretKey: "sms-secret",
+    });
     const solapi = new SolapiProvider({
       apiKey: "api-key",
       apiSecret: "api-secret",
@@ -69,6 +74,10 @@ describe("built-in provider transport capabilities", () => {
       injectableFetch: "supported",
     });
     expect(aligo.transportCapabilities).toEqual({
+      abortSignal: "supported",
+      injectableFetch: "supported",
+    });
+    expect(nhn.transportCapabilities).toEqual({
       abortSignal: "supported",
       injectableFetch: "supported",
     });

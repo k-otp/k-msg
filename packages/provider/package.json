@@ -88,6 +88,16 @@
         "types": "./dist/solapi/index.d.cts",
         "default": "./dist/solapi/index.cjs"
       }
+    },
+    "./nhn": {
+      "import": {
+        "types": "./dist/nhn/index.d.ts",
+        "default": "./dist/nhn/index.mjs"
+      },
+      "require": {
+        "types": "./dist/nhn/index.d.cts",
+        "default": "./dist/nhn/index.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -95,8 +105,8 @@
   },
   "scripts": {
     "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
-    "build:esm": "bun build ./src/index.ts ./src/aligo/index.ts ./src/aligo/send.ts ./src/aligo/template.ts ./src/iwinv/index.ts ./src/iwinv/send.ts ./src/iwinv/template.ts ./src/solapi/index.ts --outdir ./dist --format esm --minify --sourcemap --entry-naming '[dir]/[name].mjs' --external 'bun:test' --external 'solapi' --external '@k-msg/*'",
-    "build:cjs": "bun build ./src/index.ts ./src/aligo/index.ts ./src/aligo/send.ts ./src/aligo/template.ts ./src/iwinv/index.ts ./src/iwinv/send.ts ./src/iwinv/template.ts ./src/solapi/index.ts --outdir ./dist --format cjs --minify --sourcemap --entry-naming '[dir]/[name].cjs' --external 'bun:test' --external 'solapi' --external '@k-msg/*'",
+    "build:esm": "bun build ./src/index.ts ./src/aligo/index.ts ./src/aligo/send.ts ./src/aligo/template.ts ./src/iwinv/index.ts ./src/iwinv/send.ts ./src/iwinv/template.ts ./src/nhn/index.ts ./src/solapi/index.ts --root ./src --outdir ./dist --format esm --minify --sourcemap --entry-naming '[dir]/[name].mjs' --external 'bun:test' --external 'solapi' --external '@k-msg/*'",
+    "build:cjs": "bun build ./src/index.ts ./src/aligo/index.ts ./src/aligo/send.ts ./src/aligo/template.ts ./src/iwinv/index.ts ./src/iwinv/send.ts ./src/iwinv/template.ts ./src/nhn/index.ts ./src/solapi/index.ts --root ./src --outdir ./dist --format cjs --minify --sourcemap --entry-naming '[dir]/[name].cjs' --external 'bun:test' --external 'solapi' --external '@k-msg/*'",
     "build:types": "tsc && bun ../../scripts/toolchain/emit-cjs-declarations.ts dist",
     "dev": "tsc --watch",
     "test": "bun run test:unit",

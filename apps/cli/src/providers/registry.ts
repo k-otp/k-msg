@@ -5,7 +5,12 @@ import type {
   TemplateInspectionProvider,
   TemplateProvider,
 } from "@k-msg/core";
-import { AligoProvider, IWINVProvider, MockProvider } from "@k-msg/provider";
+import {
+  AligoProvider,
+  IWINVProvider,
+  MockProvider,
+  NhnProvider,
+} from "@k-msg/provider";
 import type { KMsgCliConfig } from "../config/schema";
 
 export type ProviderWithCapabilities = Provider &
@@ -176,6 +181,12 @@ export async function createProvidersWithLoaders(
       case "iwinv": {
         provider = new IWINVProvider(
           cfg as unknown as ConstructorParameters<typeof IWINVProvider>[0],
+        );
+        break;
+      }
+      case "nhn": {
+        provider = new NhnProvider(
+          cfg as unknown as ConstructorParameters<typeof NhnProvider>[0],
         );
         break;
       }

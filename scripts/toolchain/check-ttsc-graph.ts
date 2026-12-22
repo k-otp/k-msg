@@ -323,6 +323,7 @@ function validateProviderContracts(graph: TypeScriptGraph): void {
   const implementations = [
     "packages/provider/src/aligo/provider.send.ts#AligoSendProvider:class",
     "packages/provider/src/iwinv/provider.send.ts#IWINVSendProvider:class",
+    "packages/provider/src/nhn/provider.ts#NhnProvider:class",
     "packages/provider/src/providers/mock/mock.provider.ts#MockProvider:class",
     "packages/provider/src/solapi/provider.ts#SolapiProvider:class",
   ];
@@ -342,6 +343,8 @@ function validateProviderContracts(graph: TypeScriptGraph): void {
     "packages/provider/src/aligo/provider.send.ts#AligoSendProvider.send:method",
     "packages/provider/src/iwinv/provider.send.ts#IWINVSendProvider.getDeliveryStatus:method",
     "packages/provider/src/iwinv/provider.send.ts#IWINVSendProvider.send:method",
+    "packages/provider/src/nhn/provider.ts#NhnProvider.getDeliveryStatus:method",
+    "packages/provider/src/nhn/provider.ts#NhnProvider.send:method",
     "packages/provider/src/providers/mock/mock.provider.ts#MockProvider.send:method",
     "packages/provider/src/solapi/provider.ts#SolapiProvider.getDeliveryStatus:method",
     "packages/provider/src/solapi/provider.ts#SolapiProvider.send:method",
@@ -367,6 +370,8 @@ function validateProviderContracts(graph: TypeScriptGraph): void {
     "packages/provider/src/aligo/provider.send.ts#AligoSendProvider.send:method",
     "packages/provider/src/iwinv/provider.send.ts#IWINVSendProvider.getDeliveryStatus:method",
     "packages/provider/src/iwinv/provider.send.ts#IWINVSendProvider.send:method",
+    "packages/provider/src/nhn/provider.ts#NhnProvider.getDeliveryStatus:method",
+    "packages/provider/src/nhn/provider.ts#NhnProvider.send:method",
   ];
   for (const transport of contextAwareTransports) {
     requireCallPath(graph, transport, fetchWithContext);
@@ -457,6 +462,7 @@ function validateCriticalTestGraph(graph: TypeScriptGraph): void {
     "packages/core/src/errors.ts#parseErrorRetryPolicyFromJson:function",
     "packages/provider/src/aligo/provider.send.ts#AligoSendProvider:class",
     "packages/provider/src/iwinv/provider.send.ts#IWINVSendProvider:class",
+    "packages/provider/src/nhn/provider.ts#NhnProvider:class",
     "packages/provider/src/providers/mock/mock.provider.ts#MockProvider:class",
     "packages/provider/src/shared/provider-transport.ts#fetchWithProviderContext:function",
     "packages/provider/src/solapi/provider.ts#SolapiProvider:class",

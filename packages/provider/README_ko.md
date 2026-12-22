@@ -25,6 +25,7 @@ bun add solapi
 - `SolapiProvider` (SOLAPI)
 - `IWINVProvider` (IWINV 알림톡, SMS v2, RCS 템플릿 중 원하는 조합, `src/iwinv/README_ko.md` 참고)
 - `AligoProvider` (Aligo)
+- `NhnProvider` (NHN Cloud Notification SMS/LMS/MMS v3.0, 알림톡 v2.3, `src/nhn/README.md` 참고)
 - `MockProvider` (벤더 API를 호출하지 않는 테스트·로컬 실행용). `{ id }`를 넘기면 인스턴스마다 provider id를 따로 줄 수 있어, 예를 들어 mock 두 개로 `routing.byType`을 시험할 수 있습니다. 기본 id는 `"mock"`입니다.
 
 모든 provider는 `@k-msg/core`의 `Provider` 인터페이스를 구현합니다:
@@ -43,6 +44,7 @@ bun add solapi
 | -------- | ----------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `iwinv`  | supported   | supported        | `send`와 `getDeliveryStatus`의 모든 내부 요청에 context 전달                                                                                                                                                                                                                           |
 | `aligo`  | supported   | supported        | 모든 send 채널이 공통 fetch transport 사용                                                                                                                                                                                                                                             |
+| `nhn`    | supported   | supported        | `send`(SMS/LMS/MMS, 알림톡)와 `getDeliveryStatus`의 모든 내부 요청에 context 전달                                                                                                                                                                                                      |
 | `solapi` | supported   | unsupported      | SOLAPI SDK가 signal/fetch를 받지 않으므로 SDK 호출 전마다 signal을 확인하고, abort되면 기다리지 않고 반환합니다. SDK가 이미 보낸 발송 요청은 취소할 수 없어 SOLAPI가 그 메시지를 보낼 수 있으므로, 이 경우는 타임아웃이라도 `REQUEST_ABORTED`(기본적으로 재시도하지 않음)를 반환합니다 |
 | `mock`   | supported   | unsupported      | 모의 지연은 signal을 따르며 HTTP transport는 사용하지 않음                                                                                                                                                                                                                             |
 
@@ -56,7 +58,8 @@ const result = await provider.send(input, {
 
 import 경로:
 
-- `@k-msg/provider`: 런타임 중립 export (`IWINVProvider`, `AligoProvider`, 온보딩 헬퍼, mock)
+- `@k-msg/provider`: 런타임 중립 export (`IWINVProvider`, `AligoProvider`, `NhnProvider`, 온보딩 헬퍼, mock)
+- `@k-msg/provider/nhn`: NHN Cloud Notification provider export
 - `@k-msg/provider/aligo`: Aligo provider export
 - `@k-msg/provider/solapi`: SOLAPI provider export (`solapi`는 사용자 앱에서 직접 설치)
 
@@ -68,6 +71,7 @@ import 경로:
 | -------- | -------------------- | ---------- | ------------------------ | ----------- | ------------------ |
 | `iwinv`  | 수동(콘솔)           | 가능       | optional                 | unsupported | supported          |
 | `aligo`  | API                  | 가능       | required_if_no_inference | supported   | supported          |
+| `nhn`    | 수동(콘솔)           | 미지원     | optional                 | unsupported | supported          |
 | `solapi` | 없음(벤더 메타 의존) | 미지원     | optional                 | unsupported | partial            |
 | `mock`   | API(테스트용)        | 가능       | optional                 | supported   | none               |
 
@@ -89,6 +93,7 @@ import 경로:
 | -------- | --------------------------------------------------------------------------------------------- |
 | `iwinv`  | `templateParam`, 서로 다른 변수 이름마다 값 하나를, 내용과 버튼 링크에서 처음 나오는 순서대로 |
 | `aligo`  | `message_1`, 값을 채운 템플릿 본문                                                            |
+| `nhn`    | `templateParameter`, 템플릿은 NHN Cloud가 채움                                                |
 | `solapi` | `kakaoOptions.variables`, 템플릿은 SOLAPI가 채움                                              |
 
 IWINV와 Aligo는 이를 위해 템플릿 본문이 필요합니다. `providerOptions.templateContent`에서 읽고, 없으면 템플릿 API(IWINV `POST /api/template/`, Aligo `/akv10/template/list/`)를 발송과 같은 request context로 조회해 provider 인스턴스마다 10분간 재사용합니다. `variables`에 값이 없는 변수(키가 없거나 `undefined`)가 템플릿에 있으면 아무것도 보내지 않고 `INVALID_REQUEST`로 실패합니다. IWINV는 `variables`가 비어 있고 `templateContent`도 없으면 조회하지 않으며, `providerOptions.templateParam`은 그대로 보냅니다(`src/iwinv/README_ko.md` 참고).
@@ -101,6 +106,7 @@ IWINV와 Aligo는 이를 위해 템플릿 본문이 필요합니다. `providerOp
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `iwinv`  | 알림톡 전송내역, SMS/LMS/MMS 전송내역은 `smsCompanyId` 필요, RCS 전송내역은 브랜드·템플릿·수신번호·요청 시각으로 매칭(IWINV 발송 응답에 메시지 키가 없음) |
 | `solapi` | SOLAPI 메시지 목록                                                                                                                                        |
+| `nhn`    | SMS/LMS/MMS(`sender/sms` / `sender/mms`)와 알림톡(`messages/{requestId}/{recipientSeq}`) 조회, native 대체발송 상태(`RSC04`/`RSC05`) 포함                 |
 | `aligo`  | 미구현                                                                                                                                                    |
 
 Aligo에는 결과 조회 API(`/akv10/history/detail/`, `/sms_list/`)가 있지만 반환하는 결과 코드를 공개하지 않아 `AligoProvider`에는 `getDeliveryStatus()`가 없습니다. 추적 중인 Aligo 메시지는 `polling.maxTrackingDurationMs`(기본 24시간)가 지나 `UNKNOWN`이 될 때까지 `SENT`로 남습니다. 첫 폴링에서 바로 정리하려면 `polling.unsupportedProviderStrategy: "unknown"`을 설정하세요. 같은 이유로 tracking 기반 API failover는 Aligo 알림톡을 재발송하지 않으며, `failover.enabled`이면 Aligo가 대체문자를 직접 보냅니다.
@@ -109,12 +115,13 @@ Aligo에는 결과 조회 API(`/akv10/history/detail/`, `/sms_list/`)가 있지�
 
 ALIMTALK의 `failover`는 `@k-msg/core`에서 표준화되어 있지만 provider별 native 매핑은 다릅니다.
 
-| Provider | Native mapping                                         | Warning                                          |
-| -------- | ------------------------------------------------------ | ------------------------------------------------ |
-| `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle` | none (native로 처리)                             |
-| `solapi` | `kakao.disableSms`, `text`, `subject`                  | 발신번호가 없을 때만 `FAILOVER_PARTIAL_PROVIDER` |
-| `aligo`  | `failover`, `fmessage_1`, `fsubject_1`                 | `FAILOVER_PARTIAL_PROVIDER`                      |
-| `mock`   | native 매핑 없음                                       | `FAILOVER_UNSUPPORTED_PROVIDER`                  |
+| Provider | Native mapping                                                                               | Warning                                          |
+| -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `iwinv`  | `reSend`, `resendType`, `resendContent`, `resendTitle`                                       | none (native로 처리)                             |
+| `solapi` | `kakao.disableSms`, `text`, `subject`                                                        | 발신번호가 없을 때만 `FAILOVER_PARTIAL_PROVIDER` |
+| `nhn`    | `resendParameter` (`isResend`, `resendType`, `resendTitle`, `resendContent`, `resendSendNo`) | none (native로 처리)                             |
+| `aligo`  | `failover`, `fmessage_1`, `fsubject_1`                                                       | `FAILOVER_PARTIAL_PROVIDER`                      |
+| `mock`   | native 매핑 없음                                                                             | `FAILOVER_UNSUPPORTED_PROVIDER`                  |
 
 경계:
 
@@ -134,7 +141,7 @@ ALIMTALK의 `failover`는 `@k-msg/core`에서 표준화되어 있지만 provider
 
 ## Provider 에러의 전화번호
 
-`iwinv`, `solapi`, `aligo`는 provider 에러를 `KMsgError`로 옮기기 전에 전화번호를 가립니다. 애플리케이션은 이 에러를 로그로 남기거나 직렬화(`toJSON()`)하는 경우가 많기 때문입니다.
+`iwinv`, `solapi`, `aligo`, `nhn`은 provider 에러를 `KMsgError`로 옮기기 전에 전화번호를 가립니다. 애플리케이션은 이 에러를 로그로 남기거나 직렬화(`toJSON()`)하는 경우가 많기 때문입니다.
 
 - `message`, `providerErrorText`, `details`의 문자열 필드(SOLAPI `errorMessage`, `validationErrors`, 실패한 메시지의 `statusMessage`)에 담긴 provider 텍스트에서 9자리 이상 숫자열(`-`, `.`, 공백, 괄호로 구분되거나 `+`로 시작하는 경우 포함)은 `***`로 바뀝니다. 제어 문자는 공백이 되고, 텍스트는 500자로 잘립니다.
 - 구조화된 데이터의 전화번호 필드(SOLAPI `failedMessageList[].to`/`from`, `details.raw`의 Aligo `receiver_1`/`sender`)는 길이와 상관없이 `***`가 됩니다.

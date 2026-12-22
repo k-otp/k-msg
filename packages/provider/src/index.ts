@@ -37,6 +37,14 @@ export {
   type IWINVSendErrorReason,
 } from "./iwinv/types/iwinv.js";
 export {
+  createDefaultNhnProvider,
+  createNhnProvider,
+  initializeNhn,
+  NhnProvider,
+  NhnProviderFactory,
+} from "./nhn/provider.js";
+export type { NhnConfig } from "./nhn/types/nhn.js";
+export {
   getProviderOnboardingSpec,
   listProviderOnboardingSpecs,
   providerOnboardingSpecs,

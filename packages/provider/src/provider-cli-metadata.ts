@@ -1,6 +1,7 @@
 import type { MessageType } from "@k-msg/core";
 import type { ProviderTypeWithConfig } from "./config-fields.js";
 import { resolveIwinvMessageTypes } from "./iwinv/iwinv.capabilities.js";
+import { resolveNhnMessageTypes } from "./nhn/nhn.capabilities.js";
 
 export interface ProviderCliMetadata {
   label: string;
@@ -50,6 +51,12 @@ export const providerCliMetadata: Record<
     // AlimTalk needs apiKey, SMS the SMS keys and RCS rcsApiKey, so an entry
     // routes only the types its credentials can send.
     routingSeedTypesForConfig: resolveIwinvMessageTypes,
+  },
+  nhn: {
+    label: "NHN Cloud",
+    routingSeedTypes: ["ALIMTALK", "SMS", "LMS", "MMS"],
+    routingSeedTypesForConfig: resolveNhnMessageTypes,
+    defaultKakaoSenderKey: "env:NHN_SENDER_KEY",
   },
   solapi: {
     label: "SOLAPI",

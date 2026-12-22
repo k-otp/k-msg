@@ -7,6 +7,7 @@ describe("provider export boundaries", () => {
     expect("SolapiProvider" in root).toBe(false);
     expect(typeof root.AligoProvider).toBe("function");
     expect(typeof root.IWINVProvider).toBe("function");
+    expect(typeof root.NhnProvider).toBe("function");
     expect(typeof root.providerCliMetadata).toBe("object");
     expect(root.providerCliMetadata.solapi.label).toBe("SOLAPI");
   });
@@ -15,6 +16,12 @@ describe("provider export boundaries", () => {
     const solapi = await import("./solapi/index.js");
 
     expect(typeof solapi.SolapiProvider).toBe("function");
+  });
+
+  test("nhn subpath exports nhn symbols", async () => {
+    const nhn = await import("./nhn/index.js");
+
+    expect(typeof nhn.NhnProvider).toBe("function");
   });
 
   test("aligo subpath exports aligo symbols", async () => {

@@ -6,6 +6,7 @@ import {
   type MessageType,
   type Provider,
   type ProviderHealthStatus,
+  type ProviderOnboardingSpec,
   type ProviderRequestContext,
   type ProviderTransportCapabilities,
   type Result,
@@ -14,7 +15,7 @@ import {
   type SendResult,
   type TemplateContext,
 } from "@k-msg/core";
-import { getProviderOnboardingSpec } from "../onboarding/specs.js";
+import { aligoOnboardingSpec } from "../onboarding/aligo.js";
 import { TemplateContentCache } from "../shared/template-content-cache.js";
 import type { AligoRuntimeContext } from "./aligo.internal.types.js";
 import {
@@ -60,12 +61,8 @@ export class AligoSendProvider implements Provider, KakaoChannelProvider {
   /** Template bodies used to render AlimTalk messages. */
   protected readonly templateContents = new TemplateContentCache();
 
-  getOnboardingSpec() {
-    const spec = getProviderOnboardingSpec(this.id);
-    if (!spec) {
-      throw new Error(`Onboarding spec missing for provider: ${this.id}`);
-    }
-    return spec;
+  getOnboardingSpec(): ProviderOnboardingSpec {
+    return aligoOnboardingSpec;
   }
 
   constructor(config: AligoConfig) {

@@ -469,6 +469,13 @@ function getProviderSetupChecklist(provider: ProviderEntry): string[] {
         `Run \`k-msg providers doctor --config <path>\` for provider ${provider.id}.`,
         `Run \`k-msg alimtalk preflight --provider ${provider.id} --template-id <code> --channel <alias>\` to validate template access and plusId guidance.`,
       ];
+    case "nhn":
+      return [
+        "Register your SMS sender number and/or KakaoTalk channel senderKey in the NHN Cloud console.",
+        "Configure smsAppKey/smsSecretKey for SMS/LMS/MMS and/or alimtalkAppKey/alimtalkSecretKey for ALIMTALK using env:-backed fields.",
+        `Run \`k-msg providers doctor --config <path>\` for provider ${provider.id}.`,
+        `Run \`k-msg alimtalk preflight --provider ${provider.id} --template-id <code> --channel <alias>\` before live AlimTalk sends.`,
+      ];
     case "solapi":
       return [
         "Prepare the pfId/profileId binding (solapi.config.kakaoPfId or a Kakao channel alias) for the approved Kakao channel; SOLAPI does not use a plusId.",
