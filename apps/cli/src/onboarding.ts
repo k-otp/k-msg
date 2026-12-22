@@ -323,7 +323,9 @@ function getSmsSenderGuidance(
     nextAction:
       providerKind === "aligo"
         ? "Set aligo.config.sender (prefer env:ALIGO_SENDER) or pass --from on send."
-        : "Set iwinv.config.senderNumber or iwinv.config.smsSenderNumber, or pass --from on send.",
+        : providerKind === "nhn"
+          ? "Set nhn.config.defaultFrom (prefer env:NHN_DEFAULT_FROM) or pass --from on send."
+          : "Set iwinv.config.senderNumber or iwinv.config.smsSenderNumber, or pass --from on send.",
   };
 }
 
@@ -444,6 +446,23 @@ function evaluateSmsSenderCheck(params: {
         : "SMS/LMS sender is not configured (set aligo.config.sender)",
       details: {
         requiredKeys: ["sender"],
+      },
+    };
+  }
+
+  if (entry.type === "nhn") {
+    const hasSenderNumber = hasNonEmptyString(providerConfig.defaultFrom);
+    return {
+      id: "sms_lms_sender_config",
+      title: "SMS/LMS sender configuration",
+      kind: "config",
+      severity: "warning",
+      status: hasSenderNumber ? "pass" : "fail",
+      message: hasSenderNumber
+        ? "nhn.config.defaultFrom is configured"
+        : "SMS/LMS sender is not configured (set nhn.config.defaultFrom)",
+      details: {
+        requiredKeys: ["defaultFrom"],
       },
     };
   }

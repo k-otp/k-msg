@@ -14,6 +14,7 @@ describe("Provider onboarding specs", () => {
     const ids = listProviderOnboardingSpecs().map((spec) => spec.providerId);
     expect(ids).toContain("iwinv");
     expect(ids).toContain("aligo");
+    expect(ids).toContain("nhn");
     expect(ids).toContain("solapi");
     expect(ids).toContain("mock");
   });

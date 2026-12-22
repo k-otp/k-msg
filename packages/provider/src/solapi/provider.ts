@@ -11,6 +11,7 @@ import {
   ok,
   type Provider,
   type ProviderHealthStatus,
+  type ProviderOnboardingSpec,
   type ProviderRequestContext,
   type ProviderTransportCapabilities,
   type Result,
@@ -19,7 +20,7 @@ import {
   type SendResult,
 } from "@k-msg/core";
 import { SolapiMessageService } from "solapi";
-import { getProviderOnboardingSpec } from "../onboarding/specs.js";
+import { solapiOnboardingSpec } from "../onboarding/solapi.js";
 import { toProviderAbortError } from "../shared/provider-transport.js";
 import { getSolapiDeliveryStatus } from "./solapi.delivery.js";
 import { mapSolapiError } from "./solapi.error.js";
@@ -57,16 +58,8 @@ export class SolapiProvider implements Provider, BalanceProvider {
   private readonly config: SolapiConfig;
   private readonly client: SolapiSdkClient;
 
-  getOnboardingSpec() {
-    const spec = getProviderOnboardingSpec(this.id);
-    if (!spec) {
-      throw new KMsgError(
-        KMsgErrorCode.INVALID_REQUEST,
-        `Onboarding spec missing for provider: ${this.id}`,
-        { providerId: this.id },
-      );
-    }
-    return spec;
+  getOnboardingSpec(): ProviderOnboardingSpec {
+    return solapiOnboardingSpec;
   }
 
   constructor(config: SolapiConfig, client?: SolapiSdkClient) {

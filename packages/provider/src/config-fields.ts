@@ -132,6 +132,57 @@ export const providerConfigFieldSpecs = {
       description: "Enable debug logging",
     },
   },
+  nhn: {
+    smsAppKey: {
+      type: "string",
+      description:
+        "NHN Cloud SMS API v3.0 AppKey (required with smsSecretKey for SMS/LMS/MMS)",
+      defaultValue: "env:NHN_SMS_APP_KEY",
+    },
+    smsSecretKey: {
+      type: "string",
+      description: "NHN Cloud SMS API v3.0 Secret Key (X-Secret-Key header)",
+      defaultValue: "env:NHN_SMS_SECRET_KEY",
+    },
+    alimtalkAppKey: {
+      type: "string",
+      description:
+        "NHN Cloud KakaoTalk Bizmessage API v2.3 AppKey (required with alimtalkSecretKey for ALIMTALK)",
+      defaultValue: "env:NHN_ALIMTALK_APP_KEY",
+    },
+    alimtalkSecretKey: {
+      type: "string",
+      description:
+        "NHN Cloud KakaoTalk Bizmessage API v2.3 Secret Key (X-Secret-Key header)",
+      defaultValue: "env:NHN_ALIMTALK_SECRET_KEY",
+    },
+    defaultFrom: {
+      type: "string",
+      description: "Default registered sender phone number",
+      defaultValue: "env:NHN_DEFAULT_FROM",
+    },
+    senderKey: {
+      type: "string",
+      description: "Default KakaoTalk Bizmessage sender key",
+      defaultValue: "env:NHN_SENDER_KEY",
+    },
+    createUser: {
+      type: "string",
+      description: "Default createUser identifier for MMS attachment uploads",
+    },
+    smsBaseUrl: {
+      type: "string",
+      description: "Override NHN Cloud SMS API base URL",
+    },
+    alimtalkBaseUrl: {
+      type: "string",
+      description: "Override NHN Cloud KakaoTalk Bizmessage API base URL",
+    },
+    debug: {
+      type: "boolean",
+      description: "Enable debug logging",
+    },
+  },
   solapi: {
     apiKey: {
       type: "string",
@@ -193,4 +244,8 @@ export const providerConfigKeyAlternatives: Partial<
   Record<ProviderTypeWithConfig, readonly (readonly string[])[]>
 > = {
   iwinv: [["apiKey"], ["smsApiKey", "smsAuthKey"], ["rcsApiKey"]],
+  nhn: [
+    ["smsAppKey", "smsSecretKey"],
+    ["alimtalkAppKey", "alimtalkSecretKey"],
+  ],
 };
