@@ -106,7 +106,7 @@ IWINV와 Aligo는 이를 위해 템플릿 본문이 필요합니다. `providerOp
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `iwinv`  | 알림톡 전송내역, SMS/LMS/MMS 전송내역은 `smsCompanyId` 필요, RCS 전송내역은 브랜드·템플릿·수신번호·요청 시각으로 매칭(IWINV 발송 응답에 메시지 키가 없음) |
 | `solapi` | SOLAPI 메시지 목록                                                                                                                                        |
-| `nhn`    | SMS/LMS/MMS(`sender/sms` / `sender/mms`)와 알림톡(`messages/{requestId}/{recipientSeq}`) 조회, native 대체발송 상태(`RSC04`/`RSC05`) 포함                      |
+| `nhn`    | SMS/LMS/MMS(`sender/sms` / `sender/mms`)와 알림톡(`messages/{requestId}/{recipientSeq}`) 조회, native 대체발송 상태(`RSC04`/`RSC05`) 포함                 |
 | `aligo`  | 미구현                                                                                                                                                    |
 
 Aligo에는 결과 조회 API(`/akv10/history/detail/`, `/sms_list/`)가 있지만 반환하는 결과 코드를 공개하지 않아 `AligoProvider`에는 `getDeliveryStatus()`가 없습니다. 추적 중인 Aligo 메시지는 `polling.maxTrackingDurationMs`(기본 24시간)가 지나 `UNKNOWN`이 될 때까지 `SENT`로 남습니다. 첫 폴링에서 바로 정리하려면 `polling.unsupportedProviderStrategy: "unknown"`을 설정하세요. 같은 이유로 tracking 기반 API failover는 Aligo 알림톡을 재발송하지 않으며, `failover.enabled`이면 Aligo가 대체문자를 직접 보냅니다.
